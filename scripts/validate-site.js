@@ -214,7 +214,11 @@ for (const slug of ["battery-starter-alternator-repairs", "wheel-bearing-replace
   assert.ok(page,"Missing confirmed service "+slug);
   const inbound=services.filter(service=>service!==page&&service.text.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1].includes('href="'+page.pathname+'"'));
   assert.ok(inbound.length>0,"Service needs a contextual link from an existing repair page: "+slug);
-  assert.ok(!/class="service-price-note"/.test(page.text),"No unconfirmed separate service price: "+slug);
+  if (slug === "diesel-injector-repairs") {
+    assert.ok(!/class="service-price-note"/.test(page.text),"No unconfirmed separate service price: "+slug);
+  } else {
+    assert.ok(/class="service-price-note"/.test(page.text),"Expected approved labour-only starting price note: "+slug);
+  }
 }
 assert.ok(services.find(service=>service.pathname==="/services/suspension-steering-repairs/").text.includes("Shock absorbers and coil springs"),"Suspension page must cover confirmed shocks and springs work");
 const { reviews }=require("../content/reviews.json");

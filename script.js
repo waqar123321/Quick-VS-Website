@@ -78,10 +78,16 @@
     // Arbitrary query strings, registration numbers and messages remain excluded.
     const query = new URL(location.href).searchParams;
     const content = query.get("utm_content");
-    if (query.get("utm_source") !== "google" || query.get("utm_medium") !== "organic" ||
-        query.get("utm_campaign") !== "gbp_workshop" ||
-        !["block_assessment", "vito_workshop", "top_end_inspection", "rebuild_quote"].includes(content)) return {};
-    return {campaign_source: "google", campaign_medium: "organic", campaign_name: "gbp_workshop", campaign_content: content};
+    const campaign = query.get("utm_campaign");
+    if (query.get("utm_source") !== "google" || query.get("utm_medium") !== "organic") return {};
+    if (campaign === "gbp_workshop" &&
+        ["block_assessment", "vito_workshop", "top_end_inspection", "rebuild_quote"].includes(content)) {
+      return {campaign_source: "google", campaign_medium: "organic", campaign_name: campaign, campaign_content: content};
+    }
+    if (campaign === "gbp_easy_jobs" && /^week_(?:0[1-9]|10)$/.test(content || "")) {
+      return {campaign_source: "google", campaign_medium: "organic", campaign_name: campaign, campaign_content: content};
+    }
+    return {};
   }
   function clearAnalyticsCookies() {
     const hostname = location.hostname;

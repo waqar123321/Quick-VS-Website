@@ -60,5 +60,10 @@ module.exports = {
       "Does the starting price include every related repair?",
       "No universal ancillary-parts or damage allowance is promised. The written quote confirms the supply, fitting and agreed related work. Further findings are discussed before proceeding."
     ]
+  ],
+  "related": [
+    "/services/engine-rebuild-birmingham/",
+    "/services/engine-rebuilds/",
+    "/services/engine-diagnostics/"
   ]
 };

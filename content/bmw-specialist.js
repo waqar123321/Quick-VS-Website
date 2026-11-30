@@ -5,38 +5,38 @@ module.exports = {
   "title": "Independent BMW specialist in Birmingham",
   "metaTitle": "Independent BMW Specialist Birmingham Garage | QuickVS",
   "desc": "BMW servicing, diagnostics, brakes, suspension, clutch and engine repairs at our independent Sparkbrook workshop. Send your registration for a quote.",
-  "short": "BMW diagnostics £50 · Other repairs quoted by registration",
-  "intro": "Need a service, a brake repair or help with an engine fault? Quick Solution Vehicles handles BMW petrol and diesel enquiries at our Sparkbrook workshop. We are an independent all-makes garage with specialist engine capability.",
+  "short": "BMW servicing (labour from £60), brakes, diagnostics (£50) & N47/N57 engines",
+  "intro": "Need routine BMW servicing, brake pads and discs, suspension work, diagnostics or specialist engine repair? Quick Solution Vehicles handles everyday BMW petrol and diesel maintenance as well as N47, B47 and N57 timing chain and rebuild work at our Sparkbrook workshop.",
   "priceRows": [
+    [
+      "BMW oil & filter service",
+      "Labour from £60"
+    ],
+    [
+      "BMW full service",
+      "Labour from £70"
+    ],
+    [
+      "Front brake pad fitting",
+      "Labour from £40/side"
+    ],
+    [
+      "Diagnostics (credited on repair)",
+      "£50"
+    ],
     [
       "N47 timing chain",
       "From £1,195"
     ],
     [
-      "N47 engine rebuild",
+      "N47 / B47 / N57 rebuilds",
       "From £3,250"
-    ],
-    [
-      "B47 engine rebuild",
-      "From £3,500"
-    ],
-    [
-      "N57 engine rebuild",
-      "From £4,200"
-    ],
-    [
-      "Diagnostics",
-      "£50"
-    ],
-    [
-      "Mechanical labour",
-      "£70/hour"
     ]
   ],
   "sections": [
     [
-      "Servicing and everyday BMW repairs",
-      "For [BMW servicing](/services/servicing/), send your registration, mileage and any service records. We agree the maintenance needed for the fitted engine. [Brake repairs](/services/brakes/), [suspension and steering work](/services/suspension-steering-repairs/) and [clutch enquiries](/services/clutch-replacement/) are quoted by registration.\n\nTell us whether you need planned work or have a new noise, vibration or warning light. Additional work is discussed before proceeding."
+      "BMW servicing and everyday repairs in Birmingham",
+      "We handle routine [BMW servicing](/services/servicing/) (oil and filter labour from £60, full service labour from £70; parts confirmed by registration), [brake pad and disc replacement](/services/brakes/) (front pad fitting labour from £40/side), [wishbones, suspension and steering](/services/suspension-steering-repairs/) (wishbone fitting labour from £70), [wheel bearings](/services/wheel-bearing-replacement/), [clutches](/services/clutch-replacement/) and [MOT failure repairs](/services/mot-failure-repairs/).\n\nSame-day turnaround is available on routine BMW servicing, brakes and diagnostics, subject to parts and booking. Returning customers also receive £15 off an oil and filter service booked within 12 months of any repair. Additional work is always agreed in writing before proceeding."
     ],
     [
       "Warning lights, poor running or a timing rattle",
@@ -72,5 +72,12 @@ module.exports = {
       "Is the online starting price the final price?",
       "No. The engine, findings and agreed parts and labour determine the final price. Additional work is discussed first and the price is agreed in writing before work."
     ]
+  ],
+  "related": [
+    "/services/servicing/",
+    "/services/brakes/",
+    "/services/suspension-steering-repairs/",
+    "/services/bmw-n47-engine-rebuild/",
+    "/services/bmw-n57-engine-rebuild/"
   ]
 };
