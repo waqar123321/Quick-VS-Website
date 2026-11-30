@@ -55,3 +55,18 @@
 - Wet belt usually completed within 48 hours of drop-off, subject to parts and workshop availability.
 - Same-day turnaround on routine servicing, brakes, diagnostics, clutches and cambelts, subject to parts and booking.
 - Payment: debit card or bank transfer. No deposits, finance or payment plans. Not VAT registered.
+
+## Owner-approved 30 November 2026 everyday labour-only starting prices (£70/hr benchmark)
+
+- Keep all existing specialist pages and approved figures intact while making everyday mechanical repairs easy to find and quote.
+- Approved labour-only starting figures (parts confirmed separately by registration, final price agreed in writing before work; not VAT registered):
+  - Front brake discs and pads fitting: labour from £95 (front pads only remains labour from £40 per side).
+  - Wishbone / lower suspension arm fitting: labour from £70.
+  - Anti-roll bar drop links fitting: labour from £40.
+  - Coil spring or shock absorber fitting: labour from £55 (rear) / £90 (front).
+  - Wheel bearing fitting: labour from £70.
+  - Manual gearbox replacement fitting: labour from £315 (automatic from £455; supply & fit quoted by registration; manual gearbox oil change labour from £45).
+  - Standalone auxiliary-driven water pump fitting: labour from £105; thermostat replacement: labour from £70.
+  - Battery fitting: labour from £25; starter motor or alternator fitting: labour from £70.
+  - Exhaust repair or replacement section fitting: labour from £55.
+  - Same-day turnaround available on routine brakes, servicing, suspension, wheel bearings, battery/alternator, exhaust and MOT failure repairs, subject to parts and booking.

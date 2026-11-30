@@ -68,5 +68,12 @@ module.exports = {
       "Is there a starting price for SVR or supercharged V8 work?",
       "No. Those jobs are quote only. The fitted engine, damage and agreed repair scope determine the quotation."
     ]
+  ],
+  "related": [
+    "/services/servicing/",
+    "/services/brakes/",
+    "/services/timing-chain-replacement/",
+    "/services/jlr-ingenium-engine-rebuild/",
+    "/services/range-rover-engine-rebuild/"
   ]
 };

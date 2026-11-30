@@ -127,7 +127,7 @@ module.exports = {
     "sections": [
       [
         "Noise, vibration and pulling under braking",
-        "Brake squeal does not automatically mean the same repair as grinding, pedal pulsation or pulling to one side. We inspect pads, discs, calipers and associated mechanical components to establish what is worn or sticking. Vibration may also involve wheel, hub or suspension conditions, so the pattern of the fault matters. Tell us whether the noise starts cold, appears after a longer drive or changes when the brake pedal is applied. A red brake warning, loss of fluid or a very soft pedal needs prompt attention before the vehicle is driven."
+        "Brake squeal does not automatically mean the same repair as grinding, pedal pulsation or pulling to one side. We inspect pads, discs, calipers and associated mechanical components to establish what is worn or sticking. Front brake pad fitting labour starts from £40 per side, and front brake discs and pads fitting labour starts from £95 (parts confirmed by registration), with same-day turnaround available subject to parts and booking. Tell us whether the noise starts cold, appears after a longer drive or changes when the brake pedal is applied. A red brake warning, loss of fluid or a very soft pedal needs prompt attention before the vehicle is driven."
       ],
       [
         "Condition checks and the agreed repair",
@@ -139,6 +139,10 @@ module.exports = {
       ]
     ],
     "faqs": [
+      [
+        "How much does brake pad or disc fitting cost?",
+        "Front brake pad fitting labour starts from £40 per side, and front discs and pads fitting labour starts from £95 (parts confirmed separately by registration). Same-day turnaround is available subject to parts and booking."
+      ],
       [
         "Can you fit pads without changing discs?",
         "Sometimes. Disc condition and thickness must be suitable; uneven or heavily worn discs can compromise the result."
@@ -156,24 +160,25 @@ module.exports = {
   "suspension-steering-repairs": {
     "sections": [
       [
-        "Shock absorbers and coil springs",
-        "A broken spring, leaking shock absorber or excessive bouncing needs inspection. We replace failed shocks and springs after checking the fitted suspension and related components. Tell us about changes in ride height, knocking or an MOT finding. A broken spring can damage a tyre or leave the vehicle unsafe, so contact us before driving if a corner sits low or something is catching. We discuss whether related wear or axle-pair replacement needs consideration for your vehicle."
+        "Control arms, wishbones, bushes and ball joints",
+        "Worn wishbones (lower control arms), bushes, drop links and ball joints are among the most common causes of knocking over bumps, vague steering, uneven tyre wear and MOT failures. Wishbone and control arm fitting labour starts from £70, and anti-roll bar drop link fitting labour starts from £40, with OE-quality parts confirmed in writing from your registration. Most straightforward wishbone and drop link replacements can be turned around the same day, subject to parts and booking. After repair, we check the secured components and steering operation; if wheel geometry needs measuring or adjusting, we explain that alignment must be arranged with a separate provider because we do not offer tracking or wheel alignment."
       ],
       [
-        "Control arms, wishbones, bushes and ball joints",
-        "Worn suspension components can cause knocking over bumps, unstable steering, uneven tyre wear or an MOT failure. A control arm may have a worn bush or ball joint, but other components can make similar noises. We inspect the affected corner and connected parts before recommending replacement. The correct wishbone, bush or joint depends on the registration and fitted suspension specification. After repair, we check the secured components and steering operation; if wheel geometry needs measuring or adjusting, we explain that alignment must be arranged with a separate provider because we do not offer tracking or wheel alignment."
+        "Shock absorbers and coil springs",
+        "A broken coil spring, leaking shock absorber or excessive bouncing needs prompt inspection. Coil spring and shock absorber fitting labour starts from £55 (rear corner) and £90 (front strut/corner), with exact parts confirmed by registration before work starts. Tell us about changes in ride height, knocking or an MOT finding. A broken spring can damage a tyre or leave the vehicle unsafe, so contact us before driving if a corner sits low or something is catching. We discuss whether related wear or axle-pair replacement needs consideration for your vehicle."
       ],
       [
         "Steering play, vibration and uneven tyre wear",
-        "Steering looseness can involve track rod ends, ball joints, mounts, bushes or other components, so we start with the symptoms and an inspection. A vibration at speed is not automatically a control-arm fault; tyres, wheels, brakes and related parts may also need assessment. Tell us whether the car pulls under braking, knocks while turning or has recently struck a pothole or kerb. Dangerous looseness, a wheel sitting abnormally or major steering loss should be treated as a safety concern—do not keep driving simply to reproduce it."
+        "Steering looseness can involve track rod ends, ball joints, mounts, bushes or other components, so we start with the symptoms and an inspection. A vibration at speed is not automatically a control-arm fault; tyres, wheels, brakes and [wheel bearings](/services/wheel-bearing-replacement/) may also need assessment. Tell us whether the car pulls under braking, knocks while turning or has recently struck a pothole or kerb. Dangerous looseness, a wheel sitting abnormally or major steering loss should be treated as a safety concern—do not keep driving simply to reproduce it."
       ],
       [
         "Mechanical MOT failure and advisory repairs",
-        "If the MOT report lists worn suspension joints, bushes, steering components or related mechanical defects, send the full wording or a photograph before booking. We check the reported area and explain the repair required, including any related wear found during inspection. Quick Solution Vehicles repairs mechanical MOT failures and advisories, but is not an MOT test centre. You arrange the MOT retest with a testing station after the agreed repair. Pricing and timescales are confirmed around the actual parts and access required rather than a universal price for every control arm."
+        "If the MOT report lists worn wishbones, suspension joints, bushes, springs, steering components or related mechanical defects, send the full wording or a photograph on WhatsApp before booking. We check the reported area and explain the repair required, including any related wear found during inspection. Quick Solution Vehicles repairs mechanical MOT failures and advisories, but is not an MOT test centre. You arrange the MOT retest with a testing station after the agreed repair."
       ]
     ],
     "faqs": [
-      ["Can you replace a control arm or wishbone?", "Yes. We inspect the fault and discuss the appropriate control arm, wishbone, bush or ball joint repair for the vehicle."],
+      ["How much does a wishbone or suspension repair cost?", "Wishbone (control arm) fitting labour starts from £70, drop links from £40, and coil springs or shock absorbers from £55 (rear) / £90 (front), based on our £70/hour labour rate. Parts are quoted by registration and agreed in writing before work starts."],
+      ["Can you replace a control arm or wishbone same day?", "Yes, subject to parts availability and workshop booking. Send your registration early in the day (or WhatsApp your MOT failure sheet) so we can check parts and book a slot."],
       ["Do you repair suspension-related MOT failures?", "Yes. Send the MOT report so we can assess the failed mechanical component. The MOT retest is carried out elsewhere."],
       ["Will I need a wheel alignment afterwards?", "Some steering or suspension work can affect wheel geometry. We can advise when an alignment check is appropriate, but we do not provide wheel alignment or tracking."],
       ["Is a suspension knock safe to drive with?", "It depends on the cause and severity. If the steering feels loose or the vehicle is unstable, stop using it and call for advice before driving further."]
@@ -182,30 +187,38 @@ module.exports = {
   "gearbox-repairs": {
     "sections": [
       [
+        "Gearbox replacements, repairs and oil changes",
+        "Whether your gearbox is whining, jumping out of gear, refusing to select or needs a replacement unit fitted, Quick Solution Vehicles handles manual and automatic gearbox fault finding, gearbox oil changes and replacement gearbox fitting at our Sparkbrook workshop. Manual gearbox replacement fitting labour starts from £315 (automatic fitting labour from £455) and manual gearbox oil change labour starts from £45, with replacement units, fluids and any related clutch parts confirmed in writing from your registration before work begins."
+      ],
+      [
         "Separate gearbox faults from related components",
-        "Difficulty selecting a gear, vibration under load or a driveline noise can originate outside the gearbox. A clutch that does not fully release, worn mounts, a linkage fault or driveshaft wear can produce similar complaints. The transmission type and when the symptom occurs guide the first checks. Tell us whether it happens stationary, while moving, during gear changes or only when hot. We investigate the mechanical cause before suggesting an expensive replacement, and explain when the evidence points towards a specialist internal transmission assessment."
+        "Difficulty selecting a gear, vibration under load or a driveline noise can originate outside the gearbox. A clutch that does not fully release, worn mounts, a linkage fault or driveshaft wear can produce similar complaints. The transmission type and when the symptom occurs guide the first checks. Tell us whether it happens stationary, while moving, during gear changes or only when hot. We investigate the mechanical cause before suggesting a replacement gearbox, and explain when the evidence points towards a specialist internal transmission rebuild."
       ],
       [
         "Leaks, noises and mechanical inspection",
-        "Visible oil leakage needs identification because engine oil, gearbox oil and other fluids can collect in similar places. We look at seals, accessible housings, mounting points and associated parts, then consider whether fluid level or contamination is relevant to the reported fault. A road test can help distinguish a wheel-speed-related noise from an engine-speed-related noise where the car is safe to drive. Internal gearbox repair suitability depends on the particular unit, findings and parts route. We agree that scope rather than advertise every gearbox as the same fixed repair."
+        "Visible oil leakage needs identification because engine oil, gearbox oil and other fluids can collect in similar places. We look at seals, accessible housings, mounting points and associated parts, then consider whether fluid level or contamination is relevant to the reported fault. A road test can help distinguish a wheel-speed-related noise from an engine-speed-related noise where the car is safe to drive. Internal gearbox repair suitability depends on the particular unit, findings and parts route."
       ],
       [
         "Agree the route before removal",
-        "Removing a gearbox can provide access to clutch, flywheel and rear-engine-seal areas, but those parts should only be included when the findings justify them. We discuss diagnosis, removal and any additional assessment separately, particularly if the vehicle has had previous transmission work. Existing reports and details of earlier fluid changes are useful. If a gear cannot be selected or the driveline is locking, arrange advice before attempting further driving. The aim is a clear repair decision that accounts for the complete driveline, the vehicle's condition and the cost of the agreed work."
+        "Removing a gearbox also provides access to the clutch, dual-mass flywheel and rear crankshaft oil seal, which can save significant labour if worn components are replaced together. We discuss diagnosis, used or reconditioned gearbox supply and fitting, and any clutch work clearly before ordering parts. If a gear cannot be selected or the driveline is locking, arrange advice before attempting further driving."
       ]
     ],
     "faqs": [
+      [
+        "How much does gearbox replacement fitting cost in Birmingham?",
+        "Manual gearbox replacement fitting labour starts from £315 and automatic gearbox fitting labour starts from £455 (based on our £70/hour labour rate). Replacement gearbox supply, fluids and any clutch parts are quoted by registration before work starts."
+      ],
       [
         "Does a gear-selection problem prove the gearbox is damaged?",
         "No. Clutch release, hydraulics, cables, mounts and other associated parts can cause selection problems."
       ],
       [
-        "Do you rebuild every automatic gearbox?",
-        "The work we can undertake depends on the specific transmission and diagnosis. Call with the vehicle details before booking."
+        "Can you fit a replacement gearbox and clutch together?",
+        "Yes. Because the gearbox is already removed during replacement, checking or renewing a worn clutch and flywheel at the same time avoids paying twice for gearbox removal labour."
       ],
       [
-        "Can clutch and gearbox checks be combined?",
-        "Yes. Their symptoms often overlap, so both systems may need consideration before the repair scope is agreed."
+        "Do you rebuild every automatic gearbox?",
+        "The work we can undertake depends on the specific transmission and diagnosis. Call with the registration and fault details before booking."
       ]
     ]
   },
@@ -294,12 +307,16 @@ module.exports = {
   "mot-failure-repairs": {
     "sections": [
       [
+        "Failed your MOT? Send your failure sheet on WhatsApp",
+        "If your car has just failed its MOT in Birmingham, photograph the failure sheet and WhatsApp it with your registration to our Sparkbrook workshop. We handle common mechanical MOT repairs — [brakes](/services/brakes/) (front pad fitting labour from £40/side), [wishbones, drop links, springs and suspension](/services/suspension-steering-repairs/) (wishbone fitting labour from £70), [wheel bearings](/services/wheel-bearing-replacement/) (labour from £70) and [exhaust repairs](/services/exhaust-repairs/) (labour from £55) — at our £70/hour mechanical labour rate, with same-day turnaround available on routine items subject to parts and booking."
+      ],
+      [
         "Start with the exact failure wording",
         "An MOT report separates dangerous and major defects from minor defects and advisories. Send the complete wording or a clear photograph before booking a repair. A suspension-joint failure, brake imbalance and emissions failure call for different inspection and parts planning. Advisories may be worth addressing while relevant parts are accessible, but they should not be confused with the defects preventing a pass. We explain the repair scope and associated findings, rather than assume every item on the report needs the same immediate replacement."
       ],
       [
         "Mechanical defects and related checks",
-        "We handle mechanical rectification such as brakes, suspension and steering components, exhaust faults and relevant engine or emissions concerns. The reported defect guides the work, and we check whether another condition has contributed to it. A worn bush, seized caliper or leaking component may require attention alongside the obvious failed part. For an emissions failure, a diagnostic assessment may be needed before a parts quote is meaningful. Send details of any recent work or previous retest so the workshop can understand what has already been attempted."
+        "We handle mechanical rectification such as brakes, suspension and steering components, wheel bearings, exhaust faults and relevant engine or emissions concerns. The reported defect guides the work, and we check whether another condition has contributed to it. A worn bush, seized caliper or leaking component may require attention alongside the obvious failed part. For an emissions failure, a diagnostic assessment (£50, credited in full against any same-visit repair) may be needed before a parts quote is meaningful."
       ],
       [
         "Repair planning and your retest",

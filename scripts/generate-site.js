@@ -74,11 +74,12 @@ const serviceMenuGroups = [
   ["Everyday garage jobs", [
     ["Car servicing", "/services/servicing/"],
     ["Brakes & pads", "/services/brakes/"],
-    ["Clutch & flywheel", "/services/clutch-replacement/"],
+    ["Suspension & wishbones", "/services/suspension-steering-repairs/"],
     ["MOT failure repairs", "/services/mot-failure-repairs/"],
-    ["Diagnostics (£50)", "/services/engine-diagnostics/"],
-    ["Suspension & control arms", "/services/suspension-steering-repairs/"],
+    ["Clutch & flywheel", "/services/clutch-replacement/"],
+    ["Gearbox repair & replacement", "/services/gearbox-repairs/"],
     ["Wheel bearings", "/services/wheel-bearing-replacement/"],
+    ["Diagnostics (£50)", "/services/engine-diagnostics/"],
     ["Customer-supplied tyre fitting", "/services/customer-supplied-tyre-fitting/"]
   ]],
   ["Wet belts, chains & cambelts", [
@@ -97,7 +98,6 @@ const serviceMenuGroups = [
     ["Head gasket repair", "/services/head-gasket-repair-birmingham/"],
     ["Battery, starter & alternator", "/services/battery-starter-alternator-repairs/"],
     ["Diesel injector repairs", "/services/diesel-injector-repairs/"],
-    ["Gearbox & driveline", "/services/gearbox-repairs/"],
     ["Exhaust repairs", "/services/exhaust-repairs/"],
     ["DPF & EGR faults", "/services/dpf-egr-emissions/"],
     ["Trade & warranty repairs", "/services/trade-warranty-repairs/"]
@@ -170,31 +170,31 @@ const generalServices = [
   {
     slug: "brakes",
     title: "Brake Servicing and Repairs in Birmingham",
-    short: "Brake discs, pads, safety checks and mechanical brake repairs.",
+    short: "Same-day brake pads (labour from £40/side) and discs & pads (labour from £95).",
     desc: "Brake servicing and repair in Birmingham for discs, pads, braking noise, vibration, MOT failure items and safety checks.",
     intro:
-      "Brake faults need straight answers. We inspect discs, pads and related mechanical items, then explain what is worn, what is still serviceable and what needs replacing.",
-    points: ["Brake discs and pads", "Noise and vibration checks", "MOT failure brake repairs"],
-    related: ["/services/mot-failure-repairs/", "/services/suspension-steering-repairs/", "/services/servicing/"]
+      "Brake faults need straight answers and fast turnaround. We inspect discs, pads, calipers and brake lines at our Sparkbrook workshop — front pad fitting labour starts from £40 per side and front discs and pads fitting labour starts from £95 (parts confirmed by registration), with same-day turnaround available subject to parts and booking.",
+    points: ["Front brake pad fitting labour from £40/side · Discs & pads fitting labour from £95", "Same-day turnaround available, subject to parts and booking", "MOT brake failure repairs with written quotes before work"],
+    related: ["/services/mot-failure-repairs/", "/services/suspension-steering-repairs/", "/services/wheel-bearing-replacement/", "/services/servicing/"]
   },
   {
     slug: "suspension-steering-repairs",
-    title: "Suspension and Steering Repairs in Birmingham",
-    short: "Control arms, wishbones, shocks, springs, bushes and steering components.",
-    desc: "Suspension and steering repairs in Sparkbrook, Birmingham, including shocks, springs, control arms, wishbones, bushes, ball joints and MOT failure repairs.",
+    title: "Suspension, Wishbone and Steering Repairs in Birmingham",
+    short: "Wishbones & control arms (labour from £70), drop links (from £40), shocks & springs (from £55).",
+    desc: "Suspension and steering repairs in Sparkbrook, Birmingham, including wishbones, control arms, drop links, shocks, springs, bushes, ball joints and MOT failure repairs.",
     intro:
-      "Knocks over bumps, steering play, uneven tyre wear and an MOT suspension failure can have different causes. We inspect the relevant steering and suspension components and explain what needs repair before replacing parts.",
-    points: ["Control arms, wishbones, bushes and ball joints", "Shock absorber and coil spring replacement", "Mechanical MOT failure rectification"],
+      "Knocking over bumps, vague steering, uneven tyre wear or a failed MOT suspension item? Quick Solution Vehicles inspects and replaces wishbones (control arms), drop links, ball joints, coil springs and shock absorbers at our Sparkbrook workshop. Wishbone fitting labour starts from £70, drop links from £40, and rear shocks/springs from £55 (parts confirmed by registration), with same-day turnaround available subject to parts and booking.",
+    points: ["Wishbone / control arm fitting labour from £70 · Drop links from £40", "Coil springs & shock absorbers fitting labour from £55 (rear) / £90 (front)", "Same-day MOT suspension failure repairs (subject to parts & booking)"],
     related: ["/services/wheel-bearing-replacement/", "/services/mot-failure-repairs/", "/services/brakes/", "/services/servicing/"]
   },
   {
     slug: "gearbox-repairs",
-    title: "Gearbox-Related Mechanical Work in Birmingham",
-    short: "Investigation and mechanical work for gearbox and driveline symptoms.",
-    desc: "Gearbox-related mechanical work in Birmingham for shifting issues, vibration, noises and related drivetrain symptoms.",
+    title: "Gearbox Replacement and Mechanical Repairs in Birmingham",
+    short: "Manual & automatic gearbox repairs, gearbox oil changes (from £45) & replacement fitting (from £315).",
+    desc: "Gearbox replacement, fault diagnosis and gearbox oil changes in Sparkbrook, Birmingham for whining, gear-selection faults and driveline issues.",
     intro:
-      "Gearbox symptoms can come from several areas, including clutch, mounts, linkages and driveline components. We investigate the fault and explain the repair options before expensive work begins.",
-    points: ["Noise and vibration checks", "Clutch and flywheel links", "Practical repair advice"],
+      "Whining bearings, crunching gears, jumping out of gear or needing a replacement gearbox fitted? We diagnose transmission and driveline faults honestly before major spend, carry out manual gearbox oil changes (labour from £45) and fit replacement manual (fitting labour from £315) and automatic (labour from £455) gearboxes — with units and clutch parts quoted by registration.",
+    points: ["Manual gearbox replacement fitting labour from £315 (auto from £455)", "Manual gearbox oil change labour from £45 · Clutch & flywheel checks combined", "Honest diagnosis before ordering a replacement gearbox"],
     related: ["/services/clutch-replacement/", "/services/engine-diagnostics/"]
   },
   {
@@ -210,11 +210,11 @@ const generalServices = [
   {
     slug: "exhaust-repairs",
     title: "Exhaust Repairs in Birmingham",
-    short: "Exhaust noise, blowing, corrosion and mechanical MOT failure repairs.",
+    short: "Blowing exhausts, flexi pipes, replacement sections (labour from £55) & MOT repairs.",
     desc: "Exhaust repairs in Sparkbrook, Birmingham for blowing exhausts, loose components, corrosion and mechanical MOT failure items.",
     intro:
-      "A louder exhaust, a rattle underneath the car or an exhaust-related MOT failure needs the source of the problem checked. We assess the relevant pipes, joints, mountings and components before agreeing the repair or replacement route.",
-    points: ["Exhaust leaks and noise investigation", "Pipe, joint and mounting assessment", "Mechanical MOT failure repair planning"],
+      "A louder exhaust, a rattle underneath the car or an exhaust-related MOT failure needs the source of the leak checked. Exhaust repair and section fitting labour starts from £55 (parts confirmed by registration), with same-day turnaround available subject to parts and booking.",
+    points: ["Exhaust repair & section fitting labour from £55 (parts by reg)", "Flexi pipes, back boxes, clamps, hangers & leaking joints", "Same-day mechanical MOT exhaust failure repairs"],
     related: ["/services/mot-failure-repairs/", "/services/dpf-egr-emissions/", "/services/engine-diagnostics/"]
   },
   {
@@ -225,17 +225,17 @@ const generalServices = [
     intro:
       "Regular servicing keeps small issues from becoming expensive ones. We carry out same-day oil, filter, fluid, plug and inspection work (subject to parts and booking) with clear advice on what needs attention now and what can wait. Returning customers receive £15 off an oil and filter service booked within 12 months of any repair.",
     points: ["Oil & filter service labour from £60 · Full service labour from £70", "Returning customers: £15 off an oil and filter service booked within 12 months of any repair", "Same-day turnaround available, subject to parts and booking"],
-    related: ["/services/brakes/", "/services/suspension-steering-repairs/", "/services/engine-diagnostics/"]
+    related: ["/services/brakes/", "/services/suspension-steering-repairs/", "/services/cambelt-replacement-birmingham/", "/services/engine-diagnostics/"]
   },
   {
     slug: "mot-failure-repairs",
     title: "MOT Failure Repairs in Birmingham",
-    short: "Mechanical repairs for MOT failures and advisories before retest elsewhere.",
+    short: "Fast mechanical MOT repairs for brakes, wishbones, wheel bearings & exhausts (£70/hr labour).",
     desc: "MOT failure repairs in Birmingham for mechanical faults and advisories so customers can return for an MOT test elsewhere.",
     intro:
-      "Quick Solution Vehicles is not an MOT test centre. We repair mechanical MOT failures and advisories so you can return to your chosen test centre with the issues rectified.",
-    points: ["Failure item repair", "Advisory repair planning", "Clear retest advice"],
-    related: ["/services/brakes/", "/services/suspension-steering-repairs/", "/services/exhaust-repairs/", "/services/servicing/"]
+      "Quick Solution Vehicles is not an MOT test centre — we repair failed mechanical items and advisories fast at our Sparkbrook workshop (£70/hr labour) so you can return to your chosen test centre for your retest. Send a photo of your MOT failure sheet on WhatsApp for a written quote.",
+    points: ["Brakes, wishbones, springs, wheel bearings, exhausts & emissions", "Transparent £70/hour mechanical labour — written price before work", "Same-day turnaround on routine MOT items (subject to parts & booking)"],
+    related: ["/services/brakes/", "/services/suspension-steering-repairs/", "/services/wheel-bearing-replacement/", "/services/exhaust-repairs/", "/services/servicing/"]
   },
   {
     slug: "customer-supplied-tyre-fitting",
@@ -481,9 +481,9 @@ const quotePages = new Set(["/", "/contact/", "/pricing/"]);
 function form(job = "servicing_repair", id) { return quoteForm({ job, id, business, whatsapp }); }
 function footer(quoteHref, hasJumpMenu) {
   const repairLinks = [
-    ["Servicing", "servicing"], ["Brakes", "brakes"], ["MOT repairs", "mot-failure-repairs"],
-    ["Clutch", "clutch-replacement"], ["Timing chains", "timing-chain-replacement"],
-    ["Wet belts", wetBelt.service.slug], ["Cambelt", timingServices.cambeltSlug], ["Engine rebuilds", "engine-rebuild-birmingham"]
+    ["Servicing", "servicing"], ["Brakes", "brakes"], ["Suspension & wishbones", "suspension-steering-repairs"],
+    ["MOT repairs", "mot-failure-repairs"], ["Clutch", "clutch-replacement"], ["Gearbox repairs", "gearbox-repairs"],
+    ["Timing chains", "timing-chain-replacement"], ["Wet belts", wetBelt.service.slug], ["Cambelt", timingServices.cambeltSlug], ["Engine rebuilds", "engine-rebuild-birmingham"]
   ];
   const companyLinks = [
     ["About", "/about/"], ["Pricing", "/pricing/"], ["Areas we cover", "/areas/"], ["Reviews", "/testimonials/"],
@@ -539,6 +539,7 @@ const jumpLabels = new Map([
   ["Clutch, flywheel and release-system checks", "Flywheel checks"],
   ["Planning the repair and checking operation", "Repair process"],
   ["Coolant loss and overheating checks", "Cooling checks"],
+  ["Coolant loss, water pumps and thermostat checks", "Water pumps & stats"],
   ["Stop safely if the engine overheats", "Overheating"],
   ["Cooling repair or engine assessment?", "Repair options"],
   ["Check the tyre specification before booking", "Tyre specification"],
@@ -561,6 +562,7 @@ const jumpLabels = new Map([
   ["Blowing exhausts, rattles and loose mountings", "Exhaust noise"],
   ["Corrosion, replacement sections and repair scope", "Repair scope"],
   ["Exhaust-related MOT failures and safe driving", "MOT failures"],
+  ["Gearbox replacements, repairs and oil changes", "Gearbox prices"],
   ["Separate gearbox faults from related components", "Gear selection"],
   ["Leaks, noises and mechanical inspection", "Gearbox checks"],
   ["Agree the route before removal", "Repair process"],
@@ -568,7 +570,9 @@ const jumpLabels = new Map([
   ["Chain, balance shaft, turbo and oil dilution faults", "Ingenium faults"],
   ["The fitted engine changes the diagnosis", "Engine identification"],
   ["Choose an engine-specific assessment", "Assessment options"],
+  ["Failed your MOT? Send your failure sheet on WhatsApp", "MOT prices & quote"],
   ["Start with the exact failure wording", "Failure report"],
+  ["BMW servicing and everyday repairs in Birmingham", "BMW servicing"],
   ["Mechanical defects and related checks", "Related checks"],
   ["Repair planning and your retest", "MOT retest"],
   ["OEM Spec Restoration vs. Forged Builds", "Build options"],
@@ -761,7 +765,14 @@ const servicePhotos = {
 const servicePriceNotes = {
   'engine-diagnostics': 'Diagnostics: £50, credited in full against any repair booked on the same visit. Any additional testing or repair scope is discussed separately.',
   'servicing': 'Oil and filter service labour from £60; full service labour from £70 (parts and materials are additional). Returning customers: £15 off an oil and filter service booked within 12 months of any repair. Same-day turnaround available, subject to parts and booking.',
-  'brakes': 'Front brake pad fitting labour from £40 per side. Pads and other required parts are additional. Same-day turnaround available, subject to parts and booking.',
+  'brakes': 'Front brake pad fitting labour from £40 per side; front discs and pads fitting labour from £95 (parts and materials are additional). Same-day turnaround available, subject to parts and booking.',
+  'suspension-steering-repairs': 'Wishbone / control arm fitting labour from £70; drop links fitting labour from £40; coil spring or shock absorber fitting labour from £55 (rear) / £90 (front). Parts are additional and confirmed by registration. Same-day turnaround available, subject to parts and booking.',
+  'gearbox-repairs': 'Manual gearbox replacement fitting labour from £315 (automatic from £455); manual gearbox oil change labour from £45. Replacement units, fluids and any clutch parts are additional and quoted by registration.',
+  'mot-failure-repairs': 'Mechanical labour £70/hour: front brake pad fitting from £40/side, wishbone fitting from £70, wheel bearing fitting from £70, exhaust repairs from £55 (parts additional). Send your MOT failure sheet for a written quote.',
+  'wheel-bearing-replacement': 'Wheel bearing fitting labour from £70 (parts and hub kits are additional and confirmed by registration). Same-day turnaround available, subject to parts and booking.',
+  'cooling-system-repairs': 'Thermostat replacement labour from £70; standalone auxiliary-driven water pump fitting labour from £105 (parts and coolant are additional and confirmed by registration).',
+  'battery-starter-alternator-repairs': 'Battery fitting labour from £25; starter motor or alternator fitting labour from £70 (parts are additional and confirmed by registration). Same-day turnaround available, subject to parts and booking.',
+  'exhaust-repairs': 'Exhaust repair and replacement section fitting labour from £55 (parts are additional and confirmed by registration). Same-day turnaround available, subject to parts and booking.',
   'bmw-n47-engine-rebuild': 'BMW N47 rebuilds from £3,250 (free recovery within 10 miles of B11 on rebuilds; £50 diagnostic credited in full against any repair booked on the same visit), subject to inspection and written confirmation of the job scope.',
   'all-makes-engine-rebuilds': 'BMW B47 rebuilds from £3,500; Ford Transit 2.0 EcoBlue rebuilds from £3,000. Free recovery within 10 miles of B11 on rebuilds; £50 diagnostic credited on any same-visit repair.',
   'range-rover-engine-rebuild': 'JLR 3.0 TDV6 / SDV6 rebuilds from £4,750. SVR and supercharged V8 rebuilds are quote only. Free recovery within 10 miles of B11 on rebuilds; UK-wide recovery quoted upfront.',
@@ -797,7 +808,14 @@ const heroOffers = {
   "range-rover-engine-rebuild": "Rebuild assessment for your Range Rover. TDV6/SDV6 from £4,750",
   "engine-diagnostics": "Find the cause before agreeing a repair. Diagnostics £50",
   "servicing": "Choose the service your car needs. Oil and filter labour from £60",
-  "brakes": "Have your brakes checked and repaired. Front pad fitting labour from £40 per side",
+  "brakes": "Same-day brakes: front pads labour from £40/side · Discs & pads from £95",
+  "suspension-steering-repairs": "Wishbones labour from £70 · Drop links from £40 · Shocks & springs from £55",
+  "gearbox-repairs": "Manual gearbox fitting labour from £315 · Gearbox oil change from £45",
+  "mot-failure-repairs": "Same-day mechanical MOT repairs (£70/hr labour) — WhatsApp your failure sheet",
+  "wheel-bearing-replacement": "Wheel bearing fitting labour from £70 · Parts quoted by registration",
+  "cooling-system-repairs": "Thermostats labour from £70 · Standalone water pumps labour from £105",
+  "battery-starter-alternator-repairs": "Battery fitting labour from £25 · Starter & alternator labour from £70",
+  "exhaust-repairs": "Exhaust repair & section fitting labour from £55 · Parts by registration",
   "timing-chain-replacement": "VW/Audi from £549 · BMW N47 from £1,195 · JLR Ingenium from £1,495 · 6-month / 10k warranty",
   [timingServices.vagSlug]: quoteLead,
   [timingServices.cambeltSlug]: quoteLead
@@ -837,6 +855,14 @@ function renderService(service) {
   const replacementLanding = service.slug === "engine-rebuild-birmingham";
   const isRebuild = Boolean(service.rebuild) || rebuildSlugs.has(service.slug);
   const job = service.jobType || (isRebuild ? "engine_rebuild" : {
+    "brakes": "brakes",
+    "suspension-steering-repairs": "suspension",
+    "mot-failure-repairs": "mot_repairs",
+    "gearbox-repairs": "gearbox",
+    "wheel-bearing-replacement": "wheel_bearing_exhaust_electrical",
+    "exhaust-repairs": "wheel_bearing_exhaust_electrical",
+    "battery-starter-alternator-repairs": "wheel_bearing_exhaust_electrical",
+    "cooling-system-repairs": "cooling",
     "timing-chain-replacement": "timing_chain",
     "clutch-replacement": "clutch",
     "engine-diagnostics": "diagnostics",
@@ -845,7 +871,7 @@ function renderService(service) {
     [timingServices.cambeltSlug]: "cambelt",
     [wetBelt.service.slug]: "wet_belt"
   }[service.slug] || "servicing_repair");
-  const hasSteps = isRebuild || job !== "servicing_repair";
+  const hasSteps = isRebuild || ["timing_chain", "clutch", "diagnostics", "vag_engine_timing", "cambelt", "wet_belt"].includes(job);
   const recoveryMode = service.beyondTenMiles ? "upfront" : isRebuild;
   const top = trustStrip(maps, recoveryMode) + form(job) + (hasSteps ? nextSteps() : "");
   const bottom = mobileSections.paths.has("/services/"+service.slug+"/") ? mobileSections.quoteReturn() : form(job, "quote-bottom");
@@ -867,7 +893,7 @@ function renderService(service) {
     const scope = service.quoteOnly ? "Inspection findings determine the parts and labour." : "Other repairs: quote by registration. Starting prices do not confirm universal parts or fitting inclusions.";
     const priceNotes = '<p class="cost-disclaimer">'+disclaimer+'</p>'+warranty+'<p>'+scope+'</p>';
     const prices = '<section class="section service-detail landing-cost"><h2>Prices and quotations</h2><div class="wet-prices">'+service.priceRows.map(([name, price]) => '<article class="wet-price-card"><h3>'+esc(name)+'</h3><p class="wet-price">'+esc(price)+'</p></article>').join("")+'</div>'+priceNotes+'</section>';
-    const body = serviceHero("Independent all-makes workshop", service.title, service.intro) + prices + top + sections(service.sections) + gallery + serviceReviews() + faqsHtml(service.faqs) + cta("#quote-bottom") + bottom;
+    const body = serviceHero("Independent all-makes workshop", service.title, service.intro) + prices + top + sections(service.sections) + gallery + serviceReviews() + faqsHtml(service.faqs) + (service.related?.length ? related(service) : "") + cta("#quote-bottom") + bottom;
     const pathname = "/services/"+service.slug+"/";
     writePage(pathname, layout({ title: service.metaTitle, description: service.desc, pathname, body, faqs: service.faqs, service }));
     return;
@@ -926,22 +952,22 @@ const homeFaqs = [
   ["What warranty and payment methods apply?","Standard warranty on wet belts, timing chains, cambelts, clutches and engine rebuilds is "+warranty+". Used engines supplied and fitted carry 3 months or 3,000 miles, whichever comes first. "+payment+"."]
 ];
 const homeTiles = [
-  ["servicing", "Servicing", "Oil from £60, full from £70 · £15 off for returning customers."],
-  ["brakes", "Brakes", "Same-day discs, pads and safety checks (subject to parts)."],
-  ["mot-failure-repairs", "MOT failure repairs", "Mechanical failures and advisories."],
-  ["suspension-steering-repairs", "Suspension", "Control arms, wishbones, shocks and springs."],
-  ["clutch-replacement", "Clutch & flywheel", "Clutches fitted from £449 (small cars)."],
-  [timingServices.cambeltSlug, "Cambelt & water pump", "Dry cambelts and water pumps from £299."],
+  ["servicing", "Servicing", "Oil from £60, full from £70 (labour) · £15 off for returning customers."],
+  ["brakes", "Brakes", "Front pads labour from £40/side · Discs & pads from £95 · Same-day."],
+  ["suspension-steering-repairs", "Suspension & wishbones", "Wishbones labour from £70 · Drop links £40 · Springs & shocks £55."],
+  ["mot-failure-repairs", "MOT failure repairs", "Fast mechanical MOT repairs (£70/hr) — send your failure sheet."],
+  ["clutch-replacement", "Clutch & flywheel", "Clutches fitted from £449 (small cars) · 6-month warranty."],
+  ["gearbox-repairs", "Gearbox replacement & repairs", "Manual fitting labour from £315 · Gearbox oil change from £45."],
+  ["wheel-bearing-replacement", "Wheel bearings", "Bearing & hub fitting labour from £70 · Same-day turnaround."],
+  [timingServices.cambeltSlug, "Cambelt & water pump", "Dry cambelts and water pumps from £299 (VW/Audi TDI £399)."],
   ["engine-diagnostics", "Diagnostics (£50)", "Snap-on fault finding — credited on any same-visit repair."],
-  ["cooling-system-repairs", "Cooling & water pumps", "Coolant loss, thermostats and overheating."],
+  ["cooling-system-repairs", "Cooling & water pumps", "Thermostats labour from £70 · Water pumps from £105."],
   ["timing-chain-replacement", "Timing chains", "VW/Audi from £549, BMW N47 £1,195, Ingenium £1,495."],
   [wetBelt.service.slug, "Wet belts (+ free oil service)", "EcoBoost £850, Transit EcoBlue £1,050, PureTech £650."],
   ["engine-rebuild-birmingham", "Engine rebuilds", "From £3,000 · Free 10-mile B11 recovery on rebuilds."],
   ["uk-nationwide-engine-rebuild-recovery", "UK-wide rebuild recovery", "UK flatbed recovery quoted upfront (free within 10mi of B11)."],
-  ["bmw-specialist-birmingham", "BMW specialist & N47/N57", "Independent BMW repairs, N47 (£3,250) & N57 (£4,200)."],
+  ["bmw-specialist-birmingham", "BMW specialist & N47/N57", "BMW servicing from £60, brakes, N47 (£3,250) & N57 (£4,200)."],
   ["land-rover-jaguar-specialist-birmingham", "Land Rover & Jaguar", "Ingenium (£3,500), TDV6/SDV6 (£4,750) & chains."],
-  ["bmw-n57-engine-rebuild", "BMW N57 3.0 rebuild", "3.0 diesel assessment & rebuilds from £4,200."],
-  ["jlr-tdv6-sdv6-engine-rebuild-uk", "JLR 3.0 TDV6 / SDV6", "Range Rover & Discovery V6 rebuilds from £4,750."],
   ["ford-transit-ecoblue-wet-belt-birmingham", "Transit EcoBlue vans", "2.0 EcoBlue wet belts (£1,050) & rebuilds (£3,000)."],
   [timingServices.vagSlug, "VW & Audi engines", "VW, Audi, Skoda & SEAT timing and engine repairs."]
 ];
@@ -984,6 +1010,10 @@ function renderPricing() {
     ["Oil and filter service", "Labour from £60", "/services/servicing/"],
     ["Full car service", "Labour from £70", "/services/servicing/"],
     ["Front brake pad fitting", "Labour from £40 per side", "/services/brakes/"],
+    ["Front discs & pads", "Labour from £95", "/services/brakes/"],
+    ["Wishbone fitting", "Labour from £70", "/services/suspension-steering-repairs/"],
+    ["Wheel bearing fitting", "Labour from £70", "/services/wheel-bearing-replacement/"],
+    ["Manual gearbox fitting", "Labour from £315", "/services/gearbox-repairs/"],
     ["General mechanical labour", "£70 per hour"],
     ["Clutch kit fitted (small cars)", "From £449", "/services/clutch-replacement/"],
     ["VW/Audi 1.2 & 1.4 TSI timing chain", "From £549", "/services/timing-chain-replacement/"],
@@ -995,14 +1025,14 @@ function renderPricing() {
     ["Ford 1.0 EcoBoost wet belt", "From £850", "/services/ford-ecoboost-wet-belt-birmingham/"],
     ["2.0 EcoBlue wet belt (Transit / Custom)", "From £1,050", "/services/ford-transit-ecoblue-wet-belt-birmingham/"]
   ];
-  const body=hero("Workshop prices", "Car repair and engine rebuild prices", "Transparent Birmingham starting prices. Diagnostics £50 — credited in full against any repair booked on the same visit. Every wet belt includes a free oil and filter service.", { quoteHref: "#quote", breadcrumb: breadcrumbs("Pricing") })+trustStrip(maps, true)+form()+
+  const body=hero("Workshop prices", "Car repair and engine rebuild prices", "Transparent Birmingham starting prices. Diagnostics £50 — credited in full against any same-visit repair. Wet belts include a free oil and filter service.", { quoteHref: "#quote", breadcrumb: breadcrumbs("Pricing") })+trustStrip(maps, true)+form()+
     '<div class="pricing-layout"><section class="pricing-panel"><h2>Everyday garage work</h2>'+priceTable('Everyday garage prices', workshopPrices)+
-    '<p class="pricing-note">Where marked labour-only, parts and materials are additional. Diagnostics £50, credited in full against any repair booked on the same visit.</p>'+
-    '<p class="pricing-note">Every <a href="/services/wet-belt-replacement/">wet belt replacement</a> includes a free oil and filter service (usually within 48 hours of drop-off, subject to parts and workshop availability). Returning customers: £15 off an oil and filter service booked within 12 months of any repair.</p>'+
-    '<p class="pricing-note">Warranty: 6 months or 10,000 miles, whichever comes first, on wet belts, timing chains, cambelts, clutches and engine rebuilds. Used engines: 3 months or 3,000 miles. Exact cover is confirmed in writing. '+payment+'.</p></section>'+
-    '<section class="pricing-panel"><h2>Engine rebuilds</h2>'+priceTable('Engine rebuild starting prices', enginePrices)+'<p class="pricing-note">Starting prices, confirmed in writing after inspection. Free recovery within 10 miles of B11 1BP on rebuilds; UK-wide recovery quoted upfront. '+payment+'.</p></section></div>'+
+    '<p class="pricing-note">Labour-only prices have parts and materials additional. Diagnostics £50, credited in full against any repair booked on the same visit.</p>'+
+    '<p class="pricing-note">Every <a href="/services/wet-belt-replacement/">wet belt</a> includes a free oil and filter service (usually within 48 hrs). Returning customers: £15 off an oil service within 12 months.</p>'+
+    '<p class="pricing-note">Warranty: 6 months / 10,000 miles on belts, chains, clutches and rebuilds (used engines: 3 months / 3,000 miles). '+payment+'.</p></section>'+
+    '<section class="pricing-panel"><h2>Engine rebuilds</h2>'+priceTable('Engine rebuild starting prices', enginePrices)+'<p class="pricing-note">Confirmed in writing after inspection. Free 10-mile B11 recovery on rebuilds; UK-wide quoted upfront. '+payment+'.</p></section></div>'+
     reviewSection("", { limit: 3, home: true })+
-    '<section class="section pricing-contact"><h2>Need another repair?</h2><p>For <a href="/services/">all other workshop services</a>, send your registration and symptoms. Written price agreed before work.</p>'+contactButtons("pricing", "#quote")+'</section>'+mobileSections.quoteReturn();
+    '<section class="section pricing-contact"><h2>Need another repair?</h2><p>See <a href="/services/">all workshop services</a> or send your reg for a written quote.</p>'+contactButtons("pricing", "#quote")+'</section>'+mobileSections.quoteReturn();
   writePage("/pricing/",layout({title:"Car Repair & Engine Rebuild Prices Birmingham | QuickVS",description:"Birmingham prices: £50 diagnostics (credited on any same-visit repair), cambelts from £299, clutches from £449, wet belts from £650 & rebuilds from £3,000.",pathname:"/pricing/",body}));
 }
 function renderContact() {
@@ -1038,7 +1068,7 @@ function renderAdvice() {
 }
 function renderPrivacy() {
   const body=hero("Privacy & cookies","Your enquiries and optional measurement cookies","This page explains the contact information you choose to send and the optional analytics and ad measurement cookies used on this website.")+
-    sections([["Workshop enquiries","Quick Solution Vehicles LTD, Company No. 16525397, uses information you provide by phone, email or WhatsApp to respond to your enquiry, assess the work and administer an agreed repair. This can include your name, contact details, vehicle registration and fault description. Relevant information may need to be shared with an agreed recovery provider, parts supplier or warranty provider where necessary for the work. Contact info@quickvs.com about how your enquiry information is handled or to request access, correction or deletion, subject to any applicable record-keeping requirements."],["Online quote requests","The quote form collects your vehicle registration, name, phone number, job type and any mileage or message you choose to provide. We use these details to handle your enquiry and take steps at your request before a repair agreement. Web3Forms processes and forwards your submission to our workshop email. We also receive the page the enquiry came from. If you accept optional measurement cookies, a successful request records the job category and page path in Google Analytics. Your registration, name, phone, mileage and message are kept out of analytics."],["Analytics and ad measurement cookies","If you accept, we use Google Analytics 4 and Google Ads conversion measurement to understand page use, contact-button clicks and which Google ads lead to enquiries. Google Analytics cookies (_ga and _ga_*) distinguish browsers and keep visits together. Google Ads measurement cookies (_gcl_au and _gcl_aw) help link ad clicks to enquiries. These cookies are only set after you consent; the Google tag is not loaded before you accept. We do not use them for personalised advertising. Contact-click events record the contact method and page, not your registration or message. Only Google ad click identifiers and UTM campaign labels are retained from page URL query parameters; other parameters and fragments are excluded. Google processes this measurement data. We rely on your consent for these cookies and the related personal data processing. Rejecting leaves every workshop contact option available. Your choice is stored in your browser for 180 days. You can withdraw or change consent at any time using Cookie settings in the footer; rejecting stops measurement and clears these cookies from this site."],["External contact services and retention","Opening WhatsApp or Google Maps takes you to a service operated by that provider, whose own privacy terms apply. Your email provider and telephone service also process communications through their systems. We retain enquiry and repair information for as long as needed to handle the work and applicable business records. Avoid sending information that is unnecessary for your vehicle enquiry. You can contact the workshop at 56a Stratford Street North, Sparkbrook, Birmingham B11 1BP, or email info@quickvs.com."]]);
+    sections([["Workshop enquiries","Quick Solution Vehicles LTD, Company No. 16525397, uses information you provide by phone, email or WhatsApp to respond to your enquiry, assess the work and administer an agreed repair. This can include your name, contact details, vehicle registration and fault description. Relevant information may need to be shared with an agreed recovery provider, parts supplier or warranty provider where necessary for the work. Contact info@quickvs.com about how your enquiry information is handled or to request access, correction or deletion, subject to any applicable record-keeping requirements."],["Online quote requests","The quote form collects your vehicle registration, name, phone number, job type and any mileage or message you choose to provide. We use these details to handle your enquiry and take steps at your request before a repair agreement. Web3Forms processes and forwards your submission to our workshop email. We also receive the page the enquiry came from. If you accept optional measurement cookies, a successful request records the job category and page path in Google Analytics. Your registration, name, phone, mileage and message are kept out of analytics."],["Analytics and ad measurement cookies","If you accept, we use Google Analytics 4 and Google Ads conversion measurement to understand page use, contact-button clicks and which Google ads lead to enquiries. Google Analytics cookies (_ga and _ga_*) distinguish browsers and keep visits together. Google Ads measurement cookies (_gcl_au and _gcl_aw) help link ad clicks to enquiries. These cookies are only set after you consent; before you accept, only cookieless signals with redacted ad data are sent. We do not use them for personalised advertising. Contact-click events record the contact method and page, not your registration or message. Only Google ad click identifiers and UTM campaign labels are retained from page URL query parameters; other parameters and fragments are excluded. Google processes this measurement data. We rely on your consent for these cookies and the related personal data processing. Rejecting leaves every workshop contact option available. Your choice is stored in your browser for 180 days. You can withdraw or change consent at any time using Cookie settings in the footer; rejecting stops measurement and clears these cookies from this site."],["External contact services and retention","Opening WhatsApp or Google Maps takes you to a service operated by that provider, whose own privacy terms apply. Your email provider and telephone service also process communications through their systems. We retain enquiry and repair information for as long as needed to handle the work and applicable business records. Avoid sending information that is unnecessary for your vehicle enquiry. You can contact the workshop at 56a Stratford Street North, Sparkbrook, Birmingham B11 1BP, or email info@quickvs.com."]]);
   writePage("/privacy/",layout({title:"Privacy & Cookies | Quick Solution Vehicles LTD",description:"How Quick Solution Vehicles LTD handles workshop enquiries and optional analytics and ad measurement cookies. Contact info@quickvs.com.",pathname:"/privacy/",body}));
 }
 function renderAreas() {

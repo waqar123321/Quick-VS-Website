@@ -1,12 +1,18 @@
 const jobs = {
-  engine_rebuild: "Engine rebuild / replacement",
+  servicing_repair: "Car servicing (interim / full)",
+  brakes: "Brakes (pads, discs or calipers)",
+  suspension: "Suspension, wishbones, springs or steering",
+  mot_repairs: "MOT failure or advisory repairs",
+  clutch: "Clutch & flywheel",
+  gearbox: "Gearbox repair or replacement",
+  wheel_bearing_exhaust_electrical: "Wheel bearing, exhaust, battery or alternator",
+  cooling: "Cooling system, water pump or thermostat",
+  diagnostics: "Engine diagnostics (£50 — credited on same-visit repair)",
+  cambelt: "Cambelt & water pump",
   wet_belt: "Wet belt replacement (free oil & filter service)",
   timing_chain: "Timing chain replacement",
-  cambelt: "Cambelt & water pump",
-  clutch: "Clutch & flywheel",
   vag_engine_timing: "VW/Audi engine or timing",
-  diagnostics: "Engine diagnostics (£50 — credited on same-visit repair)",
-  servicing_repair: "Servicing, brakes or MOT repairs",
+  engine_rebuild: "Engine rebuild / replacement",
   other: "Other mechanical repair"
 };
 

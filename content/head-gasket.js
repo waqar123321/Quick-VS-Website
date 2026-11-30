@@ -57,5 +57,10 @@ module.exports = {
       "What happens if the engine needs more than a gasket?",
       "We explain the findings and discuss the wider repair options before proceeding. The damage and reusable components determine whether a repair, rebuild or replacement is sensible."
     ]
+  ],
+  "related": [
+    "/services/cooling-system-repairs/",
+    "/services/engine-diagnostics/",
+    "/services/engine-rebuilds/"
   ]
 };
