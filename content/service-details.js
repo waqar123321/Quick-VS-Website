@@ -188,7 +188,7 @@ module.exports = {
     "sections": [
       [
         "Gearbox replacements, repairs and oil changes",
-        "Whether your gearbox is whining, jumping out of gear, refusing to select or needs a replacement unit fitted, Quick Solution Vehicles handles manual and automatic gearbox fault finding, gearbox oil changes and replacement gearbox fitting at our Sparkbrook workshop. Manual gearbox replacement fitting labour starts from £315 (automatic fitting labour from £455) and manual gearbox oil change labour starts from £45, with replacement units, fluids and any related clutch parts confirmed in writing from your registration before work begins."
+        "Whether your gearbox is whining, jumping out of gear, refusing to select or needs a replacement unit fitted, Quick Solution Vehicles handles manual and automatic gearbox fault finding, gearbox oil changes and replacement gearbox fitting at our Sparkbrook workshop. Manual gearbox replacement fitting labour starts from £315 (automatic fitting labour from £455) and manual gearbox oil change labour starts from £45, with replacement units, fluids and any related clutch parts confirmed in writing from your registration before work begins. For a routine fluid and filter change, see our [DSG gearbox service (£279 on 6-speed wet-clutch DSG)](/services/dsg-service-birmingham/)."
       ],
       [
         "Separate gearbox faults from related components",

@@ -70,3 +70,10 @@
   - Battery fitting: labour from £25; starter motor or alternator fitting: labour from £70.
   - Exhaust repair or replacement section fitting: labour from £55.
   - Same-day turnaround available on routine brakes, servicing, suspension, wheel bearings, battery/alternator, exhaust and MOT failure repairs, subject to parts and booking.
+
+## Owner-approved 3 December 2026 DSG service terms
+
+- DSG gearbox service: £279 for 6-speed wet-clutch DSG gearboxes (e.g. Mk7 Golf GTI), fluid and filter change using genuine or OEM-equivalent fluid and filter.
+- Other wet-clutch DSG and Audi S tronic gearboxes quoted by registration. Don't advertise or price a service for dry-clutch DSG gearboxes.
+- Same-day DSG servicing, subject to parts and booking.
+- Don't mention adaptations, resets or relearns. Don't advertise a warranty on the DSG service.

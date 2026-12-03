@@ -79,6 +79,7 @@ const serviceMenuGroups = [
     ["MOT failure repairs", "/services/mot-failure-repairs/"],
     ["Clutch & flywheel", "/services/clutch-replacement/"],
     ["Gearbox repair & replacement", "/services/gearbox-repairs/"],
+    ["DSG gearbox service (£279)", "/services/dsg-service-birmingham/"],
     ["Wheel bearings", "/services/wheel-bearing-replacement/"],
     ["Diagnostics (£50)", "/services/engine-diagnostics/"],
     ["Customer-supplied tyre fitting", "/services/customer-supplied-tyre-fitting/"]
@@ -411,7 +412,7 @@ function writePage(pathname, content) {
   const previous = fs.existsSync(baseline) ? fs.readFileSync(baseline, "utf8").replace(/\r\n/g, "\n") : null;
   const file = path.join(output, relativeFile);
   content = stripInternalComments(content);
-  if (!previous || contentForDateComparison(previous) !== contentForDateComparison(content) || !dates[pathname]) dates[pathname] = today;
+  if (!dates[pathname] || (previous && contentForDateComparison(previous) !== contentForDateComparison(content))) dates[pathname] = today;
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, content, "utf8");
   sitePages.push(pathname);
@@ -473,10 +474,13 @@ function header(pathname) {
     '<nav id="site-nav" class="site-nav" data-nav aria-label="Main navigation">' + nav.map(([label,href]) => href==="/services/" ? serviceDropdown() : '<a href="'+href+'"'+(href===pathname?' aria-current="page"':'')+'>'+label+'</a>').join("") +
     '</nav><div class="header-actions"><a class="button button-light" data-contact-location="header" href="tel:'+business.primaryTel+'">'+business.primaryPhone+'</a></div></div></header>';
 }
-function contactButtons(location = "content", quoteHref = "/contact/#quote", messageLink = whatsapp) {
+function emailLink(className) {
+  return '<a'+(className ? ' class="'+className+'"' : '')+' href="mailto:'+business.email+'">Email '+business.email+'</a>';
+}
+function contactButtons(location = "content", quoteHref = "/contact/#quote", messageLink = whatsapp, showEmail = false) {
   return '<div class="contact-actions call-first"><a class="button button-primary" data-contact-location="'+location+'" href="tel:'+business.primaryTel+'">Call '+business.primaryPhone+'</a>' +
     '<a class="button button-whatsapp" data-contact-location="'+location+'" href="'+messageLink+'">WhatsApp</a>' +
-    '<a class="button button-quote" data-contact-location="'+location+'" href="'+quoteHref+'">Get a free quote</a></div>';
+    '<a class="button button-quote" data-contact-location="'+location+'" href="'+quoteHref+'">Get a free quote</a>'+(showEmail ? emailLink("button button-light") : "")+'</div>';
 }
 const quotePages = new Set(["/", "/contact/", "/pricing/"]);
 function form(job = "servicing_repair", id, context = {}) { return quoteForm({ job, id, business, whatsapp, ...context }); }
@@ -714,16 +718,16 @@ function breadcrumbs(current, parent) {
     (parent ? '<a href="'+parent[1]+'">'+parent[0]+'</a>'+separator : '')+
     '<span aria-current="page">'+esc(current)+'</span></nav>';
 }
-function hero(kicker, title, copy, { lead = "", quoteHref = "/contact/#quote", priceLead, facts, messageLink, breadcrumb = "", hideEyebrow = false } = {}) {
+function hero(kicker, title, copy, { lead = "", quoteHref = "/contact/#quote", priceLead, facts, messageLink, breadcrumb = "", hideEyebrow = false, showEmail = false } = {}) {
   return '<section class="page-hero'+(priceLead ? ' cost-hero' : '')+(hideEyebrow && title.length >= 55 ? ' long-title' : '')+'"><div class="page-hero-content">'+breadcrumb+'<p class="eyebrow"'+(hideEyebrow?' hidden':'')+'>'+esc(kicker)+'</p><h1>'+esc(title)+'</h1>'+
     (priceLead || lead ? '<p class="hero-offer">'+esc(priceLead || lead)+'</p>' : '')+
     (facts ? '<p class="hero-facts">'+esc(facts)+'</p>' : '')+
     (priceLead && !facts ? '<p class="cost-disclaimer">'+costs.startingPrices+'</p>' : '')+
-    contactButtons("hero", quoteHref, messageLink)+
+    contactButtons("hero", quoteHref, messageLink, showEmail)+
     (priceLead && facts ? '<p class="cost-disclaimer">'+costs.startingPrices+'</p>' : '')+
     '<p class="page-hero-copy">'+esc(copy)+'</p><p class="hero-reassurance">Mon–Sat 10am–6pm · Sparkbrook, Birmingham B11 · All-makes garage</p></div></section>';
 }
-function cta(quoteHref, messageLink) { return '<section class="section cta-band"><div><p class="section-kicker">Speak to the workshop</p><h2>Need a service, repair or fault checked?</h2><p>Send your registration, mileage and the work needed or symptoms. For an MOT failure, share the report; for a non-runner, call before arranging delivery.</p><p>Servicing · Brakes · Suspension · MOT repairs · Diagnostics · Engine rebuilds</p></div><div class="cta-actions">'+contactButtons("cta", quoteHref, messageLink)+'<a href="mailto:'+business.email+'">Email '+business.email+'</a></div></section>'; }
+function cta(quoteHref, messageLink) { return '<section class="section cta-band"><div><p class="section-kicker">Speak to the workshop</p><h2>Need a service, repair or fault checked?</h2><p>Send your registration, mileage and the work needed or symptoms. For an MOT failure, share the report; for a non-runner, call before arranging delivery.</p><p>Servicing · Brakes · Suspension · MOT repairs · Diagnostics · Engine rebuilds</p></div><div class="cta-actions">'+contactButtons("cta", quoteHref, messageLink)+emailLink()+'</div></section>'; }
 function inlineCopy(copy) {
   const pattern = /\[([^\]]+)\]\((\/[^\s)]+)\)/g;
   let html = '', cursor = 0;
@@ -897,7 +901,7 @@ function renderService(service) {
     [timingServices.cambeltSlug]: "Cambelt replacement"
   }[service.slug] || service.title;
   const breadcrumb = breadcrumbs(breadcrumbTitle, ["Services", "/services/"]);
-  const serviceHero = (kicker, title, copy) => hero(kicker, title, copy, { breadcrumb, hideEyebrow: true, lead: landing?.price || heroOffers[service.slug] || service.short, quoteHref: "#quote", priceLead: replacementLanding ? "Rebuilds from £3,000 · Used replacements from £"+cost.rows[0][1] : priceLead, facts: landing?.facts, messageLink });
+  const serviceHero = (kicker, title, copy) => hero(kicker, title, copy, { breadcrumb, hideEyebrow: true, lead: landing?.price || heroOffers[service.slug] || service.short, quoteHref: "#quote", priceLead: replacementLanding ? "Rebuilds from £3,000 · Used replacements from £"+cost.rows[0][1] : priceLead, facts: landing?.facts, messageLink, showEmail: service.heroEmail });
   const serviceButtons = location => contactButtons(location, "#quote", messageLink);
   const serviceReviews = () => reviewSection(service.slug);
   // The custom landings keep their existing jump links when this gallery is added.
@@ -975,6 +979,7 @@ const homeTiles = [
   ["mot-failure-repairs", "MOT failure repairs", "Fast mechanical MOT repairs (£70/hr) — send your failure sheet."],
   ["clutch-replacement", "Clutch & flywheel", "Clutches fitted from £449 (small cars) · 6-month warranty."],
   ["gearbox-repairs", "Gearbox replacement & repairs", "Manual fitting labour from £315 · Gearbox oil change from £45."],
+  ["dsg-service-birmingham", "DSG gearbox service", generalServices.find(service => service.slug === "dsg-service-birmingham").short],
   ["wheel-bearing-replacement", "Wheel bearings", "Bearing & hub fitting labour from £70 · Same-day turnaround."],
   [timingServices.cambeltSlug, "Cambelt & water pump", "Dry cambelts and water pumps from £299 (VW/Audi TDI £399)."],
   ["engine-diagnostics", "Diagnostics (£50)", "Snap-on fault finding — credited on any same-visit repair."],
@@ -1031,6 +1036,7 @@ function renderPricing() {
     ["Wishbone fitting", "Labour from £70", "/services/suspension-steering-repairs/"],
     ["Wheel bearing fitting", "Labour from £70", "/services/wheel-bearing-replacement/"],
     ["Manual gearbox fitting", "Labour from £315", "/services/gearbox-repairs/"],
+    ["DSG gearbox service (6-speed)", "£279", "/services/dsg-service-birmingham/"],
     ["General mechanical labour", "£70 per hour"],
     ["Clutch kit fitted (small cars)", "From £449", "/services/clutch-replacement/"],
     ["VW/Audi 1.2 & 1.4 TSI timing chain", "From £549", "/services/timing-chain-replacement/"],
