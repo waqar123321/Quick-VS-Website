@@ -217,6 +217,7 @@ for (const slug of ["battery-starter-alternator-repairs", "wheel-bearing-replace
   if (slug === "dsg-service-birmingham") {
     assert.ok(inbound.some(service => service.pathname === "/services/gearbox-repairs/"), "Gearbox repairs must link to the DSG service");
     assert.match(page.text, /<p class="hero-offer">6-speed DSG service £279 ·/, "Expected fixed DSG service price in the hero");
+    assert.equal([...page.text.matchAll(/<option value="gearbox" selected>DSG gearbox service<\/option>/g)].length, 2, "Both DSG quote forms must label the existing gearbox category as a DSG service");
     assert.ok(homeServices.includes('href="'+page.pathname+'"'), "Homepage service list must include DSG servicing");
     assert.ok(pricingMain.includes('<a href="'+page.pathname+'">DSG gearbox service (6-speed)</a></th><td>£279</td>'), "Expected fixed DSG service price on the pricing page");
   } else if (slug === "diesel-injector-repairs") {

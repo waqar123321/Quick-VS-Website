@@ -8,6 +8,7 @@ module.exports = [
     desc: "£279 for a 6-speed wet-clutch DSG fluid and filter service in Sparkbrook, Birmingham. Same-day servicing, subject to parts and booking.",
     intro: "Book a 6-speed wet-clutch DSG service for £279, including genuine or OEM-equivalent fluid and filter, on cars such as the Mk7 Volkswagen Golf GTI. Same-day servicing is available subject to parts and booking. WhatsApp your reg and mileage.",
     jobType: "gearbox",
+    jobLabel: "DSG gearbox service",
     heroEmail: true,
     sections: [
       ["What the £279 service includes", "The fixed price covers the fluid and filter change on 6-speed wet-clutch DSG gearboxes. We work on Volkswagen, Audi, SEAT, Skoda and Cupra cars at our Sparkbrook workshop. Send your registration for a quote on other wet-clutch DSG and Audi S tronic gearboxes."],
@@ -16,7 +17,7 @@ module.exports = [
     ],
     faqs: [
       ["How much is a DSG service in Birmingham?", "It’s £279 for a 6-speed wet-clutch DSG fluid and filter change. Send your registration so we can confirm which gearbox your car has."],
-      ["Do you service 7-speed DSG and S tronic gearboxes?", "Yes. Send your registration for a quote on a 7-speed wet-clutch DSG or a wet-clutch Audi S tronic gearbox."],
+      ["Do you service 7-speed wet-clutch DSG and S tronic gearboxes?", "Yes. Send your registration for a quote on a 7-speed wet-clutch DSG or a wet-clutch Audi S tronic gearbox."],
       ["Can it be done the same day?", "Yes, subject to parts and booking. WhatsApp your registration and mileage so we can check before you bring the car in."],
       ["Does my car need a DSG service?", "Check the handbook or service schedule for your car. If you’re unsure which gearbox is fitted, send your registration and we’ll check whether it’s due a fluid and filter change."]
     ],

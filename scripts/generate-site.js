@@ -474,13 +474,13 @@ function header(pathname) {
     '<nav id="site-nav" class="site-nav" data-nav aria-label="Main navigation">' + nav.map(([label,href]) => href==="/services/" ? serviceDropdown() : '<a href="'+href+'"'+(href===pathname?' aria-current="page"':'')+'>'+label+'</a>').join("") +
     '</nav><div class="header-actions"><a class="button button-light" data-contact-location="header" href="tel:'+business.primaryTel+'">'+business.primaryPhone+'</a></div></div></header>';
 }
-function emailLink(className) {
-  return '<a'+(className ? ' class="'+className+'"' : '')+' href="mailto:'+business.email+'">Email '+business.email+'</a>';
+function emailLink(className, label = "Email "+business.email) {
+  return '<a'+(className ? ' class="'+className+'"' : '')+' href="mailto:'+business.email+'">'+label+'</a>';
 }
 function contactButtons(location = "content", quoteHref = "/contact/#quote", messageLink = whatsapp, showEmail = false) {
   return '<div class="contact-actions call-first"><a class="button button-primary" data-contact-location="'+location+'" href="tel:'+business.primaryTel+'">Call '+business.primaryPhone+'</a>' +
     '<a class="button button-whatsapp" data-contact-location="'+location+'" href="'+messageLink+'">WhatsApp</a>' +
-    '<a class="button button-quote" data-contact-location="'+location+'" href="'+quoteHref+'">Get a free quote</a>'+(showEmail ? emailLink("button button-light") : "")+'</div>';
+    '<a class="button button-quote" data-contact-location="'+location+'" href="'+quoteHref+'">Get a free quote</a>'+(showEmail ? emailLink("button button-light", "Email us") : "")+'</div>';
 }
 const quotePages = new Set(["/", "/contact/", "/pricing/"]);
 function form(job = "servicing_repair", id, context = {}) { return quoteForm({ job, id, business, whatsapp, ...context }); }
@@ -888,6 +888,7 @@ function renderService(service) {
   ) : whatsapp;
   const formContext = {
     whatsapp: messageLink,
+    jobLabel: service.jobLabel,
     engine: isRebuild || service.slug === "used-engine-supply-and-fit-birmingham",
     standardWarranty: landing?.showStandardWarranty,
     sameDay: service.slug === "wheel-bearing-replacement"
