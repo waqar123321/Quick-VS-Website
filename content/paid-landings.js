@@ -34,6 +34,12 @@ module.exports = {
     price: "Manual gearbox fitting labour from £315 · Automatic from £455 · Gearbox oil change labour from £45",
     showStandardWarranty: true
   },
+  "dsg-service-birmingham": {
+    job: "a DSG gearbox service",
+    prompt: "Car, year and mileage:",
+    facts: "Same-day DSG servicing, subject to parts and booking · Genuine or OEM-equivalent fluid and filter",
+    price: "6-speed DSG service £279 · 7-speed DSG & S tronic quoted by registration"
+  },
   "mot-failure-repairs": {
     job: "MOT failure repairs",
     prompt: "I can send my MOT failure sheet:",

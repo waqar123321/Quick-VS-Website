@@ -1,6 +1,29 @@
 // Owner-confirmed services, grouped by the repair a customer needs.
 module.exports = [
   {
+    slug: "dsg-service-birmingham",
+    title: "DSG Gearbox Service in Birmingham",
+    metaTitle: "DSG Gearbox Service Birmingham | £279 | QuickVS",
+    short: "6-speed DSG fluid & filter service £279, same day. Others quoted by reg.",
+    desc: "£279 for a 6-speed wet-clutch DSG fluid and filter service in Sparkbrook, Birmingham. Same-day servicing, subject to parts and booking.",
+    intro: "Book a 6-speed wet-clutch DSG service for £279, including genuine or OEM-equivalent fluid and filter, on cars such as the Mk7 Volkswagen Golf GTI. Same-day servicing is available subject to parts and booking. WhatsApp your reg and mileage.",
+    jobType: "gearbox",
+    jobLabel: "DSG gearbox service",
+    heroEmail: true,
+    sections: [
+      ["What the £279 service includes", "The fixed price covers the fluid and filter change on 6-speed wet-clutch DSG gearboxes. We work on Volkswagen, Audi, SEAT, Skoda and Cupra cars at our Sparkbrook workshop. Send your registration for a quote on other wet-clutch DSG and Audi S tronic gearboxes."],
+      ["Is your DSG due?", "Many wet-clutch DSG gearboxes are scheduled for a fluid change at around 40,000 miles. Check your handbook or service schedule for the interval for your car. Some smaller petrol models have a 7-speed dry-clutch DSG with no scheduled fluid change. Send us your reg and we’ll tell you if your car needs the service."],
+      ["Service or fault?", "Juddering, slipping, warning lights and limp mode need fault finding. If you're seeing any of these, tell us what's happening and see our [gearbox repairs page](/services/gearbox-repairs/) or book [diagnostics](/services/engine-diagnostics/). Diagnostics cost £50. We deduct the full £50 from the repair bill if you book the repair on the same visit."]
+    ],
+    faqs: [
+      ["How much is a DSG service in Birmingham?", "It’s £279 for a 6-speed wet-clutch DSG fluid and filter change. Send your registration so we can confirm which gearbox your car has."],
+      ["Do you service 7-speed wet-clutch DSG and S tronic gearboxes?", "Yes. Send your registration for a quote on a 7-speed wet-clutch DSG or a wet-clutch Audi S tronic gearbox."],
+      ["Can it be done the same day?", "Yes, subject to parts and booking. WhatsApp your registration and mileage so we can check before you bring the car in."],
+      ["Does my car need a DSG service?", "Check the handbook or service schedule for your car. If you’re unsure which gearbox is fitted, send your registration and we’ll check whether it’s due a fluid and filter change."]
+    ],
+    related: ["/services/gearbox-repairs/", "/services/servicing/", "/services/engine-diagnostics/", "/services/vw-audi-engine-repairs-birmingham/"]
+  },
+  {
     slug: "battery-starter-alternator-repairs",
     title: "Battery, Starter Motor and Alternator Repairs in Birmingham",
     metaTitle: "Battery, Starter & Alternator Repairs Birmingham | QuickVS",

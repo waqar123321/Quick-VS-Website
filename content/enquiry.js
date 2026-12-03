@@ -26,13 +26,13 @@ const sameDayOffer = "Same-day turnaround available on routine servicing, brakes
 
 const sameDayJobs = new Set(["servicing_repair", "brakes", "diagnostics", "clutch", "cambelt", "suspension", "mot_repairs"]);
 
-function quoteForm({ job, id = "quote", business, whatsapp, engine = false, standardWarranty = false, sameDay = false }) {
+function quoteForm({ job, jobLabel = jobs[job], id = "quote", business, whatsapp, engine = false, standardWarranty = false, sameDay = false }) {
   const field = (name, label, control, full = false) => {
     const fieldId = id + "-" + name;
     return `<div class="quote-field${full ? " quote-field-full" : ""}"><label for="${fieldId}">${label}</label>${control.replace("FIELD_ID", fieldId)}<span class="quote-error" id="${fieldId}-error" hidden></span></div>`;
   };
   const options = Object.entries(jobs).map(([value, label]) =>
-    `<option value="${value}"${value === job ? " selected" : ""}>${label}</option>`).join("");
+    `<option value="${value}"${value === job ? " selected" : ""}>${value === job ? jobLabel : label}</option>`).join("");
   const recoveryOptions = [
     ["drives", "Vehicle drives safely"],
     ["free_local_recovery", engine ? "Non-runner, free recovery within 10 miles of B11 if we rebuild the engine" : "Non-runner, recovery quoted upfront"],
