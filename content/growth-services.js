@@ -9,7 +9,7 @@ module.exports = [
     metaTitle: "Ford 1.0 EcoBoost Wet Belt Birmingham | From £850 | QuickVS",
     desc: "Ford 1.0 EcoBoost wet belt replacement in Birmingham from £850 with a free oil & filter service included. Fiesta, Focus & EcoSport. 6-month / 10k warranty.",
     short: "Ford 1.0 EcoBoost wet belt from £850 · Free oil & filter service included",
-    intro: "Need a Ford 1.0 EcoBoost wet belt replacement in Birmingham or the West Midlands? Quick Solution Vehicles replaces wet timing belts on applicable Fiesta, Focus, EcoSport and B-Max models from £850 at our Sparkbrook B11 workshop — with a free oil and filter service included and turnaround usually within 48 hours of drop-off (subject to parts and workshop availability).",
+    intro: "We identify whether your engine uses a wet belt before quoting. Send your registration and mileage, and tell us about any warning lights.",
     priceRows: [
       ["Ford 1.0 EcoBoost wet belt", "From £850"],
       ["Oil & filter service (included)", "FREE"],
@@ -70,7 +70,7 @@ module.exports = [
     metaTitle: "Ford Transit 2.0 EcoBlue Wet Belt Birmingham | £1,050 | QuickVS",
     desc: "Ford Transit & Custom 2.0 EcoBlue wet belt replacement in Birmingham from £1,050 with a free oil & filter service included. 6-month / 10k warranty.",
     short: "Ford Transit & Custom 2.0 EcoBlue wet belt from £1,050 · Free oil & filter service included",
-    intro: "Running a Ford Transit or Transit Custom 2.0 EcoBlue across Birmingham or the West Midlands? Quick Solution Vehicles carries out planned 2.0 EcoBlue wet belt replacements from £1,050 at our Sparkbrook B11 workshop — with a free oil and filter service included and turnaround usually within 48 hours of drop-off (subject to parts and workshop availability).",
+    intro: "We cover applicable 2.0 EcoBlue Transit and Transit Custom vans. Send your registration, mileage and any warning lights so we can check your engine.",
     priceRows: [
       ["2.0 EcoBlue wet belt (Transit / Custom)", "From £1,050"],
       ["Oil & filter service (included)", "FREE"],
@@ -131,7 +131,7 @@ module.exports = [
     metaTitle: "1.2 PureTech Wet Belt Birmingham | From £650 | QuickVS",
     desc: "1.2 PureTech wet belt replacement in Birmingham from £650 with a free oil & filter service included. Peugeot, Citroën, DS & Vauxhall. 6-month / 10k warranty.",
     short: "Peugeot, Citroën, DS & Vauxhall 1.2 PureTech wet belts from £650 · Free oil & filter service included",
-    intro: "Driving a Peugeot 208, 308 or 2008, Citroën C3 or C4, DS, or Vauxhall Corsa, Crossland or Grandland with a 1.2 PureTech engine? Quick Solution Vehicles replaces applicable 1.2 PureTech wet belts from £650 at our Sparkbrook, Birmingham workshop — with a free oil and filter service included and turnaround usually within 48 hours of drop-off (subject to parts and workshop availability).",
+    intro: "We cover applicable 1.2 PureTech engines in models such as the Peugeot 208, 308 and 2008, Citroën C3 and C4, and Vauxhall Corsa, Crossland and Grandland. Send your registration so we can check your engine.",
     priceRows: [
       ["1.2 PureTech wet belt replacement", "From £650"],
       ["Oil & filter service (included)", "FREE"],

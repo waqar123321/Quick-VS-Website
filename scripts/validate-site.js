@@ -287,7 +287,7 @@ for(const [i,slug] of timingLandingSlugs.entries()) {
     .replace(/<[^>]*>/g," ").replace(/&[a-z#0-9]+;/gi," ").trim().split(/\s+/).length;
   assert.ok(words>=(i===0?700:600)&&words<=(i===0?1150:1050),slug+": content length "+words);
   const prices=[...text.matchAll(/£[\d,]+/g)].map(match=>match[0]);
-  assert.deepEqual(prices,i===0?[]:["£299","£299","£399"],slug+": unapproved price");
+  assert.deepEqual(prices,i===0?[]:["£299","£399","£299","£399"],slug+": unapproved price");
   assert.ok(!/\bDSG\b|gearbox|\bEGR\b|auto.electrics/i.test(text),slug+": unrelated service");
   assert.ok(page.text.match(/<title>([^<]+)<\/title>/)[1].replaceAll("&amp;","&").length<=60,slug+": title over 60 characters");
   assert.ok(page.text.match(/name="description" content="([^"]+)"/)[1].replaceAll("&amp;","&").length<=155,slug+": description over 155 characters");

@@ -22,9 +22,11 @@ const payment = "Pay by debit card or bank transfer";
 const reviewSummary = "5.0 from 18 Google reviews";
 const recoveryOffer = "Free recovery within 10 miles of B11 on engine rebuilds · UK-wide recovery quoted upfront";
 const diagOffer = "£50 diagnostic credited in full against any repair booked on the same visit";
-const sameDayOffer = "Same-day turnaround available on routine servicing, brakes, diagnostics, clutches and cambelts, subject to parts and booking";
+const sameDayOffer = "Same-day turnaround available on routine servicing, brakes, diagnostics, clutches, cambelts, suspension, wheel bearings and MOT failure repairs, subject to parts and booking";
 
-function quoteForm({ job, id = "quote", business, whatsapp }) {
+const sameDayJobs = new Set(["servicing_repair", "brakes", "diagnostics", "clutch", "cambelt", "suspension", "mot_repairs"]);
+
+function quoteForm({ job, id = "quote", business, whatsapp, engine = false, standardWarranty = false, sameDay = false }) {
   const field = (name, label, control, full = false) => {
     const fieldId = id + "-" + name;
     return `<div class="quote-field${full ? " quote-field-full" : ""}"><label for="${fieldId}">${label}</label>${control.replace("FIELD_ID", fieldId)}<span class="quote-error" id="${fieldId}-error" hidden></span></div>`;
@@ -33,19 +35,24 @@ function quoteForm({ job, id = "quote", business, whatsapp }) {
     `<option value="${value}"${value === job ? " selected" : ""}>${label}</option>`).join("");
   const recoveryOptions = [
     ["drives", "Vehicle drives safely"],
-    ["free_local_recovery", "Non-runner — FREE recovery (within 10 miles of B11, engine rebuilds)"],
-    ["uk_recovery", "Non-runner — need UK-wide recovery quote (quoted upfront)"]
+    ["free_local_recovery", engine ? "Non-runner, free recovery within 10 miles of B11 if we rebuild the engine" : "Non-runner, recovery quoted upfront"],
+    ["uk_recovery", "Non-runner, UK-wide recovery quoted upfront"]
   ].map(([value, label]) => `<option value="${value}">${label}</option>`).join("");
+
+  const offers = ["£50 diagnostic credited on any same-visit repair"];
+  if (engine) offers.push("Free recovery within 10 miles of B11 (rebuilds)");
+  if (job === "wet_belt") offers.push("Free oil &amp; filter service with every wet belt");
+  if (standardWarranty || ["wet_belt", "cambelt", "clutch", "timing_chain"].includes(job)) {
+    offers.push("6 months or 10,000 miles warranty, subject to written job terms");
+  }
+  if (sameDay || sameDayJobs.has(job)) offers.push("Same-day on routine repairs, subject to parts and booking");
 
   return `<section class="section quote-section" id="${id}" aria-labelledby="${id}-heading">
     <div class="contact-card quote-card">
       <h2 id="${id}-heading">Get a free quote</h2>
       <p>We reply ${replyTime}. Messages after 6pm are answered from 10am.</p>
       <ul class="quote-offer-pills" aria-label="Workshop guarantees">
-        <li>Free recovery within 10 miles of B11 (rebuilds)</li>
-        <li>£50 diagnostic credited on any same-visit repair</li>
-        <li>Free oil &amp; filter service with every wet belt</li>
-        <li>Written price before work</li>
+        ${offers.map(offer => `<li>${offer}</li>`).join("")}
       </ul>
       <form data-quote-form action="https://api.web3forms.com/submit" method="post" novalidate>
         <div class="quote-fields">
@@ -107,7 +114,7 @@ function offerBand(beyondTenMiles = false) {
       <article class="offer-card">
         <p class="offer-tag">4-ramp Birmingham workshop</p>
         <h3>Same-day routine repairs &amp; wet-belt bonus</h3>
-        <p>Same-day turnaround available on routine servicing, brakes, diagnostics, clutches and cambelts (subject to parts &amp; booking). Every wet belt includes a free oil and filter service.</p>
+        <p>${sameDayOffer}. Every wet belt includes a free oil and filter service.</p>
       </article>
       <article class="offer-card">
         <p class="offer-tag">Clear written terms</p>

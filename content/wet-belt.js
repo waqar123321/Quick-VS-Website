@@ -34,20 +34,18 @@ const faqs = [
   ['Could my PureTech repair qualify for manufacturer support?', 'Some earlier PureTech engines may qualify for manufacturer support for certain belt-related faults, subject to the vehicle and service history. Check eligibility with the manufacturer before authorising a paid repair. We are an independent workshop; we cannot approve manufacturer claims.']
 ];
 
-function render({ esc, breadcrumb, jumpMenu, business, maps, reviewSection, contactButtons, top, bottom, payment }) {
-  const message = encodeURIComponent('Hi Quick Solution Vehicles, I would like a wet belt replacement quote.\nRegistration: \nMileage: \nMake/model: \nAny warning lights or symptoms: ');
-  const whatsapp = 'https://wa.me/447522179040?text=' + message;
-  const buttons = location => contactButtons("wet_belt_" + location, whatsapp);
+function render({ esc, breadcrumb, jumpMenu, business, maps, reviewSection, contactButtons, top, bottom, payment, whatsapp, facts }) {
+  const buttons = location => contactButtons("wet_belt_" + location);
   return `<div class="wet-landing">
     <section class="wet-hero"><div class="wet-container wet-hero-grid"><div class="wet-hero-copy">
       ${breadcrumb}
       <p class="eyebrow" hidden>Quick Solution Vehicles · Sparkbrook</p>
       <h1>Ford &amp; PureTech wet belt replacement in Birmingham</h1>
-      <div class="wet-hero-prices">${engines.map(e => `<p class="wet-hero-price"><span>${e.name}</span> From <strong>${e.price}</strong></p>`).join('')}</div>
-      <p class="cost-disclaimer">${startingPrices}</p>
+      <p class="hero-offer">${engines.map(e => esc(e.name) + " from " + e.price).join(" · ")}</p>
+      <p class="hero-facts">${esc(facts)}</p>
       ${buttons('hero')}
-      <p class="wet-lead">Ford Fiesta, Focus, EcoSport, Transit &amp; Transit Custom (EcoBoost from £850, EcoBlue from £1,050) and 1.2 PureTech from £650. <strong>Every wet belt replacement includes a free oil and filter service.</strong> Usually completed within 48 hours of drop-off (subject to parts and workshop availability), backed by a 6-month / 10,000-mile warranty.</p>
-      <p class="wet-hours">Mon–Sat, 10am–6pm <span aria-hidden="true">·</span> Sparkbrook, Birmingham B11 <span aria-hidden="true">·</span> Free oil &amp; filter service included</p>
+      <p class="cost-disclaimer">${startingPrices}</p>
+      <p class="wet-hours">Mon–Sat, 10am–6pm <span aria-hidden="true">·</span> Sparkbrook, Birmingham B11</p>
     </div></div></section>
     ${jumpMenu([["#wet-prices", "Prices"], ["#wet-work", "What’s involved"], ["#wet-engines", "Your engine"], ["#wet-reviews", "Reviews"], ["#wet-questions", "FAQs"], ["#wet-quote", "Get a quote", true]], "On this page", true)}
     ${top}
