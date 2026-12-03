@@ -13,6 +13,7 @@ const photos = require("../content/workshop-photos.json");
 const serviceNavigation = require("../content/service-navigation");
 const { quoteForm, trustStrip, offerBand, nextSteps, replyTime, warranty, payment, reviewSummary } = require("../content/enquiry");
 const growthServices = require("../content/growth-services");
+const paidLandings = require("../content/paid-landings");
 const areaPages = require("../content/areas");
 const heroImage = siteUrl + photos["5842"].fallback;
 
@@ -193,7 +194,7 @@ const generalServices = [
     short: "Manual & automatic gearbox repairs, gearbox oil changes (from £45) & replacement fitting (from £315).",
     desc: "Gearbox replacement, fault diagnosis and gearbox oil changes in Sparkbrook, Birmingham for whining, gear-selection faults and driveline issues.",
     intro:
-      "Whining bearings, crunching gears, jumping out of gear or needing a replacement gearbox fitted? We diagnose transmission and driveline faults honestly before major spend, carry out manual gearbox oil changes (labour from £45) and fit replacement manual (fitting labour from £315) and automatic (labour from £455) gearboxes — with units and clutch parts quoted by registration.",
+      "If your gearbox whines, crunches or jumps out of gear, tell us when it happens. We check transmission and driveline faults before recommending a repair or replacement.",
     points: ["Manual gearbox replacement fitting labour from £315 (auto from £455)", "Manual gearbox oil change labour from £45 · Clutch & flywheel checks combined", "Honest diagnosis before ordering a replacement gearbox"],
     related: ["/services/clutch-replacement/", "/services/engine-diagnostics/"]
   },
@@ -233,7 +234,7 @@ const generalServices = [
     short: "Fast mechanical MOT repairs for brakes, wishbones, wheel bearings & exhausts (£70/hr labour).",
     desc: "MOT failure repairs in Birmingham for mechanical faults and advisories so customers can return for an MOT test elsewhere.",
     intro:
-      "Quick Solution Vehicles is not an MOT test centre — we repair failed mechanical items and advisories fast at our Sparkbrook workshop (£70/hr labour) so you can return to your chosen test centre for your retest. Send a photo of your MOT failure sheet on WhatsApp for a written quote.",
+      "Send a photo of your MOT failure sheet on WhatsApp for a quote on mechanical failures or advisories.",
     points: ["Brakes, wishbones, springs, wheel bearings, exhausts & emissions", "Transparent £70/hour mechanical labour — written price before work", "Same-day turnaround on routine MOT items (subject to parts & booking)"],
     related: ["/services/brakes/", "/services/suspension-steering-repairs/", "/services/wheel-bearing-replacement/", "/services/exhaust-repairs/", "/services/servicing/"]
   },
@@ -478,8 +479,8 @@ function contactButtons(location = "content", quoteHref = "/contact/#quote", mes
     '<a class="button button-quote" data-contact-location="'+location+'" href="'+quoteHref+'">Get a free quote</a></div>';
 }
 const quotePages = new Set(["/", "/contact/", "/pricing/"]);
-function form(job = "servicing_repair", id) { return quoteForm({ job, id, business, whatsapp }); }
-function footer(quoteHref, hasJumpMenu) {
+function form(job = "servicing_repair", id, context = {}) { return quoteForm({ job, id, business, whatsapp, ...context }); }
+function footer(quoteHref, hasJumpMenu, messageLink) {
   const repairLinks = [
     ["Servicing", "servicing"], ["Brakes", "brakes"], ["Suspension & wishbones", "suspension-steering-repairs"],
     ["MOT repairs", "mot-failure-repairs"], ["Clutch", "clutch-replacement"], ["Gearbox repairs", "gearbox-repairs"],
@@ -494,7 +495,7 @@ function footer(quoteHref, hasJumpMenu) {
   const areaLinks = areaPages.map(({ name, slug }) => [name, "/areas/"+slug+"/"]);
   const directory = allServices.map(s => [s.title.replace(/(?: in|,) Birmingham| Birmingham$/, ""), "/services/"+s.slug+"/"]);
   return '<footer class="site-footer"><div class="footer-main"><div class="footer-grid">'+
-    '<div class="footer-contact"><h2>'+business.legalName+'</h2><ul class="footer-contact-links"><li><a data-contact-location="footer" href="tel:'+business.primaryTel+'">'+business.primaryPhone+'</a></li><li><a data-contact-location="footer" href="'+whatsapp+'">WhatsApp</a></li><li><a href="mailto:'+business.email+'">'+business.email+'</a></li></ul><address>'+business.address+'</address><p>'+business.hours+'</p><a class="text-link" href="'+maps+'">Directions</a></div>'+
+    '<div class="footer-contact"><h2>'+business.legalName+'</h2><ul class="footer-contact-links"><li><a data-contact-location="footer" href="tel:'+business.primaryTel+'">'+business.primaryPhone+'</a></li><li><a data-contact-location="footer" href="'+messageLink+'">WhatsApp</a></li><li><a href="mailto:'+business.email+'">'+business.email+'</a></li></ul><address>'+business.address+'</address><p>'+business.hours+'</p><a class="text-link" href="'+maps+'">Directions</a></div>'+
     '<div class="footer-column"><h3>Popular repairs</h3><ul>'+links(repairLinks.map(([label, slug]) => [label, "/services/"+slug+"/"]))+'</ul><a class="text-link" href="/services/">All services →</a></div>'+
     '<div class="footer-column"><h3>Company</h3><ul>'+links(companyLinks)+'<li><button class="cookie-settings" type="button" data-cookie-settings>Cookie settings</button></li></ul></div>'+
     '</div><details class="footer-directory"><summary>All services &amp; areas</summary><ul>'+links(directory)+'</ul><h3>West Midlands areas</h3><ul>'+links(areaLinks)+'</ul><h3>Repair guides</h3><ul>'+links(repairGuides)+'</ul></details></div>'+
@@ -502,7 +503,7 @@ function footer(quoteHref, hasJumpMenu) {
     '<div class="mobile-dock">' +
     (hasJumpMenu ? '<a class="back-to-top" href="#top" hidden><span aria-hidden="true">↑</span> Back to top</a>' : '') +
     '<section class="consent-panel" data-consent-panel hidden aria-labelledby="consent-title"><h2 id="consent-title">Analytics and ad measurement cookies</h2><p>We use optional cookies to measure website use and Google Ads enquiries. <a href="/privacy/">Privacy &amp; cookies</a></p><div class="consent-actions"><button type="button" data-consent="accept">Accept</button><button type="button" data-consent="reject">Reject</button></div></section>' +
-    '<div class="mobile-call-bar" aria-label="Contact the workshop"><a data-contact-location="mobile_bar" aria-label="Call '+business.primaryPhone+'" href="tel:'+business.primaryTel+'">Call</a><a data-contact-location="mobile_bar" class="mobile-whatsapp" href="'+whatsapp+'">WhatsApp</a><a class="mobile-quote" data-contact-location="sticky" aria-label="Get a free quote" href="'+quoteHref+'">Quote</a></div></div>';
+    '<div class="mobile-call-bar" aria-label="Contact the workshop"><a data-contact-location="mobile_bar" aria-label="Call '+business.primaryPhone+'" href="tel:'+business.primaryTel+'">Call</a><a data-contact-location="mobile_bar" class="mobile-whatsapp" href="'+messageLink+'">WhatsApp</a><a class="mobile-quote" data-contact-location="sticky" aria-label="Get a free quote" href="'+quoteHref+'">Quote</a></div></div>';
 }
 const jumpLabels = new Map([
   ["Engine rebuild starting prices", "Rebuild prices"],
@@ -683,7 +684,7 @@ function heroPreloads(body) {
   return '<link rel="preload" as="image" href="'+mobile+'" media="(max-width: 760px)" fetchpriority="high" imagesrcset="'+mobile+' '+(timing ? "768" : "480")+'w" imagesizes="100vw">\n'+
     '<link rel="preload" as="image" href="'+desktop+'" media="(min-width: 761px)" fetchpriority="high" imagesrcset="'+desktop+' 1152w" imagesizes="100vw">\n';
 }
-function layout({ title, description, pathname, body, faqs = [], service, noindex = false, article, pageStyles }) {
+function layout({ title, description, pathname, body, faqs = [], service, noindex = false, article, pageStyles, messageLink = whatsapp, socialPhoto }) {
   const quoteHref = service || quotePages.has(pathname) || pathname.startsWith("/areas/") ? "#quote" : "/contact/#quote";
   if (pathname !== "/services/"+wetBelt.service.slug+"/" && (pathname.startsWith("/services/") || pathname === "/pricing/" || article)) {
     body = addJumpMenu(body, quoteHref, article ? "In this guide" : "On this page");
@@ -694,18 +695,18 @@ function layout({ title, description, pathname, body, faqs = [], service, noinde
   if (faqs.length) schemas.push(faqSchema(faqs));
   if (service) schemas.push(serviceSchema(service));
   const articleImages = article ? photos[article.photo].articleImages.map(urlFor) : [];
-  const socialImage = articleImages[0] || heroImage;
+  const socialImage = socialPhoto ? urlFor(socialPhoto.articleImages[0]) : articleImages[0] || heroImage;
   if (article) schemas.push({"@context":"https://schema.org","@type":"Article","@id":urlFor(pathname+"#article"),"image":articleImages,"headline":article.title,"description":article.description,"mainEntityOfPage":urlFor(pathname),"datePublished":article.published,"dateModified":article.updated,"author":{"@type":"Organization","name":business.legalName,"url":urlFor("/about/"),"logo":urlFor("/assets/qsv-logo.svg")},"publisher":{"@id":urlFor("/#business")}});
   return '<!doctype html>\n<html lang="en-GB">\n<head>\n<meta charset="utf-8">\n' + analyticsSnippet() +
     '\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>'+esc(title)+'</title>\n<meta name="description" content="'+esc(description)+'">\n' +
     '<meta name="robots" content="'+(noindex?'noindex, follow':'index, follow, max-image-preview:large')+'">\n<meta name="theme-color" content="#111827">\n' +
-    '<link rel="canonical" href="'+urlFor(pathname)+'">\n<meta property="og:type" content="'+(article?"article":"website")+'">\n<meta property="og:title" content="'+esc(title)+'">\n<meta property="og:description" content="'+esc(description)+'">\n<meta property="og:url" content="'+urlFor(pathname)+'">\n<meta property="og:image" content="'+socialImage+'">\n<meta property="og:image:alt" content="'+esc(article?photos[article.photo].alt:photos['5842'].alt)+'">\n' +
+    '<link rel="canonical" href="'+urlFor(pathname)+'">\n<meta property="og:type" content="'+(article?"article":"website")+'">\n<meta property="og:title" content="'+esc(title)+'">\n<meta property="og:description" content="'+esc(description)+'">\n<meta property="og:url" content="'+urlFor(pathname)+'">\n<meta property="og:image" content="'+socialImage+'">\n<meta property="og:image:alt" content="'+esc((socialPhoto || photos[article ? article.photo : "5842"]).alt)+'">\n' +
     '<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="'+esc(title)+'">\n<meta name="twitter:description" content="'+esc(description)+'">\n<meta name="twitter:image" content="'+socialImage+'">\n<link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48 64x64">\n<link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">\n<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" sizes="any">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">\n<link rel="stylesheet" href="/styles.css?v=20261125-menufix">\n<script defer src="/script.js?v=20261115-navigation"></script>\n' +
     heroPreloads(body) +
     (quoteHref === "#quote" ? '<script defer src="/quote-form.js?v=20261125-cro"></script>\n' : '') +
     (pageStyles ? '<link rel="stylesheet" href="'+pageStyles+'">\n' : '') +
     (hasJumpMenu ? '<link rel="stylesheet" href="/assets/mobile-service-sections.css?v=20261125-cro">\n<script defer src="/mobile-service-sections.js?v=20261115-sections"></script>\n' : '') +
-    schemas.map(jsonLd).join("\n")+'\n</head>\n<body>\n<div class="site-content"'+(hasJumpMenu ? ' id="top" tabindex="-1"' : '')+'>'+header(pathname)+'\n<main id="main-content"'+(pathname === "/" ? ' class="home-content"' : '')+'>'+body+'</main>\n'+footer(quoteHref, hasJumpMenu)+'\n</body>\n</html>\n';
+    schemas.map(jsonLd).join("\n")+'\n</head>\n<body>\n<div class="site-content"'+(hasJumpMenu ? ' id="top" tabindex="-1"' : '')+'>'+header(pathname)+'\n<main id="main-content"'+(pathname === "/" ? ' class="home-content"' : '')+'>'+body+'</main>\n'+footer(quoteHref, hasJumpMenu, messageLink)+'\n</body>\n</html>\n';
 }
 function breadcrumbs(current, parent) {
   const separator = '<span class="breadcrumb-separator" aria-hidden="true">/</span>';
@@ -713,12 +714,16 @@ function breadcrumbs(current, parent) {
     (parent ? '<a href="'+parent[1]+'">'+parent[0]+'</a>'+separator : '')+
     '<span aria-current="page">'+esc(current)+'</span></nav>';
 }
-function hero(kicker, title, copy, { lead = "", quoteHref = "/contact/#quote", priceLead, breadcrumb = "", hideEyebrow = false } = {}) {
+function hero(kicker, title, copy, { lead = "", quoteHref = "/contact/#quote", priceLead, facts, messageLink, breadcrumb = "", hideEyebrow = false } = {}) {
   return '<section class="page-hero'+(priceLead ? ' cost-hero' : '')+(hideEyebrow && title.length >= 55 ? ' long-title' : '')+'"><div class="page-hero-content">'+breadcrumb+'<p class="eyebrow"'+(hideEyebrow?' hidden':'')+'>'+esc(kicker)+'</p><h1>'+esc(title)+'</h1>'+
-    (priceLead ? '<p class="hero-offer">'+esc(priceLead)+'</p><p class="cost-disclaimer">'+costs.startingPrices+'</p>' : (lead ? '<p class="hero-offer">'+esc(lead)+'</p>' : ''))+contactButtons("hero", quoteHref)+
+    (priceLead || lead ? '<p class="hero-offer">'+esc(priceLead || lead)+'</p>' : '')+
+    (facts ? '<p class="hero-facts">'+esc(facts)+'</p>' : '')+
+    (priceLead && !facts ? '<p class="cost-disclaimer">'+costs.startingPrices+'</p>' : '')+
+    contactButtons("hero", quoteHref, messageLink)+
+    (priceLead && facts ? '<p class="cost-disclaimer">'+costs.startingPrices+'</p>' : '')+
     '<p class="page-hero-copy">'+esc(copy)+'</p><p class="hero-reassurance">Mon–Sat 10am–6pm · Sparkbrook, Birmingham B11 · All-makes garage</p></div></section>';
 }
-function cta(quoteHref) { return '<section class="section cta-band"><div><p class="section-kicker">Speak to the workshop</p><h2>Need a service, repair or fault checked?</h2><p>Send your registration, mileage and the work needed or symptoms. For an MOT failure, share the report; for a non-runner, call before arranging delivery.</p><p>Servicing · Brakes · Suspension · MOT repairs · Diagnostics · Engine rebuilds</p></div><div class="cta-actions">'+contactButtons("cta", quoteHref)+'<a href="mailto:'+business.email+'">Email '+business.email+'</a></div></section>'; }
+function cta(quoteHref, messageLink) { return '<section class="section cta-band"><div><p class="section-kicker">Speak to the workshop</p><h2>Need a service, repair or fault checked?</h2><p>Send your registration, mileage and the work needed or symptoms. For an MOT failure, share the report; for a non-runner, call before arranging delivery.</p><p>Servicing · Brakes · Suspension · MOT repairs · Diagnostics · Engine rebuilds</p></div><div class="cta-actions">'+contactButtons("cta", quoteHref, messageLink)+'<a href="mailto:'+business.email+'">Email '+business.email+'</a></div></section>'; }
 function inlineCopy(copy) {
   const pattern = /\[([^\]]+)\]\((\/[^\s)]+)\)/g;
   let html = '', cursor = 0;
@@ -768,7 +773,7 @@ const servicePriceNotes = {
   'brakes': 'Front brake pad fitting labour from £40 per side; front discs and pads fitting labour from £95 (parts and materials are additional). Same-day turnaround available, subject to parts and booking.',
   'suspension-steering-repairs': 'Wishbone / control arm fitting labour from £70; drop links fitting labour from £40; coil spring or shock absorber fitting labour from £55 (rear) / £90 (front). Parts are additional and confirmed by registration. Same-day turnaround available, subject to parts and booking.',
   'gearbox-repairs': 'Manual gearbox replacement fitting labour from £315 (automatic from £455); manual gearbox oil change labour from £45. Replacement units, fluids and any clutch parts are additional and quoted by registration.',
-  'mot-failure-repairs': 'Mechanical labour £70/hour: front brake pad fitting from £40/side, wishbone fitting from £70, wheel bearing fitting from £70, exhaust repairs from £55 (parts additional). Send your MOT failure sheet for a written quote.',
+  'mot-failure-repairs': 'Labour only (£70/hour): front brake pad fitting from £40/side, wishbone fitting from £70, anti-roll bar drop link fitting from £40, coil spring or shock absorber fitting from £55 rear / £90 front, wheel bearing fitting from £70 and exhaust repairs from £55. Parts are quoted by registration. Send your MOT failure sheet for a written quote.',
   'wheel-bearing-replacement': 'Wheel bearing fitting labour from £70 (parts and hub kits are additional and confirmed by registration). Same-day turnaround available, subject to parts and booking.',
   'cooling-system-repairs': 'Thermostat replacement labour from £70; standalone auxiliary-driven water pump fitting labour from £105 (parts and coolant are additional and confirmed by registration).',
   'battery-starter-alternator-repairs': 'Battery fitting labour from £25; starter motor or alternator fitting labour from £70 (parts are additional and confirmed by registration). Same-day turnaround available, subject to parts and booking.',
@@ -810,8 +815,6 @@ const heroOffers = {
   "servicing": "Choose the service your car needs. Oil and filter labour from £60",
   "brakes": "Same-day brakes: front pads labour from £40/side · Discs & pads from £95",
   "suspension-steering-repairs": "Wishbones labour from £70 · Drop links from £40 · Shocks & springs from £55",
-  "gearbox-repairs": "Manual gearbox fitting labour from £315 · Gearbox oil change from £45",
-  "mot-failure-repairs": "Same-day mechanical MOT repairs (£70/hr labour) — WhatsApp your failure sheet",
   "wheel-bearing-replacement": "Wheel bearing fitting labour from £70 · Parts quoted by registration",
   "cooling-system-repairs": "Thermostats labour from £70 · Standalone water pumps labour from £105",
   "battery-starter-alternator-repairs": "Battery fitting labour from £25 · Starter & alternator labour from £70",
@@ -851,7 +854,10 @@ const wetBeltStyles = "/assets/wet-belt.css?v=20261105-mobile";
 function renderService(service) {
   const cost = costLandings[service.slug];
   const costHtml = cost ? costs.costSection(cost.heading, cost.rows, esc, cost) : "";
-  const priceLead = cost ? cost.rows[0][0]+" · From £"+cost.rows[0][1] : "";
+  const landing = paidLandings[service.slug];
+  const priceLead = service.slug === timingServices.cambeltSlug
+    ? "Cambelt & water pump: small petrol from £" + costs.cambelt[0][1] + " · VW/Audi 1.6/2.0 TDI from £" + costs.cambelt[1][1]
+    : cost ? cost.rows[0][0]+" · From £"+cost.rows[0][1] : "";
   const replacementLanding = service.slug === "engine-rebuild-birmingham";
   const isRebuild = Boolean(service.rebuild) || rebuildSlugs.has(service.slug);
   const job = service.jobType || (isRebuild ? "engine_rebuild" : {
@@ -873,16 +879,26 @@ function renderService(service) {
   }[service.slug] || "servicing_repair");
   const hasSteps = isRebuild || ["timing_chain", "clutch", "diagnostics", "vag_engine_timing", "cambelt", "wet_belt"].includes(job);
   const recoveryMode = service.beyondTenMiles ? "upfront" : isRebuild;
-  const top = trustStrip(maps, recoveryMode) + form(job) + (hasSteps ? nextSteps() : "");
-  const bottom = mobileSections.paths.has("/services/"+service.slug+"/") ? mobileSections.quoteReturn() : form(job, "quote-bottom");
+  const messageLink = landing ? whatsapp.split("?")[0] + "?text=" + encodeURIComponent(
+    "Hi Quick Solution Vehicles, I'd like a quote for " + landing.job + ".\nRegistration: \nMileage: \n" + landing.prompt + " "
+  ) : whatsapp;
+  const formContext = {
+    whatsapp: messageLink,
+    engine: isRebuild || service.slug === "used-engine-supply-and-fit-birmingham",
+    standardWarranty: landing?.showStandardWarranty,
+    sameDay: service.slug === "wheel-bearing-replacement"
+  };
+  const layoutContext = { messageLink, socialPhoto: job === "wet_belt" ? photos["0429"] : undefined };
+  const top = trustStrip(maps, recoveryMode) + form(job, undefined, formContext) + (hasSteps ? nextSteps() : "");
+  const bottom = mobileSections.paths.has("/services/"+service.slug+"/") ? mobileSections.quoteReturn() : form(job, "quote-bottom", formContext);
   const breadcrumbTitle = {
     [wetBelt.service.slug]: "Wet belt replacement",
     [timingServices.vagSlug]: "VW Group engine and timing repairs",
     [timingServices.cambeltSlug]: "Cambelt replacement"
   }[service.slug] || service.title;
   const breadcrumb = breadcrumbs(breadcrumbTitle, ["Services", "/services/"]);
-  const serviceHero = (kicker, title, copy) => hero(kicker, title, copy, { breadcrumb, hideEyebrow: true, lead: heroOffers[service.slug] || service.short, quoteHref: "#quote", priceLead: replacementLanding ? "Rebuilds from £3,000 · Used replacements from £"+cost.rows[0][1] : priceLead });
-  const serviceButtons = (location, messageLink) => contactButtons(location, "#quote", messageLink);
+  const serviceHero = (kicker, title, copy) => hero(kicker, title, copy, { breadcrumb, hideEyebrow: true, lead: landing?.price || heroOffers[service.slug] || service.short, quoteHref: "#quote", priceLead: replacementLanding ? "Rebuilds from £3,000 · Used replacements from £"+cost.rows[0][1] : priceLead, facts: landing?.facts, messageLink });
+  const serviceButtons = location => contactButtons(location, "#quote", messageLink);
   const serviceReviews = () => reviewSection(service.slug);
   // The custom landings keep their existing jump links when this gallery is added.
   const galleryHeading = service.customerLanding || service.timingLanding ? "Workshop photos" : undefined;
@@ -893,24 +909,24 @@ function renderService(service) {
     const scope = service.quoteOnly ? "Inspection findings determine the parts and labour." : "Other repairs: quote by registration. Starting prices do not confirm universal parts or fitting inclusions.";
     const priceNotes = '<p class="cost-disclaimer">'+disclaimer+'</p>'+warranty+'<p>'+scope+'</p>';
     const prices = '<section class="section service-detail landing-cost"><h2>Prices and quotations</h2><div class="wet-prices">'+service.priceRows.map(([name, price]) => '<article class="wet-price-card"><h3>'+esc(name)+'</h3><p class="wet-price">'+esc(price)+'</p></article>').join("")+'</div>'+priceNotes+'</section>';
-    const body = serviceHero("Independent all-makes workshop", service.title, service.intro) + prices + top + sections(service.sections) + gallery + serviceReviews() + faqsHtml(service.faqs) + (service.related?.length ? related(service) : "") + cta("#quote-bottom") + bottom;
+    const body = serviceHero("Independent all-makes workshop", service.title, service.intro) + prices + top + sections(service.sections) + gallery + serviceReviews() + faqsHtml(service.faqs) + (service.related?.length ? related(service) : "") + cta("#quote-bottom", messageLink) + bottom;
     const pathname = "/services/"+service.slug+"/";
-    writePage(pathname, layout({ title: service.metaTitle, description: service.desc, pathname, body, faqs: service.faqs, service }));
+    writePage(pathname, layout({ title: service.metaTitle, description: service.desc, pathname, body, faqs: service.faqs, service, ...layoutContext }));
     return;
   }
   if (service.timingLanding) {
     const pathname = "/services/" + service.slug + "/";
-    writePage(pathname, layout({ title: service.metaTitle, description: service.desc, pathname, service, faqs: service.faqs, body: timingServices.render(service, { hero: serviceHero, sections, reviewSection: () => gallery + serviceReviews(), faqsHtml, contactButtons: serviceButtons, esc, top, bottom, business, costHtml }) }));
+    writePage(pathname, layout({ title: service.metaTitle, description: service.desc, pathname, service, faqs: service.faqs, ...layoutContext, body: timingServices.render(service, { hero: serviceHero, sections, reviewSection: () => gallery + serviceReviews(), faqsHtml, contactButtons: serviceButtons, esc, top, bottom, business, costHtml }) }));
     return;
   }
   if (service.slug === wetBelt.service.slug) {
     const pathname = "/services/" + service.slug + "/";
     const faqSection = '<section class="wet-soft" id="wet-questions">';
-    const body = wetBelt.render({ esc, breadcrumb, jumpMenu, business, maps, reviewSection: serviceReviews, contactButtons: serviceButtons, top, bottom, payment })
+    const body = wetBelt.render({ esc, breadcrumb, jumpMenu, business, maps, reviewSection: serviceReviews, contactButtons: serviceButtons, top, bottom, payment, whatsapp: messageLink, facts: landing.facts })
       .replace(faqSection, gallery + faqSection);
     writePage(pathname, layout({ title: service.metaTitle, description: service.desc, pathname,
       body, faqs: wetBelt.faqs, service,
-      pageStyles: wetBeltStyles }));
+      pageStyles: wetBeltStyles, ...layoutContext }));
     return;
   }
   const extra = serviceDetails[service.slug] || { sections: [], faqs: [] };
@@ -923,6 +939,7 @@ function renderService(service) {
     '<div class="service-pricing-link"><a href="/pricing/">Workshop prices &amp; engine rebuild starting prices</a></div>';
   if (!showEnginePrices && servicePriceNotes[service.slug]) body+='<aside class="service-price-note"><strong>Starting price:</strong> '+esc(servicePriceNotes[service.slug])+(isRebuild ? " "+payment+"." : "")+' <a href="/pricing/">See pricing details</a></aside>';
   if(isRebuild) body+='<section class="trust-strip" aria-label="Engine rebuild terms"><span>'+(service.beyondTenMiles ? 'UK-wide recovery quoted upfront (free within 10 miles of B11 on rebuilds)' : 'Free recovery within 10 miles of B11 (rebuilds)')+'</span><span>£50 diagnostic credited on any same-visit repair</span><span>Standard warranty: '+warranty+'.</span><span>Typical turnaround 1–3 weeks</span><span>'+payment+'.</span></section>';
+  if (landing?.showStandardWarranty) body+='<section class="section assurance-strip"><p><strong>Standard warranty:</strong> '+costs.repairWarranty+', subject to the written job terms.</p></section>';
   if(showEnginePrices) body+='<section class="section service-detail" aria-labelledby="engine-prices"><p class="section-kicker">Clear starting prices</p><h2 id="engine-prices">Engine rebuild starting prices</h2>'+priceTable('Engine rebuild starting prices', enginePrices)+(replacementLanding ? '<p class="cost-disclaimer">'+costs.startingPrices+'</p><p class="pricing-note">'+payment+'.</p>' : '<p class="pricing-note">Starting prices, not fixed quotes. The final price and repair scope are confirmed after inspection. '+payment+'.</p>')+serviceButtons("engine_prices")+'</section>'+(replacementLanding ? costHtml : "");
   if(service.heroIntro) body+=sections([["Discuss your engine rebuild",service.opening]]);
   if(service.points) body+='<section class="section intro-grid"><div><h2>'+esc(service.short)+'</h2></div><div class="intro-copy"><p>'+esc(service.desc)+'</p><ul class="check-list">'+service.points.map(p=>'<li>'+esc(p)+'</li>').join("")+'</ul></div></section>';
@@ -937,9 +954,9 @@ function renderService(service) {
   if(service.slug==="timing-chain-replacement") body+=serviceReviews();
   body+=faqsHtml(faqs)+related(service);
   if(isRebuild||["timing-chain-replacement","clutch-replacement","engine-diagnostics"].includes(service.slug)) body+=guideCards(service.slug);
-  body+=cta("#quote-bottom")+bottom;
+  body+=cta("#quote-bottom", messageLink)+bottom;
   const pathname="/services/"+service.slug+"/";
-  writePage(pathname,layout({title:replacementLanding ? "Engine Rebuild & Replacement Birmingham | QuickVS" : service.metaTitle||service.title+" | Quick Solution Vehicles",description:service.metaDescription||service.desc,pathname,body,faqs,service}));
+  writePage(pathname,layout({title:replacementLanding ? "Engine Rebuild & Replacement Birmingham | QuickVS" : service.metaTitle||service.title+" | Quick Solution Vehicles",description:service.metaDescription||service.desc,pathname,body,faqs,service,...layoutContext}));
 }
 const homeFaqs = [
   ["Can you repair a car that has failed its MOT?","Yes. We repair mechanical MOT failures and advisories, including brakes and suspension, with same-day turnaround available on routine repairs (subject to parts and booking). We do not conduct MOT tests or retests; those are carried out at a testing station."],
