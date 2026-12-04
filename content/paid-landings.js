@@ -10,7 +10,7 @@ module.exports = {
   "ford-ecoboost-wet-belt-birmingham": {
     job: "a Ford 1.0 EcoBoost wet belt replacement",
     prompt: wetBeltPrompt,
-    facts: "Fiesta, Focus, EcoSport & B-Max · " + wetBeltFacts
+    facts: wetBeltFacts
   },
   "ford-transit-ecoblue-wet-belt-birmingham": {
     job: "a Ford Transit 2.0 EcoBlue wet belt replacement",

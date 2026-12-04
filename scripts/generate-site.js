@@ -681,11 +681,13 @@ function heroPreloads(body) {
   const heroClass = body.match(/<section class="([^"]*\bpage-hero\b[^"]*)"/)?.[1];
   if (!heroClass) return "";
   const timing = heroClass.split(" ").includes("timing-page-hero");
-  const mobile = "/assets/workshop/dismantled-engine-block-assessment-"+(timing ? "768" : "480")+".webp";
+  const fordWetBelt = heroClass.split(" ").includes("ford-wet-belt-hero");
+  const mobileWidth = timing ? 768 : 480;
+  const mobile = "/assets/workshop/dismantled-engine-block-assessment-"+mobileWidth+".webp";
   const desktop = "/assets/workshop/dismantled-engine-block-assessment-"+(timing ? "1152.webp" : "16x9.jpg");
   // Each media query has one exact background URL: a wider srcset candidate
   // would preload a different file and make the browser download both.
-  return '<link rel="preload" as="image" href="'+mobile+'" media="(max-width: 760px)" fetchpriority="high" imagesrcset="'+mobile+' '+(timing ? "768" : "480")+'w" imagesizes="100vw">\n'+
+  return (fordWetBelt ? "" : '<link rel="preload" as="image" href="'+mobile+'" media="(max-width: 760px)" fetchpriority="high" imagesrcset="'+mobile+' '+mobileWidth+'w" imagesizes="100vw">\n')+
     '<link rel="preload" as="image" href="'+desktop+'" media="(min-width: 761px)" fetchpriority="high" imagesrcset="'+desktop+' 1152w" imagesizes="100vw">\n';
 }
 function layout({ title, description, pathname, body, faqs = [], service, noindex = false, article, pageStyles, messageLink = whatsapp, socialPhoto }) {
@@ -718,12 +720,15 @@ function breadcrumbs(current, parent) {
     (parent ? '<a href="'+parent[1]+'">'+parent[0]+'</a>'+separator : '')+
     '<span aria-current="page">'+esc(current)+'</span></nav>';
 }
-function hero(kicker, title, copy, { lead = "", quoteHref = "/contact/#quote", priceLead, facts, messageLink, breadcrumb = "", hideEyebrow = false, showEmail = false } = {}) {
-  return '<section class="page-hero'+(priceLead ? ' cost-hero' : '')+(hideEyebrow && title.length >= 55 ? ' long-title' : '')+'"><div class="page-hero-content">'+breadcrumb+'<p class="eyebrow"'+(hideEyebrow?' hidden':'')+'>'+esc(kicker)+'</p><h1>'+esc(title)+'</h1>'+
-    (priceLead || lead ? '<p class="hero-offer">'+esc(priceLead || lead)+'</p>' : '')+
-    (facts ? '<p class="hero-facts">'+esc(facts)+'</p>' : '')+
+function hero(kicker, title, copy, { lead = "", quoteHref = "/contact/#quote", priceLead, facts, messageLink, breadcrumb = "", hideEyebrow = false, showEmail = false, fordWetBelt } = {}) {
+  const offer = fordWetBelt ? "Planned belt change from "+fordWetBelt.price : priceLead || lead;
+  const factsHtml = facts ? '<p class="hero-facts">'+esc(facts)+'</p>' : '';
+  return '<section class="page-hero'+(priceLead ? ' cost-hero' : '')+(hideEyebrow && title.length >= 55 ? ' long-title' : '')+(fordWetBelt ? ' ford-wet-belt-hero' : '')+'"><div class="page-hero-content">'+breadcrumb+'<p class="eyebrow"'+(hideEyebrow?' hidden':'')+'>'+esc(kicker)+'</p><h1>'+esc(title)+'</h1>'+
+    (offer ? '<p class="hero-offer">'+esc(offer)+'</p>' : '')+
+    (fordWetBelt ? '<p class="hero-eligibility">'+esc(fordWetBelt.eligibility)+'</p>' : factsHtml)+
     (priceLead && !facts ? '<p class="cost-disclaimer">'+costs.startingPrices+'</p>' : '')+
     contactButtons("hero", quoteHref, messageLink, showEmail)+
+    (fordWetBelt ? factsHtml : '')+
     (priceLead && facts ? '<p class="cost-disclaimer">'+costs.startingPrices+'</p>' : '')+
     '<p class="page-hero-copy">'+esc(copy)+'</p><p class="hero-reassurance">Mon–Sat 10am–6pm · Sparkbrook, Birmingham B11 · All-makes garage</p></div></section>';
 }
@@ -855,6 +860,19 @@ const costLandings = {
 };
 const wetBeltStyles = "/assets/wet-belt.css?v=20261105-mobile";
 
+function fordWetBeltPrices(service) {
+  const cards = growthServices.filter(option => option.fordWetBelt).map(option => {
+    const { model, price } = option.fordWetBelt;
+    const label = option.slug === service.slug ? esc(model) :
+      '<a class="text-link" href="/services/'+option.slug+'/">'+esc(model)+'</a>';
+    return '<article class="wet-price-card"><h3>'+label+'</h3><p class="wet-price">From '+esc(price)+'</p></article>';
+  }).join("");
+  return '<section class="section service-detail landing-cost"><h2>Ford wet belt prices</h2>'+
+    '<p>Starting prices are for planned replacement. Failed belts are quoted separately.</p>'+
+    '<div class="wet-prices">'+cards+'</div>'+
+    '<p class="cost-disclaimer">Includes the wet belt and a free oil and filter service. Sump and oil pickup work are quoted separately. Final price agreed in writing before work.</p></section>';
+}
+
 function renderService(service) {
   const cost = costLandings[service.slug];
   const costHtml = cost ? costs.costSection(cost.heading, cost.rows, esc, cost) : "";
@@ -902,7 +920,7 @@ function renderService(service) {
     [timingServices.cambeltSlug]: "Cambelt replacement"
   }[service.slug] || service.title;
   const breadcrumb = breadcrumbs(breadcrumbTitle, ["Services", "/services/"]);
-  const serviceHero = (kicker, title, copy) => hero(kicker, title, copy, { breadcrumb, hideEyebrow: true, lead: landing?.price || heroOffers[service.slug] || service.short, quoteHref: "#quote", priceLead: replacementLanding ? "Rebuilds from £3,000 · Used replacements from £"+cost.rows[0][1] : priceLead, facts: landing?.facts, messageLink, showEmail: service.heroEmail });
+  const serviceHero = (kicker, title, copy) => hero(kicker, title, copy, { breadcrumb, hideEyebrow: true, lead: landing?.price || heroOffers[service.slug] || service.short, quoteHref: "#quote", priceLead: replacementLanding ? "Rebuilds from £3,000 · Used replacements from £"+cost.rows[0][1] : priceLead, facts: landing?.facts, messageLink, showEmail: service.heroEmail, fordWetBelt: service.fordWetBelt });
   const serviceButtons = location => contactButtons(location, "#quote", messageLink);
   const serviceReviews = () => reviewSection(service.slug);
   // The custom landings keep their existing jump links when this gallery is added.
@@ -913,10 +931,11 @@ function renderService(service) {
     const warranty = service.slug === "used-engine-supply-and-fit-birmingham" ? "<p>Used-engine warranty: "+costs.usedEngineWarranty+".</p>" : "";
     const scope = service.quoteOnly ? "Inspection findings determine the parts and labour." : "Other repairs: quote by registration. Starting prices do not confirm universal parts or fitting inclusions.";
     const priceNotes = '<p class="cost-disclaimer">'+disclaimer+'</p>'+warranty+'<p>'+scope+'</p>';
-    const prices = '<section class="section service-detail landing-cost"><h2>Prices and quotations</h2><div class="wet-prices">'+service.priceRows.map(([name, price]) => '<article class="wet-price-card"><h3>'+esc(name)+'</h3><p class="wet-price">'+esc(price)+'</p></article>').join("")+'</div>'+priceNotes+'</section>';
+    const prices = service.fordWetBelt ? fordWetBeltPrices(service) :
+      '<section class="section service-detail landing-cost"><h2>Prices and quotations</h2><div class="wet-prices">'+service.priceRows.map(([name, price]) => '<article class="wet-price-card"><h3>'+esc(name)+'</h3><p class="wet-price">'+esc(price)+'</p></article>').join("")+'</div>'+priceNotes+'</section>';
     const body = serviceHero("Independent all-makes workshop", service.title, service.intro) + prices + top + sections(service.sections) + gallery + serviceReviews() + faqsHtml(service.faqs) + (service.related?.length ? related(service) : "") + cta("#quote-bottom", messageLink) + bottom;
     const pathname = "/services/"+service.slug+"/";
-    writePage(pathname, layout({ title: service.metaTitle, description: service.desc, pathname, body, faqs: service.faqs, service, ...layoutContext }));
+    writePage(pathname, layout({ title: service.metaTitle, description: service.desc, pathname, body, faqs: service.faqs, service, pageStyles: service.fordWetBelt ? "/assets/ford-wet-belt.css" : undefined, ...layoutContext }));
     return;
   }
   if (service.timingLanding) {
