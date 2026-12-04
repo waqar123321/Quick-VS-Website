@@ -13,7 +13,7 @@ module.exports = [
     fordWetBelt: {
       model: "Ford 1.0 EcoBoost",
       price: "£850",
-      eligibility: "Eligible 1.0 EcoBoost models, including Fiesta and EcoSport. Send your reg to confirm."
+      eligibility: "Eligible 1.0 EcoBoost Fiesta, Focus, EcoSport and B-Max. Send your reg to confirm."
     },
     sections: [
       [
@@ -71,7 +71,7 @@ module.exports = [
     fordWetBelt: {
       model: "Ford Transit & Custom 2.0 EcoBlue",
       price: "£1,050",
-      eligibility: "Eligible 2.0 EcoBlue Transit and Transit Custom vans. Send your reg to confirm."
+      eligibility: "2.0 EcoBlue Transit & Custom. Send your reg to confirm."
     },
     sections: [
       [
