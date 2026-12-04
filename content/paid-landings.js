@@ -47,6 +47,24 @@ module.exports = {
     price: "Wishbone fitting labour from £70 · Drop links from £40 · Shocks & springs from £55",
     showStandardWarranty: true
   },
+  "brakes": {
+    job: "brake work",
+    prompt: "Symptoms (squealing, grinding, soft pedal, warning light):",
+    facts: "Same-day on routine brake work, subject to parts and booking · Parts priced by registration · 6 months or 10,000 miles warranty on the work",
+    showStandardWarranty: true
+  },
+  "suspension-steering-repairs": {
+    job: "suspension repairs",
+    prompt: "Symptoms (knocking, clunking, MOT advisory):",
+    facts: "Same-day on routine suspension repairs, subject to parts and booking · Parts priced by registration · 6 months or 10,000 miles warranty on the work",
+    showStandardWarranty: true
+  },
+  "battery-starter-alternator-repairs": {
+    job: "a starter motor or alternator replacement",
+    prompt: "Symptoms (clicking, slow cranking, battery light):",
+    facts: "Same-day on starter motors and alternators, subject to parts and booking · Parts priced by registration · Non-runner? Recovery quoted upfront",
+    showStandardWarranty: true
+  },
   "wheel-bearing-replacement": {
     job: "a wheel bearing replacement",
     prompt: "Which corner is noisy:",
