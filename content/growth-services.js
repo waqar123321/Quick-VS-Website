@@ -9,20 +9,20 @@ module.exports = [
     metaTitle: "Ford 1.0 EcoBoost Wet Belt Birmingham | From £850 | QuickVS",
     desc: "Ford 1.0 EcoBoost wet belt replacement in Birmingham from £850 with a free oil & filter service included. Fiesta, Focus & EcoSport. 6-month / 10k warranty.",
     short: "Ford 1.0 EcoBoost wet belt from £850 · Free oil & filter service included",
-    intro: "We identify whether your engine uses a wet belt before quoting. Send your registration and mileage, and tell us about any warning lights.",
-    priceRows: [
-      ["Ford 1.0 EcoBoost wet belt", "From £850"],
-      ["Oil & filter service (included)", "FREE"],
-      ["Turnaround (subject to parts & availability)", "Usually within 48 hours"]
-    ],
+    intro: "When you get in touch, tell us your mileage and about any warning lights.",
+    fordWetBelt: {
+      model: "Ford 1.0 EcoBoost",
+      price: "£850",
+      eligibility: "Eligible 1.0 EcoBoost models, including Fiesta and EcoSport. Send your reg to confirm."
+    },
     sections: [
       [
         "Which Ford 1.0 EcoBoost engines use a wet timing belt",
-        "Earlier Ford 1.0 EcoBoost petrol engines fitted to the Fiesta, Focus, EcoSport, B-Max, C-Max and Mondeo run a wet timing belt inside the engine oil. Later 1.0 EcoBoost generations moved to a timing chain for the camshaft drive while retaining a wet oil-pump belt in many applications, so the tailgate badge alone is never enough to quote accurately.\n\nSend your registration, mileage and service history so we can verify the exact timing layout fitted to your car. For all wet-belt makes and starting prices side by side, see our [Birmingham wet belt replacement hub](/services/wet-belt-replacement/). Commercial van owners can also visit our [Ford Transit 2.0 EcoBlue wet belt page](/services/ford-transit-ecoblue-wet-belt-birmingham/)."
+        "Earlier Ford 1.0 EcoBoost petrol engines fitted to the Fiesta, Focus, EcoSport, B-Max, C-Max and Mondeo run a wet timing belt inside the engine oil. Later 1.0 EcoBoost generations moved to a timing chain for the camshaft drive while retaining a wet oil-pump belt in many applications, so the tailgate badge alone is never enough to quote accurately.\n\nSend your registration, mileage and service history so we can verify the exact timing layout fitted to your car."
       ],
       [
-        "Why the oil pickup strainer check and free oil service matter",
-        "Because the belt runs submerged in hot engine oil, ageing or wrong-spec oil causes the rubber belt to shed fibres and teeth. That debris collects in the sump and can restrict the oil pump pickup strainer, starving the turbocharger and bearings of oil pressure.\n\nEvery EcoBoost wet belt replacement includes a free oil and filter service using correct-specification oil alongside the timing belt kit, applicable oil-pump drive belt, tensioners, seals and required fixings. Where belt deterioration or debris is found, checking the oil pickup and lubrication system is essential before returning the car to the road."
+        "Why a worn wet belt can affect oil pressure",
+        "Because the belt runs submerged in hot engine oil, ageing or wrong-spec oil causes the rubber belt to shed fibres and teeth. That debris collects in the sump and can restrict the oil pump pickup strainer, starving the turbocharger and bearings of oil pressure."
       ],
       [
         "Warning signs: stop immediately if the red oil light appears",
@@ -56,9 +56,6 @@ module.exports = [
       ]
     ],
     related: [
-      "/services/wet-belt-replacement/",
-      "/services/ford-transit-ecoblue-wet-belt-birmingham/",
-      "/services/peugeot-citroen-puretech-wet-belt-birmingham/",
       "/services/engine-rebuild-birmingham/"
     ]
   },
@@ -70,24 +67,24 @@ module.exports = [
     metaTitle: "Ford Transit 2.0 EcoBlue Wet Belt Birmingham | £1,050 | QuickVS",
     desc: "Ford Transit & Custom 2.0 EcoBlue wet belt replacement in Birmingham from £1,050 with a free oil & filter service included. 6-month / 10k warranty.",
     short: "Ford Transit & Custom 2.0 EcoBlue wet belt from £1,050 · Free oil & filter service included",
-    intro: "We cover applicable 2.0 EcoBlue Transit and Transit Custom vans. Send your registration, mileage and any warning lights so we can check your engine.",
-    priceRows: [
-      ["2.0 EcoBlue wet belt (Transit / Custom)", "From £1,050"],
-      ["Oil & filter service (included)", "FREE"],
-      ["Turnaround (subject to parts & availability)", "Usually within 48 hours"]
-    ],
+    intro: "When you get in touch, tell us your mileage and about any warning lights.",
+    fordWetBelt: {
+      model: "Ford Transit & Custom 2.0 EcoBlue",
+      price: "£1,050",
+      eligibility: "Eligible 2.0 EcoBlue Transit and Transit Custom vans. Send your reg to confirm."
+    },
     sections: [
       [
         "Built for working vans: minimise downtime across the West Midlands",
-        "Every day a Transit or Transit Custom sits off the road costs you work. Planned 2.0 EcoBlue wet belt jobs are scheduled cleanly at our 4-ramp Sparkbrook workshop and are usually completed within 48 hours of drop-off, subject to parts and workshop availability.\n\nSend your registration, mileage and service history so we can verify parts before you bring the van in. You can compare all wet-belt makes on our [Birmingham wet belt replacement hub](/services/wet-belt-replacement/). If your belt has already snapped or caused internal damage, see our [Ford Transit 2.0 EcoBlue engine rebuild page](/services/ford-transit-ecoblue-engine-rebuild-uk/)."
+        "Every day a Transit or Transit Custom sits off the road costs you work. Planned 2.0 EcoBlue wet belt jobs are scheduled cleanly at our 4-ramp Sparkbrook workshop and are usually completed within 48 hours of drop-off, subject to parts and workshop availability.\n\nSend your registration, mileage and service history so we can verify parts before you bring the van in. If your belt has already snapped or caused internal damage, see our [Ford Transit 2.0 EcoBlue engine rebuild page](/services/ford-transit-ecoblue-engine-rebuild-uk/)."
       ],
       [
-        "What is included in a planned 2.0 EcoBlue wet belt job",
-        "Every 2.0 EcoBlue wet belt replacement includes a free oil and filter service using correct-specification oil, alongside the timing belt, applicable oil-pump drive belt, tensioners, seals and required single-use fixings.\n\nBecause degraded rubber material can contaminate the sump and oil pickup strainer, checking lubrication condition is part of doing the job properly rather than simply swapping a belt. Any additional wear or fault found during strip-down is agreed in writing before proceeding."
+        "If there is belt debris or an existing fault",
+        "Degraded rubber from the belt can contaminate the sump and oil pickup strainer. Any additional wear or fault found during strip-down is agreed in writing before proceeding."
       ],
       [
         "When to replace a Transit 2.0 EcoBlue wet belt",
-        "Ford revised replacement schedules for EcoBlue wet belts downward over time, and heavy urban stop-start use, high idling hours and fuel dilution from DPF regenerations accelerate belt degradation.\n\nDo not wait for a rattling noise or low oil-pressure warning. If your Transit has an unknown belt history, high mileage or approaching interval age, booking a planned £1,050 replacement (with free oil and filter service included) helps prevent a far costlier breakdown. For van servicing, clutches or brakes, see [servicing](/services/servicing/) and [clutch replacement](/services/clutch-replacement/)."
+        "Ford revised replacement schedules for EcoBlue wet belts downward over time, and heavy urban stop-start use, high idling hours and fuel dilution from DPF regenerations accelerate belt degradation.\n\nDo not wait for a rattling noise or low oil-pressure warning. If your Transit has an unknown belt history, high mileage or approaching interval age, booking a planned replacement helps prevent a far costlier breakdown. For van servicing, clutches or brakes, see [servicing](/services/servicing/) and [clutch replacement](/services/clutch-replacement/)."
       ],
       [
         "Already broken down? Recovery and transparent terms",
@@ -117,9 +114,7 @@ module.exports = [
       ]
     ],
     related: [
-      "/services/wet-belt-replacement/",
       "/services/ford-transit-ecoblue-engine-rebuild-uk/",
-      "/services/ford-ecoboost-wet-belt-birmingham/",
       "/services/clutch-replacement/"
     ]
   },
