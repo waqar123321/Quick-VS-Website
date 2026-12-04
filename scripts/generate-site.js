@@ -891,7 +891,7 @@ function renderService(service) {
     jobLabel: service.jobLabel,
     engine: isRebuild || service.slug === "used-engine-supply-and-fit-birmingham",
     standardWarranty: landing?.showStandardWarranty,
-    sameDay: service.slug === "wheel-bearing-replacement"
+    sameDay: service.slug === "wheel-bearing-replacement" || service.slug === "battery-starter-alternator-repairs"
   };
   const layoutContext = { messageLink, socialPhoto: job === "wet_belt" ? photos["0429"] : undefined };
   const top = trustStrip(maps, recoveryMode) + form(job, undefined, formContext) + (hasSteps ? nextSteps() : "");
