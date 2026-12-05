@@ -1,0 +1,47 @@
+.paid-landing-hero .hero-trust {
+  max-width: 46rem;
+  margin: 0 0 8px;
+  color: #f1f3f6;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.hero-trust a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.hero-trust span { display: inline-block; }
+
+.section.quote-location {
+  max-width: 640px;
+  padding-block: 0 24px;
+}
+
+.quote-location .contact-map { margin: 0; }
+
+@media (max-width: 760px) {
+  .paid-landing-hero :is(.page-hero-content, .wet-hero-grid) { padding-top: 8px; }
+  .paid-landing-hero .breadcrumbs { margin-bottom: 4px; }
+  .paid-landing-hero .contact-actions { margin: 6px 0; }
+  .paid-landing-hero .hero-offer { text-wrap: balance; }
+  .paid-landing-hero .hero-trust { font-size: 14px; line-height: 1.3; }
+}
+
+@media (max-width: 360px) {
+  .paid-landing-hero :is(.page-hero-content, .wet-hero-grid) { padding-top: 4px; }
+  .paid-landing-hero .breadcrumbs { margin-bottom: 3px; }
+  .paid-landing-hero:is(.page-hero, .wet-hero) .contact-actions { margin-block: 4px; }
+
+  .paid-landing-hero:is(.page-hero, .wet-hero) h1 {
+    margin-bottom: 5px;
+    font-size: 21px;
+    line-height: 1.06;
+  }
+
+  .paid-landing-hero:is(.page-hero, .wet-hero) :is(.hero-offer, .hero-eligibility) {
+    font-size: 15px;
+    line-height: 1.3;
+  }
+}

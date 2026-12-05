@@ -484,6 +484,10 @@ function contactButtons(location = "content", quoteHref = "/contact/#quote", mes
 }
 const quotePages = new Set(["/", "/contact/", "/pricing/"]);
 function form(job = "servicing_repair", id, context = {}) { return quoteForm({ job, id, business, whatsapp, ...context }); }
+function workshopLocationMap(location) {
+  const contactLocation = location ? ' data-contact-location="'+esc(location)+'"' : "";
+  return '<figure class="contact-map"><a href="'+maps+'"'+contactLocation+' aria-label="Open workshop location in Google Maps"><img src="/assets/workshop-location-map.png" width="640" height="320" loading="lazy" decoding="async" alt="Location map showing the workshop on Stratford Street North, Sparkbrook"></a><figcaption>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · Humanitarian map style</figcaption></figure>';
+}
 function footer(quoteHref, hasJumpMenu, messageLink) {
   const repairLinks = [
     ["Servicing", "servicing"], ["Brakes", "brakes"], ["Suspension & wishbones", "suspension-steering-repairs"],
@@ -690,7 +694,7 @@ function heroPreloads(body) {
   return (fordWetBelt ? "" : '<link rel="preload" as="image" href="'+mobile+'" media="(max-width: 760px)" fetchpriority="high" imagesrcset="'+mobile+' '+mobileWidth+'w" imagesizes="100vw">\n')+
     '<link rel="preload" as="image" href="'+desktop+'" media="(min-width: 761px)" fetchpriority="high" imagesrcset="'+desktop+' 1152w" imagesizes="100vw">\n';
 }
-function layout({ title, description, pathname, body, faqs = [], service, noindex = false, article, pageStyles, messageLink = whatsapp, socialPhoto }) {
+function layout({ title, description, pathname, body, faqs = [], service, noindex = false, article, pageStyles = [], messageLink = whatsapp, socialPhoto }) {
   const quoteHref = service || quotePages.has(pathname) || pathname.startsWith("/areas/") ? "#quote" : "/contact/#quote";
   if (pathname !== "/services/"+wetBelt.service.slug+"/" && (pathname.startsWith("/services/") || pathname === "/pricing/" || article)) {
     body = addJumpMenu(body, quoteHref, article ? "In this guide" : "On this page");
@@ -710,7 +714,7 @@ function layout({ title, description, pathname, body, faqs = [], service, noinde
     '<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="'+esc(title)+'">\n<meta name="twitter:description" content="'+esc(description)+'">\n<meta name="twitter:image" content="'+socialImage+'">\n<link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48 64x64">\n<link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">\n<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" sizes="any">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">\n<link rel="stylesheet" href="/styles.css?v=20261125-menufix">\n<script defer src="/script.js?v=20261115-navigation"></script>\n' +
     heroPreloads(body) +
     (quoteHref === "#quote" ? '<script defer src="/quote-form.js?v=20261125-cro"></script>\n' : '') +
-    (pageStyles ? '<link rel="stylesheet" href="'+pageStyles+'">\n' : '') +
+    pageStyles.map(href => '<link rel="stylesheet" href="'+href+'">\n').join("") +
     (hasJumpMenu ? '<link rel="stylesheet" href="/assets/mobile-service-sections.css?v=20261125-cro">\n<script defer src="/mobile-service-sections.js?v=20261115-sections"></script>\n' : '') +
     schemas.map(jsonLd).join("\n")+'\n</head>\n<body>\n<div class="site-content"'+(hasJumpMenu ? ' id="top" tabindex="-1"' : '')+'>'+header(pathname)+'\n<main id="main-content"'+(pathname === "/" ? ' class="home-content"' : '')+'>'+body+'</main>\n'+footer(quoteHref, hasJumpMenu, messageLink)+'\n</body>\n</html>\n';
 }
@@ -720,15 +724,17 @@ function breadcrumbs(current, parent) {
     (parent ? '<a href="'+parent[1]+'">'+parent[0]+'</a>'+separator : '')+
     '<span aria-current="page">'+esc(current)+'</span></nav>';
 }
-function hero(kicker, title, copy, { lead = "", quoteHref = "/contact/#quote", priceLead, facts, messageLink, breadcrumb = "", hideEyebrow = false, showEmail = false, fordWetBelt } = {}) {
+const paidLandingTrust = '<p class="hero-trust"><span><strong>★ '+esc(reviewSummary)+'</strong> ·</span> <span>'+esc(business.streetAddress)+', '+esc(business.postcode)+' ·</span> <span>Mon–Sat 10am–6pm · <a href="'+maps+'">Directions</a></span></p>';
+function hero(kicker, title, copy, { lead = "", quoteHref = "/contact/#quote", priceLead, facts, messageLink, breadcrumb = "", hideEyebrow = false, showEmail = false, fordWetBelt, heroTrust = "" } = {}) {
   const offer = fordWetBelt ? `${fordWetBelt.offerName} wet belt replacement from ${fordWetBelt.price} · Free oil & filter service` : priceLead || lead;
   const factsHtml = facts ? '<p class="hero-facts">'+esc(facts)+'</p>' : '';
-  return '<section class="page-hero'+(priceLead ? ' cost-hero' : '')+(hideEyebrow && title.length >= 55 ? ' long-title' : '')+(fordWetBelt ? ' ford-wet-belt-hero' : '')+'"><div class="page-hero-content">'+breadcrumb+'<p class="eyebrow"'+(hideEyebrow?' hidden':'')+'>'+esc(kicker)+'</p><h1>'+esc(title)+'</h1>'+
+  return '<section class="page-hero'+(priceLead ? ' cost-hero' : '')+(hideEyebrow && title.length >= 55 ? ' long-title' : '')+(fordWetBelt ? ' ford-wet-belt-hero' : '')+(heroTrust ? ' paid-landing-hero' : '')+'"><div class="page-hero-content">'+breadcrumb+'<p class="eyebrow"'+(hideEyebrow?' hidden':'')+'>'+esc(kicker)+'</p><h1>'+esc(title)+'</h1>'+
     (offer ? '<p class="hero-offer">'+esc(offer)+'</p>' : '')+
-    (fordWetBelt ? '<p class="hero-eligibility">'+esc(fordWetBelt.eligibility)+'</p>' : factsHtml)+
+    (fordWetBelt ? '<p class="hero-eligibility">'+esc(fordWetBelt.eligibility)+'</p>' : heroTrust ? "" : factsHtml)+
     (priceLead && !facts ? '<p class="cost-disclaimer">'+costs.startingPrices+'</p>' : '')+
     contactButtons("hero", quoteHref, messageLink, showEmail)+
-    (fordWetBelt ? factsHtml : '')+
+    heroTrust+
+    (fordWetBelt || heroTrust ? factsHtml : '')+
     (priceLead && facts ? '<p class="cost-disclaimer">'+costs.startingPrices+'</p>' : '')+
     '<p class="page-hero-copy">'+esc(copy)+'</p><p class="hero-reassurance">Mon–Sat 10am–6pm · Sparkbrook, Birmingham B11 · All-makes garage</p></div></section>';
 }
@@ -921,8 +927,15 @@ function renderService(service) {
     standardWarranty: landing?.showStandardWarranty,
     sameDay: service.slug === "wheel-bearing-replacement" || service.slug === "battery-starter-alternator-repairs"
   };
-  const layoutContext = { messageLink, socialPhoto: job === "wet_belt" ? photos["0429"] : undefined };
-  const top = trustStrip(maps, recoveryMode) + form(job, undefined, formContext) + (hasSteps ? nextSteps() : "");
+  const pageStyles = [
+    service.fordWetBelt && "/assets/ford-wet-belt.css",
+    service.slug === wetBelt.service.slug && wetBeltStyles,
+    landing && "/assets/paid-landings.css"
+  ].filter(Boolean);
+  const layoutContext = { messageLink, pageStyles, socialPhoto: job === "wet_belt" ? photos["0429"] : undefined };
+  const heroTrust = landing ? paidLandingTrust : "";
+  const quoteMap = landing?.showWorkshopMap ? '<div class="section quote-location">'+workshopLocationMap()+'</div>' : "";
+  const top = trustStrip(maps, recoveryMode) + form(job, undefined, formContext) + quoteMap + (hasSteps ? nextSteps() : "");
   const bottom = mobileSections.paths.has("/services/"+service.slug+"/") ? mobileSections.quoteReturn() : form(job, "quote-bottom", formContext);
   const breadcrumbTitle = {
     [wetBelt.service.slug]: "Wet belt replacement",
@@ -930,7 +943,7 @@ function renderService(service) {
     [timingServices.cambeltSlug]: "Cambelt replacement"
   }[service.slug] || service.title;
   const breadcrumb = breadcrumbs(breadcrumbTitle, ["Services", "/services/"]);
-  const serviceHero = (kicker, title, copy) => hero(kicker, title, copy, { breadcrumb, hideEyebrow: true, lead: landing?.price || heroOffers[service.slug] || service.short, quoteHref: "#quote", priceLead: replacementLanding ? "Rebuilds from £3,000 · Used replacements from £"+cost.rows[0][1] : priceLead, facts: landing?.facts, messageLink, showEmail: service.heroEmail, fordWetBelt: service.fordWetBelt });
+  const serviceHero = (kicker, title, copy) => hero(kicker, title, copy, { breadcrumb, hideEyebrow: true, lead: landing?.price || heroOffers[service.slug] || service.short, quoteHref: "#quote", priceLead: replacementLanding ? "Rebuilds from £3,000 · Used replacements from £"+cost.rows[0][1] : priceLead, facts: landing?.facts, messageLink, showEmail: service.heroEmail, fordWetBelt: service.fordWetBelt, heroTrust });
   const serviceButtons = location => contactButtons(location, "#quote", messageLink);
   const serviceReviews = () => reviewSection(service.slug);
   // The custom landings keep their existing jump links when this gallery is added.
@@ -946,7 +959,7 @@ function renderService(service) {
     const faqs = service.fordWetBelt ? [...service.faqs, fordWetBeltCostFaq] : service.faqs;
     const body = serviceHero("Independent all-makes workshop", service.title, service.intro) + prices + top + sections(service.sections) + gallery + serviceReviews() + faqsHtml(faqs) + (service.related?.length ? related(service) : "") + cta("#quote-bottom", messageLink) + bottom;
     const pathname = "/services/"+service.slug+"/";
-    writePage(pathname, layout({ title: service.metaTitle, description: service.desc, pathname, body, faqs, service, pageStyles: service.fordWetBelt ? "/assets/ford-wet-belt.css" : undefined, ...layoutContext }));
+    writePage(pathname, layout({ title: service.metaTitle, description: service.desc, pathname, body, faqs, service, ...layoutContext }));
     return;
   }
   if (service.timingLanding) {
@@ -957,11 +970,10 @@ function renderService(service) {
   if (service.slug === wetBelt.service.slug) {
     const pathname = "/services/" + service.slug + "/";
     const faqSection = '<section class="wet-soft" id="wet-questions">';
-    const body = wetBelt.render({ esc, breadcrumb, jumpMenu, business, maps, reviewSection: serviceReviews, contactButtons: serviceButtons, top, bottom, payment, whatsapp: messageLink, facts: landing.facts })
+    const body = wetBelt.render({ esc, breadcrumb, jumpMenu, business, maps, reviewSection: serviceReviews, contactButtons: serviceButtons, top, bottom, payment, whatsapp: messageLink, facts: landing.facts, heroTrust })
       .replace(faqSection, gallery + faqSection);
     writePage(pathname, layout({ title: service.metaTitle, description: service.desc, pathname,
-      body, faqs: wetBelt.faqs, service,
-      pageStyles: wetBeltStyles, ...layoutContext }));
+      body, faqs: wetBelt.faqs, service, ...layoutContext }));
     return;
   }
   const extra = serviceDetails[service.slug] || { sections: [], faqs: [] };
@@ -1091,7 +1103,7 @@ function renderPricing() {
 }
 function renderContact() {
   const body=hero("Contact the workshop","Get a quote for your service or repair.","Car servicing, brakes, clutches, wet belts (+ free oil service), MOT failure repairs or a major engine rebuild — send your reg for a reply within 30 minutes. £50 diagnostic credited on any same-visit repair.", { quoteHref: "#quote" })+trustStrip(maps, true)+form("other")+nextSteps()+
-    '<section class="section contact-grid"><div class="contact-card"><h2>Workshop details</h2><address>'+business.address+'</address><p><a href="tel:'+business.primaryTel+'">'+business.primaryPhone+'</a><br><a href="mailto:'+business.email+'">'+business.email+'</a></p><p>'+business.hours+'</p><p>'+payment+'.</p><p>Free recovery within 10 miles of B11 1BP when proceeding with an engine rebuild; UK-wide recovery quoted upfront. £50 diagnostic credited in full against any repair booked on the same visit.</p><p>Standard wet belt, timing chain, cambelt, clutch and engine rebuild warranty: '+warranty+'. Used engines: 3 months or 3,000 miles.</p><a class="text-link" href="'+maps+'">Google Maps &amp; directions</a><figure class="contact-map"><a href="'+maps+'" data-contact-location="contact" aria-label="Open workshop location in Google Maps"><img src="/assets/workshop-location-map.png" width="640" height="320" loading="lazy" decoding="async" alt="Location map showing the workshop on Stratford Street North, Sparkbrook"></a><figcaption>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · Humanitarian map style</figcaption></figure><p><strong>Parking &amp; access</strong><br>Call the workshop if you need help planning your arrival.</p><p><a class="text-link" href="/pricing/">How pricing and quotations work</a></p></div><div class="contact-panel"><h2>What to send on WhatsApp</h2><ul class="check-list"><li>Your name, vehicle registration, make/model and mileage</li><li>The service or repair you need, or the fault symptoms</li><li>A photograph of the MOT failure report, if relevant</li><li>Whether the vehicle drives safely or needs local / UK-wide recovery</li><li>Any existing fault report or useful photographs</li></ul><p>For serious engine faults, do not run a distressed engine just to record the noise. We will discuss the assessment needed before major work is agreed.</p>'+contactButtons("contact", "#quote")+'</div></section>'+reviewSection("", { limit: 3, home: true })+faqsHtml([homeFaqs[3], homeFaqs[4], homeFaqs[5], homeFaqs[6]])+cta("#quote")+mobileSections.quoteReturn();
+    '<section class="section contact-grid"><div class="contact-card"><h2>Workshop details</h2><address>'+business.address+'</address><p><a href="tel:'+business.primaryTel+'">'+business.primaryPhone+'</a><br><a href="mailto:'+business.email+'">'+business.email+'</a></p><p>'+business.hours+'</p><p>'+payment+'.</p><p>Free recovery within 10 miles of B11 1BP when proceeding with an engine rebuild; UK-wide recovery quoted upfront. £50 diagnostic credited in full against any repair booked on the same visit.</p><p>Standard wet belt, timing chain, cambelt, clutch and engine rebuild warranty: '+warranty+'. Used engines: 3 months or 3,000 miles.</p><a class="text-link" href="'+maps+'">Google Maps &amp; directions</a>'+workshopLocationMap("contact")+'<p><strong>Parking &amp; access</strong><br>Call the workshop if you need help planning your arrival.</p><p><a class="text-link" href="/pricing/">How pricing and quotations work</a></p></div><div class="contact-panel"><h2>What to send on WhatsApp</h2><ul class="check-list"><li>Your name, vehicle registration, make/model and mileage</li><li>The service or repair you need, or the fault symptoms</li><li>A photograph of the MOT failure report, if relevant</li><li>Whether the vehicle drives safely or needs local / UK-wide recovery</li><li>Any existing fault report or useful photographs</li></ul><p>For serious engine faults, do not run a distressed engine just to record the noise. We will discuss the assessment needed before major work is agreed.</p>'+contactButtons("contact", "#quote")+'</div></section>'+reviewSection("", { limit: 3, home: true })+faqsHtml([homeFaqs[3], homeFaqs[4], homeFaqs[5], homeFaqs[6]])+cta("#quote")+mobileSections.quoteReturn();
   writePage("/contact/",layout({title:"Contact Quick Solution Vehicles LTD | Birmingham Workshop",description:"Call 07522 179040 or WhatsApp your reg for servicing, wet belts, clutches, MOT repairs or engine rebuilds in Birmingham B11. £50 diag credited on repair.",pathname:"/contact/",body}));
 }
 function renderAbout() {
