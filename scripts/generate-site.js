@@ -721,7 +721,7 @@ function breadcrumbs(current, parent) {
     '<span aria-current="page">'+esc(current)+'</span></nav>';
 }
 function hero(kicker, title, copy, { lead = "", quoteHref = "/contact/#quote", priceLead, facts, messageLink, breadcrumb = "", hideEyebrow = false, showEmail = false, fordWetBelt } = {}) {
-  const offer = fordWetBelt ? "Planned belt change from "+fordWetBelt.price+" · Free oil & filter service included" : priceLead || lead;
+  const offer = fordWetBelt ? `${fordWetBelt.offerName} wet belt replacement from ${fordWetBelt.price} · Free oil & filter service` : priceLead || lead;
   const factsHtml = facts ? '<p class="hero-facts">'+esc(facts)+'</p>' : '';
   return '<section class="page-hero'+(priceLead ? ' cost-hero' : '')+(hideEyebrow && title.length >= 55 ? ' long-title' : '')+(fordWetBelt ? ' ford-wet-belt-hero' : '')+'"><div class="page-hero-content">'+breadcrumb+'<p class="eyebrow"'+(hideEyebrow?' hidden':'')+'>'+esc(kicker)+'</p><h1>'+esc(title)+'</h1>'+
     (offer ? '<p class="hero-offer">'+esc(offer)+'</p>' : '')+

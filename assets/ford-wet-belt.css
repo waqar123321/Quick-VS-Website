@@ -15,8 +15,17 @@
     line-height: 1.4;
   }
 
+  .ford-wet-belt-hero :is(.hero-offer, .hero-eligibility) { text-wrap: balance; }
+
   .ford-wet-belt-hero .page-hero-content { padding-top: 8px; }
   .ford-wet-belt-hero .breadcrumbs { margin-bottom: 6px; }
   .ford-wet-belt-hero .hero-eligibility { margin-top: 4px; }
   .page-hero.ford-wet-belt-hero .contact-actions { margin-top: 6px; }
+}
+
+@media (max-width: 360px) {
+  .ford-wet-belt-hero :is(.hero-offer, .hero-eligibility) {
+    font-size: 16px;
+    line-height: 1.3;
+  }
 }

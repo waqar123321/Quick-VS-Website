@@ -12,8 +12,9 @@ module.exports = [
     intro: "When you get in touch, tell us your mileage and about any warning lights.",
     fordWetBelt: {
       model: "Ford Fiesta, Focus, EcoSport and B-Max 1.0 EcoBoost",
+      offerName: "Ford EcoBoost",
       price: "£850",
-      eligibility: "Eligible 1.0 EcoBoost Fiesta, Focus, EcoSport and B-Max. Send your reg to confirm."
+      eligibility: "Ford Fiesta, Focus, EcoSport & B-Max 1.0 EcoBoost"
     },
     sections: [
       [
@@ -67,15 +68,16 @@ module.exports = [
     metaTitle: "Ford Transit 2.0 EcoBlue Wet Belt Birmingham | £1,050 | QuickVS",
     desc: "Ford Transit & Custom 2.0 EcoBlue wet belt replacement in Birmingham from £1,050 with a free oil & filter service included. 6-month / 10k warranty.",
     short: "Ford Transit & Custom 2.0 EcoBlue wet belt from £1,050 · Free oil & filter service included",
-    intro: "When you get in touch, tell us your mileage and about any warning lights.",
+    intro: "For a planned Ford Transit wet belt replacement, tell us your mileage and about any warning lights.",
     fordWetBelt: {
       model: "Ford Transit and Transit Custom 2.0 EcoBlue",
+      offerName: "Ford Transit",
       price: "£1,050",
-      eligibility: "2.0 EcoBlue Transit & Custom. Send your reg to confirm."
+      eligibility: "Ford Transit & Transit Custom 2.0 EcoBlue"
     },
     sections: [
       [
-        "Built for working vans: minimise downtime across the West Midlands",
+        "Ford Transit wet belt replacement in Birmingham",
         "Every day a Transit or Transit Custom sits off the road costs you work. Planned 2.0 EcoBlue wet belt jobs are scheduled cleanly at our 4-ramp Sparkbrook workshop and are usually completed within 48 hours of drop-off, subject to parts and workshop availability.\n\nSend your registration, mileage and service history so we can verify parts before you bring the van in. If your belt has already snapped or caused internal damage, see our [Ford Transit 2.0 EcoBlue engine rebuild page](/services/ford-transit-ecoblue-engine-rebuild-uk/)."
       ],
       [
