@@ -77,21 +77,24 @@ function quoteForm({ job, jobLabel = jobs[job], id = "quote", business, whatsapp
   </section>`;
 }
 
-function trustStrip(maps, recovery = false, coverage = "") {
-  const recoveryText = recovery === "upfront"
-    ? "UK-wide recovery quoted upfront (free within 10 miles of B11 on rebuilds)"
-    : recovery
-      ? "Free 10-mile recovery from B11 (rebuilds) &amp; UK-wide quoted upfront"
-      : "Free 10-mile recovery from B11 on rebuilds";
+const trustOffers = {
+  upfront: "UK-wide recovery quoted upfront (free within 10 miles of B11 on rebuilds)",
+  rebuild: "Free 10-mile recovery from B11 (rebuilds) &amp; UK-wide quoted upfront",
+  general: "Free 10-mile recovery from B11 on rebuilds",
+  warranty: "6-month / 10,000-mile warranty",
+  none: ""
+};
+
+function trustStrip(maps, offer = "general", coverage = "") {
   const items = [
     `<a href="${maps}">★ ${reviewSummary}</a>`,
     "Written price before work",
-    recoveryText,
+    trustOffers[offer],
     "Diagnostic credited on any same-visit repair",
     coverage || "Same-day routine repairs",
     "Sparkbrook B11 · Open Saturdays"
   ];
-  return `<div class="trust-strip quote-trust"><span>${items.join(" · ")}</span></div>`;
+  return `<div class="trust-strip quote-trust"><span>${items.filter(Boolean).join(" · ")}</span></div>`;
 }
 
 function offerBand(beyondTenMiles = false) {

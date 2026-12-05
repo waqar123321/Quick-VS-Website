@@ -738,7 +738,7 @@ function hero(kicker, title, copy, { lead = "", quoteHref = "/contact/#quote", p
     (priceLead && facts ? '<p class="cost-disclaimer">'+costs.startingPrices+'</p>' : '')+
     '<p class="page-hero-copy">'+esc(copy)+'</p><p class="hero-reassurance">Mon–Sat 10am–6pm · Sparkbrook, Birmingham B11 · All-makes garage</p></div></section>';
 }
-function cta(quoteHref, messageLink) { return '<section class="section cta-band"><div><p class="section-kicker">Speak to the workshop</p><h2>Need a service, repair or fault checked?</h2><p>Send your registration, mileage and the work needed or symptoms. For an MOT failure, share the report; for a non-runner, call before arranging delivery.</p><p>Servicing · Brakes · Suspension · MOT repairs · Diagnostics · Engine rebuilds</p></div><div class="cta-actions">'+contactButtons("cta", quoteHref, messageLink)+emailLink()+'</div></section>'; }
+function cta(quoteHref, messageLink, heading = "Need a service, repair or fault checked?") { return '<section class="section cta-band"><div><p class="section-kicker">Speak to the workshop</p><h2>'+esc(heading)+'</h2><p>Send your registration, mileage and the work needed or symptoms. For an MOT failure, share the report; for a non-runner, call before arranging delivery.</p><p>Servicing · Brakes · Suspension · MOT repairs · Diagnostics · Engine rebuilds</p></div><div class="cta-actions">'+contactButtons("cta", quoteHref, messageLink)+emailLink()+'</div></section>'; }
 function inlineCopy(copy) {
   const pattern = /\[([^\]]+)\]\((\/[^\s)]+)\)/g;
   let html = '', cursor = 0;
@@ -801,10 +801,11 @@ const servicePriceNotes = {
 };
 function sections(items) { return items.map(([title,copy],i)=>'<section class="section service-detail '+(i%2?'section-muted':'')+'"><h2>'+esc(title)+'</h2><div class="detail-copy">'+copy.split("\n\n").map(p=>'<p>'+inlineCopy(p)+'</p>').join("")+'</div></section>').join(""); }
 function faqsHtml(items) { return items.length?'<section class="section"><p class="section-kicker">Workshop FAQs</p><h2>Before you book</h2><div class="faq-list">'+items.map(([q,a])=>'<details><summary>'+esc(q)+'</summary><p>'+inlineCopy(a)+'</p></details>').join("")+'</div></section>':""; }
-function reviewSection(slug = "", { limit = reviews.length, home = false } = {}) {
+function reviewSection(slug = "", { limit = reviews.length, home = false, generalRepairs = false } = {}) {
   const preferred = /performance/.test(slug) ? 0 : /range-rover|ingenium/.test(slug) ? 1 :
     /rebuild/.test(slug) ? 2 : 3;
-  const ordered = [reviews[preferred], ...reviews.filter((_, i) => i !== preferred)];
+  const ordered = generalRepairs ? reviews.filter(review => review.generalRepair) :
+    [reviews[preferred], ...reviews.filter((_, i) => i !== preferred)];
   return '<section class="section section-muted"><div class="section-heading"><div><p class="section-kicker">Customer feedback</p><h2>Five-star Google reviews</h2><p>'+reviewSummary+'</p></div><a class="text-link" href="'+(home ? '/testimonials/' : maps)+'">'+(home ? 'All reviews →' : 'View Google profile')+'</a></div><div class="review-grid">'+ordered.slice(0, limit).map(r=>'<figure class="review-card"><figcaption><strong>'+esc(r.author)+'</strong><span class="review-stars" aria-label="'+r.rating+' out of 5 stars">★ '+r.rating+'/5</span></figcaption><blockquote><p>'+esc(r.text)+'</p></blockquote></figure>').join("")+'</div></section>';
 }
 function cards(list) { return '<div class="service-grid">'+list.map(s=>'<article class="service-card"><a href="/services/'+s.slug+'/"><h3>'+esc(s.title)+'</h3><p>'+esc(s.short||s.desc)+'</p></a></article>').join("")+'</div>'; }
@@ -893,6 +894,7 @@ function renderService(service) {
   const cost = costLandings[service.slug];
   const costHtml = cost ? costs.costSection(cost.heading, cost.rows, esc, cost) : "";
   const landing = paidLandings[service.slug];
+  const everydayLanding = Boolean(landing?.ctaHeading);
   const priceLead = service.slug === timingServices.cambeltSlug
     ? "Cambelt & water pump: small petrol from £" + costs.cambelt[0][1] + " · VW/Audi 1.6/2.0 TDI from £" + costs.cambelt[1][1]
     : cost ? cost.rows[0][0]+" · From £"+cost.rows[0][1] : "";
@@ -916,7 +918,9 @@ function renderService(service) {
     [wetBelt.service.slug]: "wet_belt"
   }[service.slug] || "servicing_repair");
   const hasSteps = isRebuild || ["timing_chain", "clutch", "diagnostics", "vag_engine_timing", "cambelt", "wet_belt"].includes(job);
-  const recoveryMode = service.beyondTenMiles ? "upfront" : isRebuild;
+  const trustOffer = service.beyondTenMiles ? "upfront" : isRebuild ? "rebuild" :
+    service.slug === "dsg-service-birmingham" ? "none" :
+    everydayLanding || landing?.showStandardWarranty ? "warranty" : "general";
   const messageLink = landing ? whatsapp.split("?")[0] + "?text=" + encodeURIComponent(
     "Hi Quick Solution Vehicles, I'd like a quote for " + landing.job + ".\nRegistration: \nMileage: \n" + landing.prompt + " "
   ) : whatsapp;
@@ -935,7 +939,7 @@ function renderService(service) {
   const layoutContext = { messageLink, pageStyles, socialPhoto: job === "wet_belt" ? photos["0429"] : undefined };
   const heroTrust = landing ? paidLandingTrust : "";
   const quoteMap = landing?.showWorkshopMap ? '<div class="section quote-location">'+workshopLocationMap()+'</div>' : "";
-  const top = trustStrip(maps, recoveryMode) + form(job, undefined, formContext) + quoteMap + (hasSteps ? nextSteps() : "");
+  const top = trustStrip(maps, trustOffer) + form(job, undefined, formContext) + quoteMap + (hasSteps ? nextSteps() : "");
   const bottom = mobileSections.paths.has("/services/"+service.slug+"/") ? mobileSections.quoteReturn() : form(job, "quote-bottom", formContext);
   const breadcrumbTitle = {
     [wetBelt.service.slug]: "Wet belt replacement",
@@ -945,7 +949,7 @@ function renderService(service) {
   const breadcrumb = breadcrumbs(breadcrumbTitle, ["Services", "/services/"]);
   const serviceHero = (kicker, title, copy) => hero(kicker, title, copy, { breadcrumb, hideEyebrow: true, lead: landing?.price || heroOffers[service.slug] || service.short, quoteHref: "#quote", priceLead: replacementLanding ? "Rebuilds from £3,000 · Used replacements from £"+cost.rows[0][1] : priceLead, facts: landing?.facts, messageLink, showEmail: service.heroEmail, fordWetBelt: service.fordWetBelt, heroTrust });
   const serviceButtons = location => contactButtons(location, "#quote", messageLink);
-  const serviceReviews = () => reviewSection(service.slug);
+  const serviceReviews = () => reviewSection(service.slug, { generalRepairs: everydayLanding });
   // The custom landings keep their existing jump links when this gallery is added.
   const galleryHeading = service.customerLanding || service.timingLanding ? "Workshop photos" : undefined;
   const gallery = servicePhotos[service.slug] ? workshopGallery(servicePhotos[service.slug], galleryHeading) : "";
@@ -998,10 +1002,12 @@ function renderService(service) {
   if(service.symptoms) body+='<section class="section section-muted"><p class="section-kicker">Symptoms to report</p><h2>What has changed?</h2><ul class="check-list">'+service.symptoms.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ul><p>Describe when the symptom started, whether warning lights appeared and whether the engine still runs.</p></section>';
   if(service.process) body+='<section class="section"><h2>From assessment to handover</h2><ol class="number-list">'+service.process.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ol><p>'+esc(service.parts)+'</p></section>';
   if(isRebuild) body+='<section class="section assurance-strip"><p><strong>Standard warranty:</strong> '+business.warranty+'. <strong>Typical turnaround:</strong> '+business.timeframe+'.</p><p><strong>Free recovery within 10 miles</strong> of 56a Stratford Street North, Sparkbrook B11 1BP when proceeding with an engine rebuild; UK-wide recovery quoted upfront. <strong>£50 diagnostic credited in full</strong> against any repair booked on the same visit. '+payment+'.</p></section>'+serviceReviews();
-  if(service.slug==="timing-chain-replacement") body+=serviceReviews();
+  if(everydayLanding || service.slug==="timing-chain-replacement") body+=serviceReviews();
   body+=faqsHtml(faqs)+related(service);
-  if(isRebuild||["timing-chain-replacement","clutch-replacement","engine-diagnostics"].includes(service.slug)) body+=guideCards(service.slug);
-  body+=cta("#quote-bottom", messageLink)+bottom;
+  if(isRebuild||["timing-chain-replacement","clutch-replacement","engine-diagnostics"].includes(service.slug)) {
+    body+=guideCards(service.slug, !everydayLanding);
+  }
+  body+=cta("#quote-bottom", messageLink, landing?.ctaHeading)+bottom;
   const pathname="/services/"+service.slug+"/";
   writePage(pathname,layout({title:replacementLanding ? "Engine Rebuild & Replacement Birmingham | QuickVS" : service.metaTitle||service.title+" | Quick Solution Vehicles",description:service.metaDescription||service.desc,pathname,body,faqs,service,...layoutContext}));
 }
@@ -1043,7 +1049,7 @@ function homeServices() {
 }
 function renderHome() {
   const areaLinksHtml = areaPages.map(a => '<a class="link-card" href="/areas/'+a.slug+'/">'+esc(a.name)+'</a>').join('');
-  const body=hero("All-makes garage · Sparkbrook Birmingham","Car repairs, wet belts and engine rebuilds in Birmingham.","Need same-day servicing, brakes, a clutch, cambelt, wet belt (with free oil & filter service) or specialist engine rebuild? Quick Solution Vehicles in Sparkbrook handles everyday repairs and major engine work — with £50 diagnostics credited in full against any same-visit repair and free recovery within 10 miles of B11 on rebuilds.", { quoteHref: "#quote" })+trustStrip(maps, true, "Same-day routine repairs")+homeServices()+offerBand(false)+
+  const body=hero("All-makes garage · Sparkbrook Birmingham","Car repairs, wet belts and engine rebuilds in Birmingham.","Need same-day servicing, brakes, a clutch, cambelt, wet belt (with free oil & filter service) or specialist engine rebuild? Quick Solution Vehicles in Sparkbrook handles everyday repairs and major engine work — with £50 diagnostics credited in full against any same-visit repair and free recovery within 10 miles of B11 on rebuilds.", { quoteHref: "#quote" })+trustStrip(maps, "rebuild", "Same-day routine repairs")+homeServices()+offerBand(false)+
     '<section class="section section-muted quote-teaser"><div><p class="section-kicker">Transparent starting prices</p><h2>Know how your repair will be quoted</h2><p>Send your registration and job for a reply within 30 minutes in opening hours. Written price agreed before work starts; '+payment+'.</p></div><a class="button button-primary" href="/pricing/">View pricing &amp; quotes</a></section>'+
     reviewSection("", { limit: 3, home: true })+
     workshopGallery(['5842','5849','5847'], "Workshop photos", { link: "/about/#workshop-photos" })+
@@ -1091,7 +1097,7 @@ function renderPricing() {
     ["Ford 1.0 EcoBoost wet belt", "From £850", "/services/ford-ecoboost-wet-belt-birmingham/"],
     ["2.0 EcoBlue wet belt (Transit / Custom)", "From £1,050", "/services/ford-transit-ecoblue-wet-belt-birmingham/"]
   ];
-  const body=hero("Workshop prices", "Car repair and engine rebuild prices", "Transparent Birmingham starting prices. Diagnostics £50 — credited in full against any same-visit repair. Wet belts include a free oil and filter service.", { quoteHref: "#quote", breadcrumb: breadcrumbs("Pricing") })+trustStrip(maps, true)+form()+
+  const body=hero("Workshop prices", "Car repair and engine rebuild prices", "Transparent Birmingham starting prices. Diagnostics £50 — credited in full against any same-visit repair. Wet belts include a free oil and filter service.", { quoteHref: "#quote", breadcrumb: breadcrumbs("Pricing") })+trustStrip(maps, "rebuild")+form()+
     '<div class="pricing-layout"><section class="pricing-panel"><h2>Everyday garage work</h2>'+priceTable('Everyday garage prices', workshopPrices)+
     '<p class="pricing-note">Labour-only prices have parts and materials additional. Diagnostics £50, credited in full against any repair booked on the same visit.</p>'+
     '<p class="pricing-note">Every <a href="/services/wet-belt-replacement/">wet belt</a> includes a free oil and filter service (usually within 48 hrs). Returning customers: £15 off an oil service within 12 months.</p>'+
@@ -1102,7 +1108,7 @@ function renderPricing() {
   writePage("/pricing/",layout({title:"Car Repair & Engine Rebuild Prices Birmingham | QuickVS",description:"Birmingham prices: £50 diagnostics (credited on any same-visit repair), cambelts from £299, clutches from £449, wet belts from £650 & rebuilds from £3,000.",pathname:"/pricing/",body}));
 }
 function renderContact() {
-  const body=hero("Contact the workshop","Get a quote for your service or repair.","Car servicing, brakes, clutches, wet belts (+ free oil service), MOT failure repairs or a major engine rebuild — send your reg for a reply within 30 minutes. £50 diagnostic credited on any same-visit repair.", { quoteHref: "#quote" })+trustStrip(maps, true)+form("other")+nextSteps()+
+  const body=hero("Contact the workshop","Get a quote for your service or repair.","Car servicing, brakes, clutches, wet belts (+ free oil service), MOT failure repairs or a major engine rebuild — send your reg for a reply within 30 minutes. £50 diagnostic credited on any same-visit repair.", { quoteHref: "#quote" })+trustStrip(maps, "rebuild")+form("other")+nextSteps()+
     '<section class="section contact-grid"><div class="contact-card"><h2>Workshop details</h2><address>'+business.address+'</address><p><a href="tel:'+business.primaryTel+'">'+business.primaryPhone+'</a><br><a href="mailto:'+business.email+'">'+business.email+'</a></p><p>'+business.hours+'</p><p>'+payment+'.</p><p>Free recovery within 10 miles of B11 1BP when proceeding with an engine rebuild; UK-wide recovery quoted upfront. £50 diagnostic credited in full against any repair booked on the same visit.</p><p>Standard wet belt, timing chain, cambelt, clutch and engine rebuild warranty: '+warranty+'. Used engines: 3 months or 3,000 miles.</p><a class="text-link" href="'+maps+'">Google Maps &amp; directions</a>'+workshopLocationMap("contact")+'<p><strong>Parking &amp; access</strong><br>Call the workshop if you need help planning your arrival.</p><p><a class="text-link" href="/pricing/">How pricing and quotations work</a></p></div><div class="contact-panel"><h2>What to send on WhatsApp</h2><ul class="check-list"><li>Your name, vehicle registration, make/model and mileage</li><li>The service or repair you need, or the fault symptoms</li><li>A photograph of the MOT failure report, if relevant</li><li>Whether the vehicle drives safely or needs local / UK-wide recovery</li><li>Any existing fault report or useful photographs</li></ul><p>For serious engine faults, do not run a distressed engine just to record the noise. We will discuss the assessment needed before major work is agreed.</p>'+contactButtons("contact", "#quote")+'</div></section>'+reviewSection("", { limit: 3, home: true })+faqsHtml([homeFaqs[3], homeFaqs[4], homeFaqs[5], homeFaqs[6]])+cta("#quote")+mobileSections.quoteReturn();
   writePage("/contact/",layout({title:"Contact Quick Solution Vehicles LTD | Birmingham Workshop",description:"Call 07522 179040 or WhatsApp your reg for servicing, wet belts, clutches, MOT repairs or engine rebuilds in Birmingham B11. £50 diag credited on repair.",pathname:"/contact/",body}));
 }
@@ -1116,14 +1122,16 @@ function renderReviews() {
   writePage("/testimonials/",layout({title:"Google Customer Reviews | Quick Solution Vehicles Birmingham",description:"Read customer feedback on SVR, Range Rover and MINI engine rebuilds and mechanical repairs at Quick Solution Vehicles in Birmingham.",pathname:"/testimonials/",
     body:hero("Customer feedback","Google reviews from workshop customers","Read the customer reviews below and visit our Google profile for the current feedback.")+reviewSection()+cta()}));
 }
-function guideCards(serviceSlug) {
+function guideCards(serviceSlug, engineFocused = false) {
   const selected=serviceSlug ? guides.filter(g=>g.services.includes(serviceSlug)) : guides;
   if(!selected.length) return '';
-  return '<section class="section section-muted"><h2>Plan your engine assessment</h2><div class="link-grid">'+selected.map(g=>'<a class="link-card" href="/blog/'+g.slug+'/">'+esc(g.title)+'</a>').join('')+'</div></section>';
+  const heading = engineFocused ? "Plan your engine assessment" : "Related repair guides";
+  return '<section class="section section-muted"><h2>'+heading+'</h2><div class="link-grid">'+selected.map(g=>'<a class="link-card" href="/blog/'+g.slug+'/">'+esc(g.title)+'</a>').join('')+'</div></section>';
 }
 function renderGuide(article) {
   const pathname="/blog/"+article.slug+"/";
-  const body=hero("Workshop guide", article.title, article.intro, { breadcrumb: breadcrumbs(article.title, ["Repair advice", "/blog/"]), hideEyebrow: true })+'<section class="section"><p>By Quick Solution Vehicles LTD · Published <time datetime="'+article.published+'">'+new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(article.published+'T12:00:00Z'))+'</time></p></section>'+workshopGallery(article.photos||[article.photo],article.photoHeading||'Workshop inspection in pictures')+sections(article.sections)+'<section class="section section-muted"><h2>Related repair services</h2>'+cards(allServices.filter(s=>article.services.includes(s.slug)))+'</section>'+guideCards()+cta();
+  const engineFocused = !paidLandings[article.services[0]]?.ctaHeading;
+  const body=hero("Workshop guide", article.title, article.intro, { breadcrumb: breadcrumbs(article.title, ["Repair advice", "/blog/"]), hideEyebrow: true })+'<section class="section"><p>By Quick Solution Vehicles LTD · Published <time datetime="'+article.published+'">'+new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(article.published+'T12:00:00Z'))+'</time></p></section>'+workshopGallery(article.photos||[article.photo],article.photoHeading||'Workshop inspection in pictures')+sections(article.sections)+'<section class="section section-muted"><h2>Related repair services</h2>'+cards(allServices.filter(s=>article.services.includes(s.slug)))+'</section>'+guideCards(undefined, engineFocused)+cta();
   writePage(pathname,layout({title:article.metaTitle,description:article.description,pathname,body,article}));
 }
 function renderAdvice() {
@@ -1150,7 +1158,7 @@ function renderAreas() {
 function renderArea(area) {
   const pathname = "/areas/" + area.slug + "/";
   const body = hero("West Midlands coverage", area.title, area.intro, { breadcrumb: breadcrumbs(area.name, ["Areas covered", "/areas/"]), hideEyebrow: true, quoteHref: "#quote", lead: area.distance })+
-    trustStrip(maps, area.beyondTenMiles ? "upfront" : true)+form("servicing_repair")+offerBand(area.beyondTenMiles)+
+    trustStrip(maps, area.beyondTenMiles ? "upfront" : "rebuild")+form("servicing_repair")+offerBand(area.beyondTenMiles)+
     sections(area.sections)+
     reviewSection("", { limit: 3, home: true })+
     faqsHtml(area.faqs)+
