@@ -23,12 +23,14 @@ module.exports = {
     facts: wetBeltFacts
   },
   "clutch-replacement": {
+    ctaHeading: "Need your clutch replaced?",
     job: "a clutch replacement",
     prompt: "Symptoms (slipping, heavy pedal, noise):",
     facts: "Same-day on standard clutches, subject to parts and booking · Dual mass flywheels quoted by registration · 6 months or 10,000 miles warranty",
     showWorkshopMap: true
   },
   "gearbox-repairs": {
+    ctaHeading: "Need your gearbox repaired or replaced?",
     job: "gearbox work",
     prompt: "Symptoms (whining, crunching, jumping out of gear):",
     facts: "Parts quoted by registration · 6 months or 10,000 miles warranty on the work",
@@ -37,6 +39,7 @@ module.exports = {
     showStandardWarranty: true
   },
   "dsg-service-birmingham": {
+    ctaHeading: "Need your DSG gearbox serviced?",
     job: "a DSG gearbox service",
     prompt: "Car, year and mileage:",
     facts: "Same-day DSG servicing, subject to parts and booking · Genuine or OEM-equivalent fluid and filter",
@@ -51,6 +54,7 @@ module.exports = {
     showStandardWarranty: true
   },
   "brakes": {
+    ctaHeading: "Need your brakes sorted?",
     job: "brake work",
     prompt: "Symptoms (squealing, grinding, soft pedal, warning light):",
     facts: "Same-day on routine brake work, subject to parts and booking · Parts priced by registration · 6 months or 10,000 miles warranty on the work",
@@ -58,6 +62,7 @@ module.exports = {
     showStandardWarranty: true
   },
   "suspension-steering-repairs": {
+    ctaHeading: "Need a suspension or steering repair?",
     job: "suspension repairs",
     prompt: "Symptoms (knocking, clunking, MOT advisory):",
     facts: "Same-day on routine suspension repairs, subject to parts and booking · Parts priced by registration · 6 months or 10,000 miles warranty on the work",
@@ -65,6 +70,7 @@ module.exports = {
     showStandardWarranty: true
   },
   "battery-starter-alternator-repairs": {
+    ctaHeading: "Need a starter motor or alternator replacement?",
     job: "a starter motor or alternator replacement",
     prompt: "Symptoms (clicking, slow cranking, battery light):",
     facts: "Same-day on starter motors and alternators, subject to parts and booking · Parts priced by registration · Non-runner? Recovery quoted upfront",
@@ -72,6 +78,7 @@ module.exports = {
     showStandardWarranty: true
   },
   "wheel-bearing-replacement": {
+    ctaHeading: "Need a wheel bearing replaced?",
     job: "a wheel bearing replacement",
     prompt: "Which corner is noisy:",
     facts: "Same-day available, subject to parts and booking · 6 months or 10,000 miles warranty on the work",

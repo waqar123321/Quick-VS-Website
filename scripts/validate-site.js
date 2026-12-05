@@ -227,6 +227,8 @@ for (const slug of ["battery-starter-alternator-repairs", "wheel-bearing-replace
   const inbound=services.filter(service=>service!==page&&service.text.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1].includes('href="'+page.pathname+'"'));
   assert.ok(inbound.length>0,"Service needs a contextual link from an existing repair page: "+slug);
   if (slug === "dsg-service-birmingham") {
+    const main = page.text.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
+    assert.doesNotMatch(main, /\bwarrant(?:y|ies)\b/i, "DSG service must have no warranty copy");
     assert.ok(inbound.some(service => service.pathname === "/services/gearbox-repairs/"), "Gearbox repairs must link to the DSG service");
     assert.match(page.text, /<p class="hero-offer">6-speed DSG service £279 ·/, "Expected fixed DSG service price in the hero");
     assert.equal([...page.text.matchAll(/<option value="gearbox" selected>DSG gearbox service<\/option>/g)].length, 2, "Both DSG quote forms must label the existing gearbox category as a DSG service");
@@ -241,9 +243,14 @@ for (const slug of ["battery-starter-alternator-repairs", "wheel-bearing-replace
 assert.ok(services.find(service=>service.pathname==="/services/suspension-steering-repairs/").text.includes("Shock absorbers and coil springs"),"Suspension page must cover confirmed shocks and springs work");
 const { reviews }=require("../content/reviews.json");
 assert.equal(reviews.length,5);
-for(const page of pages.filter(p=>p.pathname==="/"||p.pathname==="/testimonials/"||["/services/timing-chain-replacement/","/services/vw-audi-engine-repairs-birmingham/","/services/cambelt-replacement-birmingham/"].includes(p.pathname)||(p.pathname.startsWith("/services/")&&/rebuild/.test(p.pathname)))) {
+const everydayReviewPaths = new Set(Object.entries(paidLandings)
+  .filter(([, landing]) => landing.ctaHeading).map(([slug]) => "/services/"+slug+"/"));
+const generalRepairReviews = reviews.filter(review => review.generalRepair);
+assert.ok(generalRepairReviews.length > 0, "Keep the general repair reviews available for everyday paid pages");
+for(const page of pages.filter(p=>everydayReviewPaths.has(p.pathname)||p.pathname==="/"||p.pathname==="/testimonials/"||["/services/timing-chain-replacement/","/services/vw-audi-engine-repairs-birmingham/","/services/cambelt-replacement-birmingham/"].includes(p.pathname)||(p.pathname.startsWith("/services/")&&/rebuild/.test(p.pathname)))) {
   const cards=[...page.text.matchAll(/<figure class="review-card">([\s\S]*?)<\/figure>/g)].map(m=>m[1]);
-  const expected = page.pathname === "/" ? [reviews[3], reviews[0], reviews[1]] : reviews;
+  const expected = everydayReviewPaths.has(page.pathname) ? generalRepairReviews :
+    page.pathname === "/" ? [reviews[3], reviews[0], reviews[1]] : reviews;
   assert.equal(cards.length,expected.length,"Missing visible reviews on "+page.pathname);
   for (const review of expected) {
     assert.ok(cards.some(card=>card.includes('<strong>'+esc(review.author)+'</strong>')&&card.includes('<blockquote><p>'+esc(review.text)+'</p></blockquote>')),"Visible review changed on "+page.pathname+": "+review.author);
