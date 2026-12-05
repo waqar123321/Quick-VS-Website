@@ -67,7 +67,8 @@ module.exports = {
   "battery-starter-alternator-repairs": {
     job: "a starter motor or alternator replacement",
     prompt: "Symptoms (clicking, slow cranking, battery light):",
-    facts: "Same-day on starter motors and alternators, subject to parts and booking · Parts priced by registration · Non-runner? Recovery quoted upfront",
+    price: "Alternator & starter motor replacement · Labour from £70 · Same day · Parts priced to your reg",
+    facts: "Same-day on starter motors and alternators, subject to parts and booking · Parts priced by registration · 6-month / 10,000-mile warranty",
     showWorkshopMap: true,
     showStandardWarranty: true
   },
