@@ -11,7 +11,7 @@ module.exports = [
     short: "Ford 1.0 EcoBoost wet belt from £850 · Free oil & filter service included",
     intro: "When you get in touch, tell us your mileage and about any warning lights.",
     fordWetBelt: {
-      model: "Ford 1.0 EcoBoost",
+      model: "Ford Fiesta, Focus, EcoSport and B-Max 1.0 EcoBoost",
       price: "£850",
       eligibility: "Eligible 1.0 EcoBoost Fiesta, Focus, EcoSport and B-Max. Send your reg to confirm."
     },
@@ -69,7 +69,7 @@ module.exports = [
     short: "Ford Transit & Custom 2.0 EcoBlue wet belt from £1,050 · Free oil & filter service included",
     intro: "When you get in touch, tell us your mileage and about any warning lights.",
     fordWetBelt: {
-      model: "Ford Transit & Custom 2.0 EcoBlue",
+      model: "Ford Transit and Transit Custom 2.0 EcoBlue",
       price: "£1,050",
       eligibility: "2.0 EcoBlue Transit & Custom. Send your reg to confirm."
     },

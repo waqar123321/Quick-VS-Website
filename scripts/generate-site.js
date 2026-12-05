@@ -859,18 +859,28 @@ const costLandings = {
   }
 };
 const wetBeltStyles = "/assets/wet-belt.css?v=20261105-mobile";
+const fordWetBeltOptions = growthServices.filter(service => service.fordWetBelt);
+const fordWetBeltIncluded = "The wet belt kit with tensioner and a free oil and filter service";
+const fordWetBeltExcluded = "Sump and oil pickup work, and belts that have already failed";
+const fordWetBeltPlanned = "These prices are for planned replacement.";
+const fordWetBeltCostFaq = [
+  "How much does a Ford wet belt replacement cost?",
+  fordWetBeltOptions.map(({ fordWetBelt: { model, price } }) => `${model}: from ${price}.`).join(" ") +
+    ` ${fordWetBeltPlanned} ${fordWetBeltIncluded} are included. ${fordWetBeltExcluded} are quoted separately. Send your reg on WhatsApp and we'll confirm the price for your car.`
+];
 
 function fordWetBeltPrices(service) {
-  const cards = growthServices.filter(option => option.fordWetBelt).map(option => {
+  const cards = fordWetBeltOptions.map(option => {
     const { model, price } = option.fordWetBelt;
-    const label = option.slug === service.slug ? esc(model) :
-      '<a class="text-link" href="/services/'+option.slug+'/">'+esc(model)+'</a>';
-    return '<article class="wet-price-card"><h3>'+label+'</h3><p class="wet-price">From '+esc(price)+'</p></article>';
+    const label = esc(model + ":");
+    const heading = option.slug === service.slug ? label :
+      '<a class="text-link" href="/services/'+option.slug+'/">'+label+'</a>';
+    return '<article class="wet-price-card"><h3>'+heading+'</h3><p class="wet-price"><span>from</span> '+esc(price)+'</p></article>';
   }).join("");
-  return '<section class="section service-detail landing-cost"><h2>Ford wet belt prices</h2>'+
-    '<p>Starting prices are for planned replacement. Failed belts are quoted separately.</p>'+
+  return '<section class="section service-detail landing-cost"><h2>Ford wet belt replacement cost</h2>'+
     '<div class="wet-prices">'+cards+'</div>'+
-    '<p class="cost-disclaimer">Includes the wet belt kit with tensioner and a free oil and filter service. Sump and oil pickup work are quoted separately. Final price agreed in writing before work.</p></section>';
+    `<p class="cost-disclaimer"><strong>What's included</strong><br>${esc(fordWetBeltIncluded)}.</p>`+
+    `<p class="cost-disclaimer"><strong>Quoted separately</strong><br>${esc(fordWetBeltExcluded)}. ${esc(fordWetBeltPlanned)}</p></section>`;
 }
 
 function renderService(service) {
@@ -933,9 +943,10 @@ function renderService(service) {
     const priceNotes = '<p class="cost-disclaimer">'+disclaimer+'</p>'+warranty+'<p>'+scope+'</p>';
     const prices = service.fordWetBelt ? fordWetBeltPrices(service) :
       '<section class="section service-detail landing-cost"><h2>Prices and quotations</h2><div class="wet-prices">'+service.priceRows.map(([name, price]) => '<article class="wet-price-card"><h3>'+esc(name)+'</h3><p class="wet-price">'+esc(price)+'</p></article>').join("")+'</div>'+priceNotes+'</section>';
-    const body = serviceHero("Independent all-makes workshop", service.title, service.intro) + prices + top + sections(service.sections) + gallery + serviceReviews() + faqsHtml(service.faqs) + (service.related?.length ? related(service) : "") + cta("#quote-bottom", messageLink) + bottom;
+    const faqs = service.fordWetBelt ? [...service.faqs, fordWetBeltCostFaq] : service.faqs;
+    const body = serviceHero("Independent all-makes workshop", service.title, service.intro) + prices + top + sections(service.sections) + gallery + serviceReviews() + faqsHtml(faqs) + (service.related?.length ? related(service) : "") + cta("#quote-bottom", messageLink) + bottom;
     const pathname = "/services/"+service.slug+"/";
-    writePage(pathname, layout({ title: service.metaTitle, description: service.desc, pathname, body, faqs: service.faqs, service, pageStyles: service.fordWetBelt ? "/assets/ford-wet-belt.css" : undefined, ...layoutContext }));
+    writePage(pathname, layout({ title: service.metaTitle, description: service.desc, pathname, body, faqs, service, pageStyles: service.fordWetBelt ? "/assets/ford-wet-belt.css" : undefined, ...layoutContext }));
     return;
   }
   if (service.timingLanding) {
