@@ -2,6 +2,8 @@ const fs = require("node:fs");
 const path = require("node:path");
 const assert = require("node:assert/strict");
 const { publicFiles, publicRoot: root } = require("./public-output");
+const paidLandings = require("../content/paid-landings");
+const { reviewSummary } = require("../content/enquiry");
 const origin = "https://quickvs.com";
 function assertNoReviewMarkup(value, pathname) {
   if (!value || typeof value !== "object") return;
@@ -44,6 +46,16 @@ for (const { text, pathname } of allHtmlPages) {
 }
 const withoutQuoteForms=html=>html.replace(/<section class="section quote-section"[^>]*>[\s\S]*?<\/section>/g,"");
 const pagesByPath = new Map(allHtmlPages.map(page => [page.pathname, page]));
+for (const slug of Object.keys(paidLandings)) {
+  const pathname = "/services/"+slug+"/";
+  const page = pagesByPath.get(pathname);
+  assert.ok(page, pathname+": missing paid landing page");
+  const hero = page.text.match(/<section class="[^"]*\bpaid-landing-hero\b[^"]*">[\s\S]*?<\/section>/)?.[0];
+  assert.ok(hero, pathname+": missing paid landing hero");
+  assert.match(hero, /<p class="hero-offer">[^<]*£\d[^<]*<\/p>/, pathname+": missing hero price line");
+  const trust = hero.match(/<p class="hero-trust">([\s\S]*?)<\/p>/)?.[1];
+  assert.ok(trust?.includes(reviewSummary) && trust.includes(">Directions</a>"), pathname+": missing hero trust line");
+}
 const pages=allHtmlPages.filter(p=>p.pathname!==legacyPath);
 const sitemap=fs.readFileSync(path.join(root,"sitemap.xml"),"utf8");
 assert.ok(!sitemap.includes(origin+legacyPath),"Redirects do not belong in the sitemap");
@@ -288,6 +300,8 @@ for(const [i,slug] of timingLandingSlugs.entries()) {
   const main=page.text.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
   const text=withoutQuoteForms(main).replace(/<[^>]*>/g," ").replace(/&[a-z#0-9]+;/gi," ").trim();
   const words=withoutQuoteForms(main)
+    .replace(/<p class="hero-trust">[\s\S]*?<\/p>/g,"")
+    .replace(/<div class="section quote-location">[\s\S]*?<\/div>/g,"")
     .replace(/<section class="section service-detail landing-cost"[\s\S]*?<\/section>/g,"")
     .replace(/<section class="section workshop-evidence"[\s\S]*?<\/section>/g,"")
     .replace(/<[^>]*>/g," ").replace(/&[a-z#0-9]+;/gi," ").trim().split(/\s+/).length;

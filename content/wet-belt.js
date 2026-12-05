@@ -34,16 +34,17 @@ const faqs = [
   ['Could my PureTech repair qualify for manufacturer support?', 'Some earlier PureTech engines may qualify for manufacturer support for certain belt-related faults, subject to the vehicle and service history. Check eligibility with the manufacturer before authorising a paid repair. We are an independent workshop; we cannot approve manufacturer claims.']
 ];
 
-function render({ esc, breadcrumb, jumpMenu, business, maps, reviewSection, contactButtons, top, bottom, payment, whatsapp, facts }) {
+function render({ esc, breadcrumb, jumpMenu, business, maps, reviewSection, contactButtons, top, bottom, payment, whatsapp, facts, heroTrust }) {
   const buttons = location => contactButtons("wet_belt_" + location);
   return `<div class="wet-landing">
-    <section class="wet-hero"><div class="wet-container wet-hero-grid"><div class="wet-hero-copy">
+    <section class="wet-hero paid-landing-hero"><div class="wet-container wet-hero-grid"><div class="wet-hero-copy">
       ${breadcrumb}
       <p class="eyebrow" hidden>Quick Solution Vehicles · Sparkbrook</p>
       <h1>Ford &amp; PureTech wet belt replacement in Birmingham</h1>
       <p class="hero-offer">${engines.map(e => esc(e.name) + " from " + e.price).join(" · ")}</p>
-      <p class="hero-facts">${esc(facts)}</p>
       ${buttons('hero')}
+      ${heroTrust}
+      <p class="hero-facts">${esc(facts)}</p>
       <p class="cost-disclaimer">${startingPrices}</p>
       <p class="wet-hours">Mon–Sat, 10am–6pm <span aria-hidden="true">·</span> Sparkbrook, Birmingham B11</p>
     </div></div></section>

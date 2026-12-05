@@ -25,20 +25,23 @@ module.exports = {
   "clutch-replacement": {
     job: "a clutch replacement",
     prompt: "Symptoms (slipping, heavy pedal, noise):",
-    facts: "Same-day on standard clutches, subject to parts and booking · Dual mass flywheels quoted by registration · 6 months or 10,000 miles warranty"
+    facts: "Same-day on standard clutches, subject to parts and booking · Dual mass flywheels quoted by registration · 6 months or 10,000 miles warranty",
+    showWorkshopMap: true
   },
   "gearbox-repairs": {
     job: "gearbox work",
     prompt: "Symptoms (whining, crunching, jumping out of gear):",
     facts: "Parts quoted by registration · 6 months or 10,000 miles warranty on the work",
     price: "Manual gearbox fitting labour from £315 · Automatic from £455 · Gearbox oil change labour from £45",
+    showWorkshopMap: true,
     showStandardWarranty: true
   },
   "dsg-service-birmingham": {
     job: "a DSG gearbox service",
     prompt: "Car, year and mileage:",
     facts: "Same-day DSG servicing, subject to parts and booking · Genuine or OEM-equivalent fluid and filter",
-    price: "6-speed DSG service £279 · 7-speed DSG & S tronic quoted by registration"
+    price: "6-speed DSG service £279 · 7-speed DSG & S tronic quoted by registration",
+    showWorkshopMap: true
   },
   "mot-failure-repairs": {
     job: "MOT failure repairs",
@@ -51,29 +54,34 @@ module.exports = {
     job: "brake work",
     prompt: "Symptoms (squealing, grinding, soft pedal, warning light):",
     facts: "Same-day on routine brake work, subject to parts and booking · Parts priced by registration · 6 months or 10,000 miles warranty on the work",
+    showWorkshopMap: true,
     showStandardWarranty: true
   },
   "suspension-steering-repairs": {
     job: "suspension repairs",
     prompt: "Symptoms (knocking, clunking, MOT advisory):",
     facts: "Same-day on routine suspension repairs, subject to parts and booking · Parts priced by registration · 6 months or 10,000 miles warranty on the work",
+    showWorkshopMap: true,
     showStandardWarranty: true
   },
   "battery-starter-alternator-repairs": {
     job: "a starter motor or alternator replacement",
     prompt: "Symptoms (clicking, slow cranking, battery light):",
     facts: "Same-day on starter motors and alternators, subject to parts and booking · Parts priced by registration · Non-runner? Recovery quoted upfront",
+    showWorkshopMap: true,
     showStandardWarranty: true
   },
   "wheel-bearing-replacement": {
     job: "a wheel bearing replacement",
     prompt: "Which corner is noisy:",
     facts: "Same-day available, subject to parts and booking · 6 months or 10,000 miles warranty on the work",
+    showWorkshopMap: true,
     showStandardWarranty: true
   },
   "cambelt-replacement-birmingham": {
     job: "a cambelt and water pump replacement",
     prompt: "Last cambelt change (date or miles, if known):",
-    facts: "Same-day on routine cambelt changes, subject to parts and booking"
+    facts: "Same-day on routine cambelt changes, subject to parts and booking",
+    showWorkshopMap: true
   }
 };
