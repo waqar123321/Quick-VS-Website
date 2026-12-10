@@ -220,8 +220,8 @@ for(const service of services) {
   const main=service.text.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1].replace(/<[^>]*>/g," ").replace(/&[a-z#0-9]+;/gi," ");
   assert.ok(main.trim().split(/\s+/).length>=200,"Service needs useful customer-facing detail: "+service.pathname);
 }
-assert.equal(services.length,38);
-for (const slug of ["battery-starter-alternator-repairs", "wheel-bearing-replacement", "cooling-system-repairs", "diesel-injector-repairs", "dsg-service-birmingham"]) {
+assert.equal(services.length,40);
+for (const slug of ["battery-starter-alternator-repairs", "wheel-bearing-replacement", "cooling-system-repairs", "diesel-injector-repairs", "dsg-service-birmingham", "egr-valve-replacement-birmingham", "van-repairs-birmingham"]) {
   const page=services.find(service=>service.pathname==="/services/"+slug+"/");
   assert.ok(page,"Missing confirmed service "+slug);
   const inbound=services.filter(service=>service!==page&&service.text.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1].includes('href="'+page.pathname+'"'));
@@ -234,6 +234,14 @@ for (const slug of ["battery-starter-alternator-repairs", "wheel-bearing-replace
     assert.equal([...page.text.matchAll(/<option value="gearbox" selected>DSG gearbox service<\/option>/g)].length, 2, "Both DSG quote forms must label the existing gearbox category as a DSG service");
     assert.ok(homeServices.includes('href="'+page.pathname+'"'), "Homepage service list must include DSG servicing");
     assert.ok(pricingMain.includes('<a href="'+page.pathname+'">DSG gearbox service (6-speed)</a></th><td>£279</td>'), "Expected fixed DSG service price on the pricing page");
+  } else if (slug === "egr-valve-replacement-birmingham") {
+    const main = page.text.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
+    assert.ok(/class="service-price-note"/.test(page.text), "Expected labour-rate price note: " + slug);
+    assert.doesNotMatch(main, /DPF\s+clean|carbon\s+clean/i, "EGR page must not advertise DPF or carbon cleaning");
+  } else if (slug === "van-repairs-birmingham") {
+    const main = page.text.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
+    assert.ok(/class="service-price-note"/.test(page.text), "Expected labour-rate price note: " + slug);
+    assert.doesNotMatch(main, /DPF\s+clean|wheel\s+alignment|bodywork|PureTech/i, "Van repairs page must obey hard exclusions");
   } else if (slug === "diesel-injector-repairs") {
     assert.ok(!/class="service-price-note"/.test(page.text),"No unconfirmed separate service price: "+slug);
   } else {

@@ -10,7 +10,9 @@ module.exports = {
   "ford-ecoboost-wet-belt-birmingham": {
     job: "a Ford 1.0 EcoBoost wet belt replacement",
     prompt: wetBeltPrompt,
-    facts: wetBeltFacts
+    facts: "4-ramp Sparkbrook B11 workshop · OE-spec wet belt kit & tensioner · " + wetBeltFacts,
+    showWorkshopMap: true,
+    showStandardWarranty: true
   },
   "ford-transit-ecoblue-wet-belt-birmingham": {
     job: "a Ford Transit 2.0 EcoBlue wet belt replacement",
@@ -23,10 +25,11 @@ module.exports = {
     facts: wetBeltFacts
   },
   "clutch-replacement": {
-    ctaHeading: "Need your clutch replaced?",
-    job: "a clutch replacement",
-    prompt: "Symptoms (slipping, heavy pedal, noise):",
-    facts: "Same-day on standard clutches, subject to parts and booking · Dual mass flywheels quoted by registration · 6 months or 10,000 miles warranty",
+    ctaHeading: "Need a clutch or dual-mass flywheel replaced?",
+    job: "a clutch and dual-mass flywheel replacement",
+    prompt: "Vehicle (car or van) & symptoms (slipping, heavy pedal, noise):",
+    price: "Clutch kit fitted from £449 (small cars) · Dual-mass flywheels & commercial vans quoted by reg",
+    facts: "Cars & vans (Transit, Custom, Vivaro, Sprinter) · OE-spec clutch & DMF kits · £70/hr labour · 6 months or 10,000 miles warranty",
     showWorkshopMap: true
   },
   "gearbox-repairs": {
@@ -39,11 +42,11 @@ module.exports = {
     showStandardWarranty: true
   },
   "dsg-service-birmingham": {
-    ctaHeading: "Need your DSG gearbox serviced?",
-    job: "a DSG gearbox service",
-    prompt: "Car, year and mileage:",
-    facts: "Same-day DSG servicing, subject to parts and booking · Genuine or OEM-equivalent fluid and filter",
-    price: "6-speed DSG service £279 · 7-speed DSG & S tronic quoted by registration",
+    ctaHeading: "Need a DSG service or gearbox oil change?",
+    job: "a DSG gearbox service or gearbox oil change",
+    prompt: "Car, year, gearbox type (DSG / auto / manual) and mileage:",
+    facts: "Same-day DSG & gearbox oil servicing, subject to parts and booking · Genuine or OEM-equivalent fluid and filter · Manual gearbox oil labour from £45",
+    price: "6-speed DSG service £279 · 7-speed DSG, S tronic & gearbox oil changes quoted by reg",
     showWorkshopMap: true
   },
   "mot-failure-repairs": {
@@ -54,10 +57,11 @@ module.exports = {
     showStandardWarranty: true
   },
   "brakes": {
-    ctaHeading: "Need your brakes sorted?",
-    job: "brake work",
-    prompt: "Symptoms (squealing, grinding, soft pedal, warning light):",
-    facts: "Same-day on routine brake work, subject to parts and booking · Parts priced by registration · 6 months or 10,000 miles warranty on the work",
+    ctaHeading: "Need your brake discs, pads or calipers sorted?",
+    job: "brake discs, pads, calipers or pipe repairs",
+    prompt: "Vehicle & symptoms (grinding, vibration, seized caliper, MOT fail):",
+    price: "Front & rear brake discs & pads fitting — labour from £95 (parts by reg)",
+    facts: "Seized calipers, brake pipes & MOT brake failure repairs · Cars & commercial vans · Same-day available · 6 months or 10,000 miles warranty",
     showWorkshopMap: true,
     showStandardWarranty: true
   },
@@ -79,10 +83,29 @@ module.exports = {
     showStandardWarranty: true
   },
   "wheel-bearing-replacement": {
-    ctaHeading: "Need a wheel bearing replaced?",
-    job: "a wheel bearing replacement",
-    prompt: "Which corner is noisy:",
-    facts: "Same-day available, subject to parts and booking · 6 months or 10,000 miles warranty on the work",
+    ctaHeading: "Need a wheel bearing, driveshaft or CV joint replaced?",
+    job: "a wheel bearing, driveshaft or CV joint replacement",
+    prompt: "Symptoms (humming at speed, clicking on lock, vibration, MOT fail):",
+    price: "Wheel bearing fitting labour from £70 · Driveshafts & CV joints quoted by reg",
+    facts: "Same-day wheel bearings, hubs, driveshafts & CV joints, subject to parts and booking · Cars & vans · 6 months or 10,000 miles warranty",
+    showWorkshopMap: true,
+    showStandardWarranty: true
+  },
+  "egr-valve-replacement-birmingham": {
+    ctaHeading: "Need an EGR valve, cooler or intake manifold replaced?",
+    job: "an EGR valve, EGR cooler or intake manifold replacement",
+    prompt: "Fault codes or symptoms (EML, limp mode, coolant loss):",
+    price: "Mechanical EGR valve & cooler replacement · £70/hr labour · £50 diagnostic credited on repair",
+    facts: "OE-spec EGR valves, EGR coolers & intake manifolds · Cars & commercial vans · 6 months or 10,000 miles warranty",
+    showWorkshopMap: true,
+    showStandardWarranty: true
+  },
+  "van-repairs-birmingham": {
+    ctaHeading: "Need your commercial van repaired in Birmingham?",
+    job: "commercial van mechanical repairs",
+    prompt: "Van model & fault (clutch, brakes, bearing, gearbox, EcoBlue wet belt, MOT fail):",
+    price: "Commercial van mechanical repairs · £70/hr labour · EcoBlue wet belt from £1,050",
+    facts: "Transit, Custom, Vivaro, Sprinter & Transporter · 4-ramp Sparkbrook B11 workshop · Open Saturdays · 6 months or 10,000 miles warranty",
     showWorkshopMap: true,
     showStandardWarranty: true
   },
