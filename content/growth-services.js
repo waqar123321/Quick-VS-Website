@@ -9,12 +9,12 @@ module.exports = [
     metaTitle: "Ford 1.0 EcoBoost Wet Belt Birmingham | From £850 | QuickVS",
     desc: "Ford 1.0 EcoBoost wet belt replacement in Birmingham from £850 with a free oil & filter service included. Fiesta, Focus & EcoSport. 6-month / 10k warranty.",
     short: "Ford 1.0 EcoBoost wet belt from £850 · Free oil & filter service included",
-    intro: "When you get in touch, tell us your mileage and about any warning lights.",
+    intro: "Book a planned Ford 1.0 EcoBoost wet belt replacement in Birmingham from £850 at our 4-ramp Sparkbrook B11 workshop — including an OE-spec wet timing belt kit, tensioner and a free oil and filter service. Tell us your registration, mileage and any warning lights for a written quote within 30 minutes.",
     fordWetBelt: {
       model: "Ford Fiesta, Focus, EcoSport and B-Max 1.0 EcoBoost",
-      offerName: "Ford EcoBoost",
+      offerName: "Ford 1.0 EcoBoost",
       price: "£850",
-      eligibility: "Ford Fiesta, Focus, EcoSport & B-Max 1.0 EcoBoost"
+      eligibility: "Ford Fiesta, Focus, EcoSport, B-Max & C-Max 1.0 EcoBoost"
     },
     sections: [
       [
@@ -22,8 +22,8 @@ module.exports = [
         "Earlier Ford 1.0 EcoBoost petrol engines fitted to the Fiesta, Focus, EcoSport, B-Max, C-Max and Mondeo run a wet timing belt inside the engine oil. Later 1.0 EcoBoost generations moved to a timing chain for the camshaft drive while retaining a wet oil-pump belt in many applications, so the tailgate badge alone is never enough to quote accurately.\n\nSend your registration, mileage and service history so we can verify the exact timing layout fitted to your car."
       ],
       [
-        "Why a worn wet belt can affect oil pressure",
-        "Because the belt runs submerged in hot engine oil, ageing or wrong-spec oil causes the rubber belt to shed fibres and teeth. That debris collects in the sump and can restrict the oil pump pickup strainer, starving the turbocharger and bearings of oil pressure."
+        "OE-spec wet belt kit, sump checks and oil pickup strainer",
+        "Because the Ford 1.0 EcoBoost wet belt runs submerged in hot engine oil, ageing or wrong-spec oil causes the rubber belt to shed fibres and teeth. That debris collects in the sump and can restrict the oil pump pickup strainer, starving the turbocharger and bearings of oil pressure.\n\nPlanned replacement starts from £850 with an OE-spec wet belt kit, tensioner and a free oil and filter service using correct-specification oil. Where belt degradation or debris is suspected, sump removal and oil pickup strainer inspection and cleaning are quoted separately and agreed in writing before proceeding."
       ],
       [
         "Warning signs: stop immediately if the red oil light appears",
@@ -57,6 +57,8 @@ module.exports = [
       ]
     ],
     related: [
+      "/services/wet-belt-replacement/",
+      "/services/engine-diagnostics/",
       "/services/engine-rebuild-birmingham/"
     ]
   },
@@ -86,7 +88,7 @@ module.exports = [
       ],
       [
         "When to replace a Transit 2.0 EcoBlue wet belt",
-        "Ford revised replacement schedules for EcoBlue wet belts downward over time, and heavy urban stop-start use, high idling hours and fuel dilution from DPF regenerations accelerate belt degradation.\n\nDo not wait for a rattling noise or low oil-pressure warning. If your Transit has an unknown belt history, high mileage or approaching interval age, booking a planned replacement helps prevent a far costlier breakdown. For van servicing, clutches or brakes, see [servicing](/services/servicing/) and [clutch replacement](/services/clutch-replacement/)."
+        "Ford revised replacement schedules for EcoBlue wet belts downward over time, and heavy urban stop-start use, high idling hours and fuel dilution from DPF regenerations accelerate belt degradation.\n\nDo not wait for a rattling noise or low oil-pressure warning. If your Transit has an unknown belt history, high mileage or approaching interval age, booking a planned replacement helps prevent a far costlier breakdown. For van servicing, clutches, brakes or bearings, see our [commercial van mechanical repairs page](/services/van-repairs-birmingham/), [servicing](/services/servicing/) and [clutch replacement](/services/clutch-replacement/)."
       ],
       [
         "Already broken down? Recovery and transparent terms",
@@ -116,6 +118,7 @@ module.exports = [
       ]
     ],
     related: [
+      "/services/van-repairs-birmingham/",
       "/services/ford-transit-ecoblue-engine-rebuild-uk/",
       "/services/clutch-replacement/"
     ]

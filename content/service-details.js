@@ -97,63 +97,75 @@ module.exports = {
     "sections": [
       [
         "Slipping, judder and a changing bite point",
-        "Engine speed rising without a matching increase in road speed can indicate clutch slip, but the vehicle needs assessment before a parts order. Judder when moving away may involve the clutch, flywheel or engine and gearbox mounts. Difficulty selecting gears can be related to release travel or hydraulics as well as the clutch itself. Tell us whether the problem is worse hot, cold, on hills or when reversing. A noise when the pedal is pressed is useful evidence, but it should not be used alone to decide which component has failed."
+        "Engine speed rising without a matching increase in road speed usually points to a worn clutch, while judder when pulling away, a heavy or sinking pedal, rattling at idle or crunching into gear can involve the dual-mass flywheel (DMF), concentric slave cylinder or hydraulic release system. Our 4-ramp Sparkbrook, Birmingham B11 workshop inspects your vehicle before ordering parts so you only pay for what is actually needed. Tell us whether the fault is worse hot, cold, on hills or when reversing."
       ],
       [
-        "Clutch, flywheel and release-system checks",
-        "Once access is available, the repair should consider the pressure plate, friction disc, release bearing and, where fitted, a concentric slave cylinder. A dual-mass flywheel needs condition checks against the appropriate specification; it is not automatically reusable or automatically due for replacement. Oil contamination may point to an engine or gearbox seal leak that also needs attention. We explain the findings before changing the scope. Correct centring, specified fasteners and the appropriate assembly procedure matter to smooth operation after the gearbox has been refitted."
+        "Clutch, dual-mass flywheel (DMF) and release-system checks",
+        "Once the gearbox is removed, we inspect the friction plate, pressure plate, release bearing or concentric slave cylinder, rear crankshaft oil seal and dual-mass flywheel. A dual-mass flywheel is checked for free play, rock and heat spotting rather than assumed reusable or automatically replaced. We fit OE-spec clutch and dual-mass flywheel kits matched by registration, with small-car clutch kits fitted from £449 and DMF or heavier vehicles priced clearly at our £70/hour mechanical labour rate before work starts."
       ],
       [
-        "Planning the repair and checking operation",
-        "Share the registration, transmission type and symptoms before booking, especially for a vehicle that can no longer move. Access and labour differ between models, so a final quote depends on the correct vehicle details and the components required. After repair, release operation, gear selection and any relevant hydraulic system are checked. A road test is used where the vehicle can safely be driven. If you already suspect an internal gearbox fault, tell us before authorising a clutch: the two repair routes can overlap, but they are not interchangeable."
+        "Commercial van clutches: Transit, Custom, Vivaro and Sprinter",
+        "Heavy payloads and urban stop-start driving put commercial van clutches and dual-mass flywheels under severe load. We replace clutches, DMFs and slave cylinders on Ford Transit, Transit Custom, Vauxhall Vivaro, Mercedes Sprinter, Vito and VW Transporter vans at our Sparkbrook B11 workshop — open Monday to Saturday to minimise downtime. See our [commercial van mechanical repairs page](/services/van-repairs-birmingham/) for full van coverage."
+      ],
+      [
+        "Planning the repair, warranty and checking operation",
+        "Share your registration, vehicle model (car or van), transmission type and symptoms before booking, especially if the vehicle has lost drive and cannot be driven safely. Same-day turnaround is available on standard clutches subject to parts and booking. After fitting, we bleed and test hydraulic release operation, check gear selection and carry out a road test where safe. Clutch replacements carry our 6-month or 10,000-mile warranty (whichever comes first; exact cover confirmed in writing). Pay by debit card or bank transfer."
       ]
     ],
     "faqs": [
       [
-        "Does clutch slip always mean a new flywheel?",
-        "No. The flywheel must be assessed separately. Wear, movement and heat damage are considered against its specification."
+        "Do you replace clutches and dual-mass flywheels on commercial vans?",
+        "Yes. We replace clutches, dual-mass flywheels (DMF) and concentric slave cylinders on Ford Transit, Transit Custom, Vauxhall Vivaro, Mercedes Sprinter and VW Transporter vans as well as all-makes cars. Send your registration on WhatsApp for a written quote."
+      ],
+      [
+        "Does clutch slip always mean a new dual-mass flywheel?",
+        "No. Once the gearbox is out, we measure the dual-mass flywheel for wear, excess movement and heat damage before advising whether a new DMF is required."
       ],
       [
         "Can a hydraulic fault feel like clutch failure?",
-        "Yes. Poor release travel, leaks or a faulty master/slave cylinder can cause selection problems and need investigation."
+        "Yes. Poor release travel, fluid leaks or a failing master or concentric slave cylinder can cause gear-selection problems and need inspection before replacing the clutch."
       ],
       [
-        "What details do you need for a quote?",
-        "Send the registration, make/model, transmission type and symptoms, including whether the vehicle still drives."
+        "What warranty and labour rate apply to clutch replacements?",
+        "Small-car clutch kits start from £449 fitted; DMF and van jobs are quoted by registration based on our £70/hour mechanical labour rate. Clutch replacements carry our 6-month or 10,000-mile written warranty (whichever comes first)."
       ]
     ]
   },
   "brakes": {
     "sections": [
       [
-        "Noise, vibration and pulling under braking",
-        "Brake squeal does not automatically mean the same repair as grinding, pedal pulsation or pulling to one side. We inspect pads, discs, calipers and associated mechanical components to establish what is worn or sticking. Front brake pad fitting labour starts from £40 per side, and front brake discs and pads fitting labour starts from £95 (parts confirmed by registration), with same-day turnaround available subject to parts and booking. Tell us whether the noise starts cold, appears after a longer drive or changes when the brake pedal is applied. A red brake warning, loss of fluid or a very soft pedal needs prompt attention before the vehicle is driven."
+        "Front and rear brake discs and pads fitted in Birmingham",
+        "Grinding, juddering through the pedal, brake squeal, pulling to one side or a brake pad warning light need prompt mechanical inspection. At our 4-ramp Sparkbrook, Birmingham B11 workshop, front brake discs and pads fitting labour starts from £95 (parts confirmed in writing by registration), with rear discs and pads, electronic parking brake (EPB) rear services and front pad-only fitting (labour from £40 per side where discs measure serviceable) available with same-day turnaround subject to parts and booking."
+      ],
+      [
+        "Seized brake calipers, brake pipes and commercial van brakes",
+        "A dragging wheel, hot smell, uneven inner/outer pad wear or soft pedal often points to a seized brake caliper, sticking slider pins, swollen flexi hose or corroded brake pipe. We replace seized brake calipers, brake hoses, corroded copper/kunifer brake pipes and handbrake cables at our transparent £70/hour mechanical labour rate. We also fit heavy-duty front and rear discs, pads and calipers on commercial vans including Ford Transit, Transit Custom, Vauxhall Vivaro, Mercedes Sprinter and VW Transporter — see our [commercial van mechanical repairs page](/services/van-repairs-birmingham/)."
       ],
       [
         "Condition checks and the agreed repair",
-        "Pad thickness alone is not a complete brake assessment. Disc thickness, surface condition, corrosion, uneven wear and caliper movement can all affect braking. We consider sliders, boots, hoses and visible leaks where relevant, and check the parking-brake arrangement for the vehicle. Electronic parking brakes require the correct service procedure. Parts are selected for the registration and fitted specification, including any larger factory brake option. We explain whether pads, discs or another component needs replacement and identify associated faults that could damage newly fitted parts."
+        "Pad thickness alone is not a complete brake assessment. We measure disc thickness, run-out, corrosion lip, caliper piston retraction, slider movement, flexi hoses and fluid condition before confirming parts. Parts are matched to your registration and exact brake-disc diameter, including larger factory brake packages. Every quote is agreed in writing before work starts, backed by our 6-month or 10,000-mile warranty (whichever comes first, confirmed in writing)."
       ],
       [
-        "MOT items and safe collection",
-        "For an MOT failure, send the wording or a photograph of the test report so we can plan the inspection around the recorded defect. We rectify mechanical brake failures; your chosen test centre performs the retest. After repair, pedal feel, fluid level, leak checks and operation are assessed, with road testing where safe. New friction components may need bedding according to their instructions, and we explain any relevant handover advice. Contact the workshop before bringing a car with severely reduced braking, as recovery may be the safer route."
+        "MOT brake failure repairs and safe collection",
+        "Failed an MOT on brake pad thickness, corroded brake pipes, seized calipers, imbalanced braking or parking brake efficiency? WhatsApp a photograph of your MOT failure sheet and registration to our Sparkbrook workshop. We rectify mechanical brake failures so you can return to your chosen test centre for the MOT retest (we do not carry out MOT tests). After repair, pedal feel, fluid level, leak checks and braking operation are verified before handover. Contact the workshop before driving a vehicle with severely reduced braking."
       ]
     ],
     "faqs": [
       [
-        "How much does brake pad or disc fitting cost?",
-        "Front brake pad fitting labour starts from £40 per side, and front discs and pads fitting labour starts from £95 (parts confirmed separately by registration). Same-day turnaround is available subject to parts and booking."
+        "How much does brake disc and pad fitting cost in Birmingham?",
+        "Front brake discs and pads fitting labour starts from £95 (parts confirmed separately by registration). Where discs remain serviceable, front pad-only fitting labour starts from £40 per side. Rear discs and pads, seized calipers and brake pipes are quoted in writing at our £70/hour mechanical labour rate."
       ],
       [
-        "Can you fit pads without changing discs?",
-        "Sometimes. Disc condition and thickness must be suitable; uneven or heavily worn discs can compromise the result."
+        "Do you replace seized brake calipers, brake pipes and commercial van brakes?",
+        "Yes. We replace seized brake calipers, flexi hoses, corroded brake pipes and handbrake cables on cars and commercial vans including Ford Transit, Transit Custom, Vauxhall Vivaro and Mercedes Sprinter."
       ],
       [
         "Do you repair MOT brake failures?",
-        "Yes. Send the failure report first. We repair the mechanical fault, and the vehicle returns to a test centre for its MOT retest."
+        "Yes. Send a photo of your MOT failure report on WhatsApp. We repair the mechanical brake fault same day where parts allow, and your vehicle returns to a testing station for its MOT retest."
       ],
       [
         "What if the car is unsafe to drive?",
-        "Do not drive it to demonstrate the fault. Call the workshop to discuss safe transport and assessment."
+        "Do not drive it with a red brake warning light or spongy pedal. Call 07522 179040 to discuss safe transport and workshop assessment."
       ]
     ]
   },
@@ -234,7 +246,7 @@ module.exports = {
       ],
       [
         "A repair route that retains emissions equipment",
-        "Our work focuses on diagnosis and repair of the fitted DPF, EGR and related systems. We do not use deletion as the advertised solution to a warning light. For an MOT emissions failure, send the report and any existing diagnostic results so we can relate the measured problem to the vehicle's symptoms. After a repair, relevant data and warning behaviour are checked, and a road test may be needed where safe. Tell us if the vehicle has previously been modified, because altered software or missing components can change what must be investigated."
+        "Our work focuses on diagnosis and mechanical repair of the fitted DPF, EGR and related systems. Where physical EGR component failure is confirmed, see our dedicated [EGR valve, EGR cooler and intake manifold replacement page](/services/egr-valve-replacement-birmingham/). We do not use deletion as the advertised solution to a warning light. For an MOT emissions failure, send the report and any existing diagnostic results so we can relate the measured problem to the vehicle's symptoms. After a repair, relevant data and warning behaviour are checked, and a road test may be needed where safe. Tell us if the vehicle has previously been modified, because altered software or missing components can change what must be investigated."
       ]
     ],
     "faqs": [

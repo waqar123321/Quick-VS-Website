@@ -1,7 +1,7 @@
 // Intent-focused metadata reflecting confirmed services, pricing and owner-approved offers.
 module.exports = {
-  "brakes": ["Brake Repair Birmingham | Same-Day Discs & Pads | QuickVS", "Same-day brake pads and discs in Sparkbrook, Birmingham (subject to parts & booking). Front pad fitting labour from £40/side, discs & pads from £95."],
-  "clutch-replacement": ["Clutch Replacement Birmingham | From £449 | QuickVS", "Clutch and flywheel replacement in Birmingham from £449 (small cars). Same-day turnaround on standard clutches, 6-month / 10k warranty. Call QuickVS."],
+  "brakes": ["Brake Discs, Pads & Caliper Repairs Birmingham | QuickVS", "Front & rear brake discs and pads fitted in Sparkbrook, Birmingham (front fitting labour from £95, parts by reg), plus calipers, brake pipes & van brakes."],
+  "clutch-replacement": ["Clutch & Flywheel Replacement Birmingham | From £449 | QuickVS", "Clutch & dual-mass flywheel (DMF) replacement in Birmingham for cars & vans (Transit, Custom, Vivaro, Sprinter). From £449, 6-month warranty."],
   "customer-supplied-tyre-fitting": ["Customer-Supplied Tyre Fitting Birmingham | QuickVS", "Tyre fitting in Sparkbrook, Birmingham for tyres supplied by you. Confirm sizes, condition and appointment availability with Quick Solution Vehicles."],
   "dpf-egr-emissions": ["DPF & EGR Fault Diagnosis Birmingham | QuickVS", "DPF, EGR and emissions fault investigation in Birmingham. We assess warning lights, boost, sensor and poor-running faults before agreeing repairs."],
   "engine-diagnostics": ["Engine Diagnostics Birmingham | £50 Credited on Repair | QuickVS", "Snap-on engine diagnostics in Birmingham for £50 — credited in full against any repair booked on the same visit. Warning lights & non-starts. Call 07522 179040."],

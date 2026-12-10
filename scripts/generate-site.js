@@ -74,13 +74,14 @@ const nav = [
 const serviceMenuGroups = [
   ["Everyday garage jobs", [
     ["Car servicing", "/services/servicing/"],
-    ["Brakes & pads", "/services/brakes/"],
+    ["Brakes, discs & calipers", "/services/brakes/"],
     ["Suspension & wishbones", "/services/suspension-steering-repairs/"],
     ["MOT failure repairs", "/services/mot-failure-repairs/"],
     ["Clutch & flywheel", "/services/clutch-replacement/"],
     ["Gearbox repair & replacement", "/services/gearbox-repairs/"],
-    ["DSG gearbox service (£279)", "/services/dsg-service-birmingham/"],
-    ["Wheel bearings", "/services/wheel-bearing-replacement/"],
+    ["DSG & gearbox oil service (£279)", "/services/dsg-service-birmingham/"],
+    ["Wheel bearings & driveshafts", "/services/wheel-bearing-replacement/"],
+    ["Commercial van repairs", "/services/van-repairs-birmingham/"],
     ["Diagnostics (£50)", "/services/engine-diagnostics/"],
     ["Customer-supplied tyre fitting", "/services/customer-supplied-tyre-fitting/"]
   ]],
@@ -101,6 +102,7 @@ const serviceMenuGroups = [
     ["Battery, starter & alternator", "/services/battery-starter-alternator-repairs/"],
     ["Diesel injector repairs", "/services/diesel-injector-repairs/"],
     ["Exhaust repairs", "/services/exhaust-repairs/"],
+    ["EGR valve & cooler replacement", "/services/egr-valve-replacement-birmingham/"],
     ["DPF & EGR faults", "/services/dpf-egr-emissions/"],
     ["Trade & warranty repairs", "/services/trade-warranty-repairs/"]
   ]],
@@ -161,23 +163,23 @@ const generalServices = [
   },
   {
     slug: "clutch-replacement",
-    title: "Clutch Replacement in Birmingham",
-    short: "Clutch, flywheel and related driveline work.",
-    desc: "Clutch replacement in Birmingham for slipping, vibration, heavy pedals, biting point changes and related mechanical faults.",
+    title: "Clutch & Dual-Mass Flywheel Replacement in Birmingham",
+    short: "Clutch & dual-mass flywheel (DMF) replacement from £449 (small cars) — cars & commercial vans.",
+    desc: "Clutch and dual-mass flywheel (DMF) replacement in Sparkbrook, Birmingham for cars and commercial vans (Transit, Custom, Vivaro, Sprinter), with OE-spec kits and 6-month / 10k warranty.",
     intro:
-      "A slipping or noisy clutch can leave a vehicle unusable. We inspect the symptoms, check related components and explain whether clutch, flywheel or associated mechanical work is needed.",
-    points: ["Clutch fault diagnosis", "Flywheel advice", "Driveline checks"],
-    related: ["/services/gearbox-repairs/", "/services/engine-diagnostics/"]
+      "Clutch slipping, heavy pedal, rattling dual-mass flywheel or lost drive? Our 4-ramp Sparkbrook, Birmingham B11 workshop replaces clutches, concentric slave cylinders and dual-mass flywheels (DMF) on cars and commercial vans — including Ford Transit, Transit Custom, Vauxhall Vivaro and Mercedes Sprinter — using OE-spec kits at £70/hour mechanical labour, backed by a 6-month or 10,000-mile written warranty.",
+    points: ["Small-car clutch kits fitted from £449 · DMF & commercial vans quoted by registration", "OE-spec clutch plates, pressure plates, slave cylinders & dual-mass flywheels", "£70/hr transparent mechanical labour · 6-month / 10,000-mile written warranty"],
+    related: ["/services/gearbox-repairs/", "/services/van-repairs-birmingham/", "/services/engine-diagnostics/"]
   },
   {
     slug: "brakes",
-    title: "Brake Servicing and Repairs in Birmingham",
-    short: "Same-day brake pads (labour from £40/side) and discs & pads (labour from £95).",
-    desc: "Brake servicing and repair in Birmingham for discs, pads, braking noise, vibration, MOT failure items and safety checks.",
+    title: "Brake Discs, Pads & Caliper Repairs in Birmingham",
+    short: "Front & rear brake discs & pads fitting (labour from £95), seized calipers, brake pipes & van brakes.",
+    desc: "Brake disc, pad, caliper and brake pipe repairs in Sparkbrook, Birmingham for cars and commercial vans. Front discs & pads fitting labour from £95 (parts by reg).",
     intro:
-      "Brake faults need straight answers and fast turnaround. We inspect discs, pads, calipers and brake lines at our Sparkbrook workshop — front pad fitting labour starts from £40 per side and front discs and pads fitting labour starts from £95 (parts confirmed by registration), with same-day turnaround available subject to parts and booking.",
-    points: ["Front brake pad fitting labour from £40/side · Discs & pads fitting labour from £95", "Same-day turnaround available, subject to parts and booking", "MOT brake failure repairs with written quotes before work"],
-    related: ["/services/mot-failure-repairs/", "/services/suspension-steering-repairs/", "/services/wheel-bearing-replacement/", "/services/servicing/"]
+      "Same-day front and rear brake discs and pads fitted at our 4-ramp Sparkbrook, Birmingham B11 workshop (front discs & pads fitting labour from £95, parts confirmed by registration). We also replace seized brake calipers, corroded brake pipes, handbrake cables and MOT brake failure items for cars and commercial vans.",
+    points: ["Front & rear discs & pads fitting (front labour from £95; pad-only from £40/side)", "Seized brake calipers, slider pins, flexi hoses & corroded brake pipes", "Cars & commercial vans (Transit, Custom, Vivaro, Sprinter) · Same-day MOT brake repairs"],
+    related: ["/services/mot-failure-repairs/", "/services/suspension-steering-repairs/", "/services/wheel-bearing-replacement/", "/services/van-repairs-birmingham/"]
   },
   {
     slug: "suspension-steering-repairs",
@@ -207,7 +209,7 @@ const generalServices = [
     intro:
       "Emissions faults are often misdiagnosed. We investigate DPF, EGR, boost, sensor and poor running issues so the repair is based on evidence rather than guesswork.",
     points: ["DPF and EGR diagnosis", "Boost and sensor checks", "No unnecessary parts advice"],
-    related: ["/services/diesel-injector-repairs/", "/services/engine-diagnostics/", "/services/servicing/"]
+    related: ["/services/egr-valve-replacement-birmingham/", "/services/diesel-injector-repairs/", "/services/engine-diagnostics/", "/services/servicing/"]
   },
   {
     slug: "exhaust-repairs",
@@ -537,8 +539,11 @@ const jumpLabels = new Map([
   ["Chain repair and internal damage are separate questions", "Internal damage"],
   ["Assess the lubrication concern as well as the damage", "Oil pressure"],
   ["Noise, vibration and pulling under braking", "Brake symptoms"],
+  ["Front and rear brake discs and pads fitted in Birmingham", "Discs & pads"],
+  ["Seized brake calipers, brake pipes and commercial van brakes", "Calipers & van brakes"],
   ["Condition checks and the agreed repair", "Brake checks"],
   ["MOT items and safe collection", "MOT and collection"],
+  ["MOT brake failure repairs and safe collection", "MOT & collection"],
   ["Conventional dry cambelts", "Dry cambelts"],
   ["When is your cambelt due?", "Replacement intervals"],
   ["What is normally replaced?", "Parts replaced"],
@@ -546,7 +551,10 @@ const jumpLabels = new Map([
   ["Common makes and how we quote", "Vehicle makes"],
   ["Slipping, judder and a changing bite point", "Clutch symptoms"],
   ["Clutch, flywheel and release-system checks", "Flywheel checks"],
+  ["Clutch, dual-mass flywheel (DMF) and release-system checks", "DMF & clutch checks"],
+  ["Commercial van clutches: Transit, Custom, Vivaro and Sprinter", "Van clutches"],
   ["Planning the repair and checking operation", "Repair process"],
+  ["Planning the repair, warranty and checking operation", "Warranty & booking"],
   ["Coolant loss and overheating checks", "Cooling checks"],
   ["Coolant loss, water pumps and thermostat checks", "Water pumps & stats"],
   ["Stop safely if the engine overheats", "Overheating"],
@@ -604,8 +612,28 @@ const jumpLabels = new Map([
   ["Cambelts on later TSI and TDI engines", "Cambelts"],
   ["When there may be internal engine damage", "Internal damage"],
   ["Find the noisy or worn component", "Bearing checks"],
+  ["Find the noisy or worn wheel-end component", "Bearing checks"],
   ["Bearing or complete hub replacement", "Hub replacement"],
+  ["Driveshaft, CV joint and CV boot replacement", "Driveshafts & CV joints"],
   ["Wheel noise, brakes and suspension", "Related symptoms"],
+  ["Wheel noise, driveshafts, brakes and suspension", "Related symptoms"],
+  ["What the £279 DSG service includes", "£279 DSG service"],
+  ["Gearbox oil change and automatic transmission fluid service", "Gearbox oil & ATF"],
+  ["Is your DSG or gearbox oil due?", "Service intervals"],
+  ["Routine fluid service or gearbox fault?", "Service or fault"],
+  ["Ford wet belt replacement cost", "EcoBoost cost"],
+  ["Which Ford 1.0 EcoBoost engines use a wet timing belt", "Belt vs chain"],
+  ["OE-spec wet belt kit, sump checks and oil pickup strainer", "Sump & oil pickup"],
+  ["Warning signs: stop immediately if the red oil light appears", "Warning signs"],
+  ["Clear pricing, 48-hour turnaround and written warranty", "Turnaround & warranty"],
+  ["Mechanical EGR valve replacement for cars and vans", "EGR valve replacement"],
+  ["EGR cooler replacement and unexplained coolant loss", "EGR coolers"],
+  ["Intake manifold replacement and boost-leak checks", "Intake manifolds"],
+  ["Diagnostics, £70/hr labour and Sparkbrook B11 booking", "Pricing & booking"],
+  ["Commercial vans we repair in Sparkbrook, Birmingham", "Vans covered"],
+  ["Van clutches, dual-mass flywheels, gearboxes and drivelines", "Clutches & gearboxes"],
+  ["Van brakes, suspension and mechanical MOT failure repairs", "Brakes & MOT repairs"],
+  ["Ford Transit 2.0 EcoBlue wet belts, EGR valves and van servicing", "EcoBlue & servicing"],
   ["Everyday garage work", "Everyday prices"],
   ["Engine rebuilds", "Rebuild prices"],
   ["Need another repair?", "Other repairs"],
@@ -738,7 +766,12 @@ function hero(kicker, title, copy, { lead = "", quoteHref = "/contact/#quote", p
     (priceLead && facts ? '<p class="cost-disclaimer">'+costs.startingPrices+'</p>' : '')+
     '<p class="page-hero-copy">'+esc(copy)+'</p><p class="hero-reassurance">Mon–Sat 10am–6pm · Sparkbrook, Birmingham B11 · All-makes garage</p></div></section>';
 }
-function cta(quoteHref, messageLink, heading = "Need a service, repair or fault checked?") { return '<section class="section cta-band"><div><p class="section-kicker">Speak to the workshop</p><h2>'+esc(heading)+'</h2><p>Send your registration, mileage and the work needed or symptoms. For an MOT failure, share the report; for a non-runner, call before arranging delivery.</p><p>Servicing · Brakes · Suspension · MOT repairs · Diagnostics · Engine rebuilds</p></div><div class="cta-actions">'+contactButtons("cta", quoteHref, messageLink)+emailLink()+'</div></section>'; }
+function cta(quoteHref, messageLink, heading = "Need a service, repair or fault checked?", everyday = false) {
+  const line = everyday
+    ? "Servicing · Brakes · Clutches · Suspension · Gearboxes · Van &amp; MOT repairs"
+    : "Servicing · Brakes · Suspension · MOT repairs · Diagnostics · Engine rebuilds";
+  return '<section class="section cta-band"><div><p class="section-kicker">Speak to the workshop</p><h2>'+esc(heading)+'</h2><p>Send your registration, mileage and the work needed or symptoms. For an MOT failure, share the report; for a non-runner, call before arranging delivery.</p><p>'+line+'</p></div><div class="cta-actions">'+contactButtons("cta", quoteHref, messageLink)+emailLink()+'</div></section>';
+}
 function inlineCopy(copy) {
   const pattern = /\[([^\]]+)\]\((\/[^\s)]+)\)/g;
   let html = '', cursor = 0;
@@ -780,16 +813,20 @@ const servicePhotos = {
   'land-rover-jaguar-specialist-birmingham':['0438','6201'],
   'all-makes-engine-rebuilds':['5849','5850'],
   'performance-engine-rebuilds':['5842','6220'],
-  'engine-diagnostics':['6204','5846','5847','5851']
+  'engine-diagnostics':['6204','5846','5847','5851'],
+  'egr-valve-replacement-birmingham':['5846','5847'],
+  'van-repairs-birmingham':['0423','5850','0839']
 };
 const servicePriceNotes = {
   'engine-diagnostics': 'Diagnostics: £50, credited in full against any repair booked on the same visit. Any additional testing or repair scope is discussed separately.',
   'servicing': 'Oil and filter service labour from £60; full service labour from £70 (parts and materials are additional). Returning customers: £15 off an oil and filter service booked within 12 months of any repair. Same-day turnaround available, subject to parts and booking.',
-  'brakes': 'Front brake pad fitting labour from £40 per side; front discs and pads fitting labour from £95 (parts and materials are additional). Same-day turnaround available, subject to parts and booking.',
+  'brakes': 'Front brake discs and pads fitting labour from £95 (front pads only from £40 per side where discs are serviceable); rear brakes, seized calipers and brake pipes quoted at £70/hour mechanical labour (parts and materials are additional). Same-day turnaround available, subject to parts and booking.',
   'suspension-steering-repairs': 'Wishbone / control arm fitting labour from £70; drop links fitting labour from £40; coil spring or shock absorber fitting labour from £55 (rear) / £90 (front). Parts are additional and confirmed by registration. Same-day turnaround available, subject to parts and booking.',
   'gearbox-repairs': 'Manual gearbox replacement fitting labour from £315 (automatic from £455); manual gearbox oil change labour from £45. Replacement units, fluids and any clutch parts are additional and quoted by registration.',
   'mot-failure-repairs': 'Labour only (£70/hour): front brake pad fitting from £40/side, wishbone fitting from £70, anti-roll bar drop link fitting from £40, coil spring or shock absorber fitting from £55 rear / £90 front, wheel bearing fitting from £70 and exhaust repairs from £55. Parts are quoted by registration. Send your MOT failure sheet for a written quote.',
-  'wheel-bearing-replacement': 'Wheel bearing fitting labour from £70 (parts and hub kits are additional and confirmed by registration). Same-day turnaround available, subject to parts and booking.',
+  'wheel-bearing-replacement': 'Wheel bearing fitting labour from £70; driveshafts, CV joints and CV boots quoted at £70/hour mechanical labour (parts and hub kits are additional and confirmed by registration). Same-day turnaround available, subject to parts and booking.',
+  'egr-valve-replacement-birmingham': 'General mechanical labour £70/hour; £50 Snap-on diagnostic credited in full against any repair booked on the same visit. OE-spec EGR valves, EGR coolers, gaskets and intake manifolds are confirmed in writing by registration.',
+  'van-repairs-birmingham': 'General mechanical labour £70/hour; £50 diagnostic credited on any same-visit repair. Front brake discs and pads fitting labour from £95, wheel bearings from £70, manual gearbox fitting from £315 and Ford Transit 2.0 EcoBlue wet belts from £1,050 (free oil & filter service included).',
   'cooling-system-repairs': 'Thermostat replacement labour from £70; standalone auxiliary-driven water pump fitting labour from £105 (parts and coolant are additional and confirmed by registration).',
   'battery-starter-alternator-repairs': 'Battery fitting labour from £25; starter motor or alternator fitting labour from £70 (parts are additional and confirmed by registration). Same-day turnaround available, subject to parts and booking.',
   'exhaust-repairs': 'Exhaust repair and replacement section fitting labour from £55 (parts are additional and confirmed by registration). Same-day turnaround available, subject to parts and booking.',
@@ -829,9 +866,9 @@ const heroOffers = {
   "range-rover-engine-rebuild": "Rebuild assessment for your Range Rover. TDV6/SDV6 from £4,750",
   "engine-diagnostics": "Find the cause before agreeing a repair. Diagnostics £50",
   "servicing": "Choose the service your car needs. Oil and filter labour from £60",
-  "brakes": "Same-day brakes: front pads labour from £40/side · Discs & pads from £95",
+  "brakes": "Front & rear brake discs & pads fitting — labour from £95 (parts by reg)",
   "suspension-steering-repairs": "Wishbones labour from £70 · Drop links from £40 · Shocks & springs from £55",
-  "wheel-bearing-replacement": "Wheel bearing fitting labour from £70 · Parts quoted by registration",
+  "wheel-bearing-replacement": "Wheel bearing fitting labour from £70 · Driveshafts & CV joints quoted by reg",
   "cooling-system-repairs": "Thermostats labour from £70 · Standalone water pumps labour from £105",
   "battery-starter-alternator-repairs": "Battery fitting labour from £25 · Starter & alternator labour from £70",
   "exhaust-repairs": "Exhaust repair & section fitting labour from £55 · Parts by registration",
@@ -897,7 +934,7 @@ function renderService(service) {
   const everydayLanding = Boolean(landing?.ctaHeading);
   const priceLead = service.slug === timingServices.cambeltSlug
     ? "Cambelt & water pump: small petrol from £" + costs.cambelt[0][1] + " · VW/Audi 1.6/2.0 TDI from £" + costs.cambelt[1][1]
-    : cost ? cost.rows[0][0]+" · From £"+cost.rows[0][1] : "";
+    : landing?.price ? "" : cost ? cost.rows[0][0]+" · From £"+cost.rows[0][1] : "";
   const replacementLanding = service.slug === "engine-rebuild-birmingham";
   const isRebuild = Boolean(service.rebuild) || rebuildSlugs.has(service.slug);
   const job = service.jobType || (isRebuild ? "engine_rebuild" : {
@@ -911,6 +948,8 @@ function renderService(service) {
     "cooling-system-repairs": "cooling",
     "timing-chain-replacement": "timing_chain",
     "clutch-replacement": "clutch",
+    "egr-valve-replacement-birmingham": "egr_emissions",
+    "van-repairs-birmingham": "van_repairs",
     "engine-diagnostics": "diagnostics",
     "used-engine-supply-and-fit-birmingham": "engine_rebuild",
     [timingServices.vagSlug]: "vag_engine_timing",
@@ -929,7 +968,7 @@ function renderService(service) {
     jobLabel: service.jobLabel,
     engine: isRebuild || service.slug === "used-engine-supply-and-fit-birmingham",
     standardWarranty: landing?.showStandardWarranty,
-    sameDay: service.slug === "wheel-bearing-replacement" || service.slug === "battery-starter-alternator-repairs"
+    sameDay: service.slug === "wheel-bearing-replacement" || service.slug === "battery-starter-alternator-repairs" || service.slug === "van-repairs-birmingham"
   };
   const pageStyles = [
     service.fordWetBelt && "/assets/ford-wet-belt.css",
@@ -987,7 +1026,7 @@ function renderService(service) {
   let items = [...(service.sections||[]), ...extra.sections];
   if (service.why) items.unshift(["Diagnosis before major work",service.why]);
   let body=serviceHero(isRebuild?"Engine rebuild workshop":"Mechanical repairs Birmingham",service.title,service.heroIntro||service.opening||service.intro)+(replacementLanding ? "" : costHtml)+top+
-    '<div class="service-pricing-link"><a href="/pricing/">Workshop prices &amp; engine rebuild starting prices</a></div>';
+    '<div class="service-pricing-link"><a href="/pricing/">'+(isRebuild ? 'Workshop prices &amp; engine rebuild starting prices' : 'Workshop prices &amp; labour rates')+'</a></div>';
   if (!showEnginePrices && servicePriceNotes[service.slug]) body+='<aside class="service-price-note"><strong>Starting price:</strong> '+esc(servicePriceNotes[service.slug])+(isRebuild ? " "+payment+"." : "")+' <a href="/pricing/">See pricing details</a></aside>';
   if(isRebuild) body+='<section class="trust-strip" aria-label="Engine rebuild terms"><span>'+(service.beyondTenMiles ? 'UK-wide recovery quoted upfront (free within 10 miles of B11 on rebuilds)' : 'Free recovery within 10 miles of B11 (rebuilds)')+'</span><span>£50 diagnostic credited on any same-visit repair</span><span>Standard warranty: '+warranty+'.</span><span>Typical turnaround 1–3 weeks</span><span>'+payment+'.</span></section>';
   if (landing?.showStandardWarranty) body+='<section class="section assurance-strip"><p><strong>Standard warranty:</strong> '+costs.repairWarranty+', subject to the written job terms.</p></section>';
@@ -1007,7 +1046,7 @@ function renderService(service) {
   if(isRebuild||["timing-chain-replacement","clutch-replacement","engine-diagnostics"].includes(service.slug)) {
     body+=guideCards(service.slug, !everydayLanding);
   }
-  body+=cta("#quote-bottom", messageLink, landing?.ctaHeading)+bottom;
+  body+=cta("#quote-bottom", messageLink, landing?.ctaHeading, everydayLanding)+bottom;
   const pathname="/services/"+service.slug+"/";
   writePage(pathname,layout({title:replacementLanding ? "Engine Rebuild & Replacement Birmingham | QuickVS" : service.metaTitle||service.title+" | Quick Solution Vehicles",description:service.metaDescription||service.desc,pathname,body,faqs,service,...layoutContext}));
 }
@@ -1023,13 +1062,15 @@ const homeFaqs = [
 ];
 const homeTiles = [
   ["servicing", "Servicing", "Oil from £60, full from £70 (labour) · £15 off for returning customers."],
-  ["brakes", "Brakes", "Front pads labour from £40/side · Discs & pads from £95 · Same-day."],
+  ["brakes", "Brakes, discs & calipers", "Front discs & pads fitting labour from £95 · Calipers, pipes & van brakes."],
   ["suspension-steering-repairs", "Suspension & wishbones", "Wishbones labour from £70 · Drop links £40 · Springs & shocks £55."],
   ["mot-failure-repairs", "MOT failure repairs", "Fast mechanical MOT repairs (£70/hr) — send your failure sheet."],
-  ["clutch-replacement", "Clutch & flywheel", "Clutches fitted from £449 (small cars) · 6-month warranty."],
+  ["clutch-replacement", "Clutch & flywheel", "Clutches & DMF fitted from £449 (small cars) · Cars & vans · 6-month warranty."],
   ["gearbox-repairs", "Gearbox replacement & repairs", "Manual fitting labour from £315 · Gearbox oil change from £45."],
-  ["dsg-service-birmingham", "DSG gearbox service", generalServices.find(service => service.slug === "dsg-service-birmingham").short],
-  ["wheel-bearing-replacement", "Wheel bearings", "Bearing & hub fitting labour from £70 · Same-day turnaround."],
+  ["dsg-service-birmingham", "DSG & gearbox oil service", generalServices.find(service => service.slug === "dsg-service-birmingham").short],
+  ["wheel-bearing-replacement", "Wheel bearings & driveshafts", "Bearing fitting labour from £70 · Driveshafts, CV joints & boots."],
+  ["van-repairs-birmingham", "Commercial van repairs", "Transit, Custom, Vivaro, Sprinter & Transporter mechanical repairs (£70/hr)."],
+  ["egr-valve-replacement-birmingham", "EGR valve & cooler replacement", "Mechanical EGR valve, cooler & intake manifold replacement (£70/hr)."],
   [timingServices.cambeltSlug, "Cambelt & water pump", "Dry cambelts and water pumps from £299 (VW/Audi TDI £399)."],
   ["engine-diagnostics", "Diagnostics (£50)", "Snap-on fault finding — credited on any same-visit repair."],
   ["cooling-system-repairs", "Cooling & water pumps", "Thermostats labour from £70 · Water pumps from £105."],
