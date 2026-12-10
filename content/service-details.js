@@ -135,7 +135,7 @@ module.exports = {
     "sections": [
       [
         "Front and rear brake discs and pads fitted in Birmingham",
-        "Grinding, juddering through the pedal, brake squeal, pulling to one side or a brake pad warning light need prompt mechanical inspection. At our 4-ramp Sparkbrook, Birmingham B11 workshop, front brake discs and pads fitting labour starts from £95 (parts confirmed in writing by registration), with rear discs and pads, electronic parking brake (EPB) rear services and front pad-only fitting (labour from £40 per side where discs measure serviceable) available with same-day turnaround subject to parts and booking."
+        "Grinding, juddering through the pedal, brake squeal, pulling to one side or a brake pad warning light need prompt mechanical inspection. At our 4-ramp Sparkbrook, Birmingham B11 workshop, brake fitting labour starts from £40 a side (parts confirmed in writing by registration), covering front and rear brake discs and pads, electronic parking brake (EPB) rear services and pad replacements with same-day turnaround subject to parts and booking."
       ],
       [
         "Seized brake calipers, brake pipes and commercial van brakes",
@@ -153,7 +153,7 @@ module.exports = {
     "faqs": [
       [
         "How much does brake disc and pad fitting cost in Birmingham?",
-        "Front brake discs and pads fitting labour starts from £95 (parts confirmed separately by registration). Where discs remain serviceable, front pad-only fitting labour starts from £40 per side. Rear discs and pads, seized calipers and brake pipes are quoted in writing at our £70/hour mechanical labour rate."
+        "Brake fitting labour starts from £40 a side (parts confirmed separately by registration). Front and rear discs and pads, seized calipers and brake pipes are quoted in writing before work starts at our £70/hour mechanical labour rate."
       ],
       [
         "Do you replace seized brake calipers, brake pipes and commercial van brakes?",

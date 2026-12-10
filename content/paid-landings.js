@@ -60,7 +60,7 @@ module.exports = {
     ctaHeading: "Need your brake discs, pads or calipers sorted?",
     job: "brake discs, pads, calipers or pipe repairs",
     prompt: "Vehicle & symptoms (grinding, vibration, seized caliper, MOT fail):",
-    price: "Front & rear brake discs & pads fitting — labour from £95 (parts by reg)",
+    price: "Brake fitting labour from £40 a side (parts quoted by reg)",
     facts: "Seized calipers, brake pipes & MOT brake failure repairs · Cars & commercial vans · Same-day available · 6 months or 10,000 miles warranty",
     showWorkshopMap: true,
     showStandardWarranty: true

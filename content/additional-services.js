@@ -169,7 +169,7 @@ module.exports = [
       ],
       [
         "Van brakes, suspension and mechanical MOT failure repairs",
-        "We fit front and rear [brake discs, pads, seized calipers and corroded brake pipes](/services/brakes/) (front brake discs and pads fitting labour from £95, parts confirmed by registration) alongside [wishbones, ball joints, coil springs, shock absorbers and drop links](/services/suspension-steering-repairs/).\n\nFailed an MOT? WhatsApp a photograph of your MOT failure sheet and registration for a written quote on mechanical [MOT failure repairs](/services/mot-failure-repairs/) including brakes, suspension, wheel bearings, driveshafts and [exhaust repairs](/services/exhaust-repairs/) (labour from £55). Same-day turnaround is available on routine items subject to parts and booking. We repair mechanical defects only — MOT tests and retests take place at your chosen testing station."
+        "We fit front and rear [brake discs, pads, seized calipers and corroded brake pipes](/services/brakes/) (brake fitting labour from £40 a side, parts confirmed by registration) alongside [wishbones, ball joints, coil springs, shock absorbers and drop links](/services/suspension-steering-repairs/).\n\nFailed an MOT? WhatsApp a photograph of your MOT failure sheet and registration for a written quote on mechanical [MOT failure repairs](/services/mot-failure-repairs/) including brakes, suspension, wheel bearings, driveshafts and [exhaust repairs](/services/exhaust-repairs/) (labour from £55). Same-day turnaround is available on routine items subject to parts and booking. We repair mechanical defects only — MOT tests and retests take place at your chosen testing station."
       ],
       [
         "Ford Transit 2.0 EcoBlue wet belts, EGR valves and van servicing",
@@ -183,7 +183,7 @@ module.exports = [
       ],
       [
         "What are your commercial van repair labour rates and starting prices?",
-        "General mechanical labour is £70/hour, and Snap-on diagnostics are £50 (credited in full against any repair booked on the same visit). Approved starting figures include front brake discs and pads fitting labour from £95, wheel bearing fitting labour from £70, manual gearbox fitting labour from £315, and Ford Transit 2.0 EcoBlue wet belt replacement from £1,050 (including a free oil and filter service). Exact parts and total costs are agreed in writing before work starts."
+        "General mechanical labour is £70/hour, and Snap-on diagnostics are £50 (credited in full against any repair booked on the same visit). Approved starting figures include brake fitting labour from £40 a side, wheel bearing fitting labour from £70, manual gearbox fitting labour from £315, and Ford Transit 2.0 EcoBlue wet belt replacement from £1,050 (including a free oil and filter service). Exact parts and total costs are agreed in writing before work starts."
       ],
       [
         "Can you repair my van after an MOT failure?",
