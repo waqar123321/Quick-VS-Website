@@ -181,7 +181,7 @@ const homeMain=home.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1]||"";
 const pricing=pages.find(p=>p.pathname==="/pricing/")?.text;
 assert.ok(pricing,"Pricing and quote guidance page missing");
 assert.ok(home.includes('href="/pricing/"'),"Homepage must link to pricing");
-assert.ok(pricing.includes("Labour from £60")&&pricing.includes("Labour from £70")&&pricing.includes("Labour from £40 per side"),"Pricing page must show confirmed labour-only starting figures");
+assert.ok(pricing.includes("From £79.95")&&pricing.includes("From £130")&&pricing.includes("Labour from £40 per side"),"Pricing page must show confirmed servicing and brake fitting starting figures");
 assert.ok(pricing.includes("From £4,200")&&pricing.includes("From £3,500")&&pricing.includes("£50"),"Pricing page must show confirmed diagnostic and engine starting figures");
 for (const [name, price] of [["BMW N47", "From £3,250"], ["BMW B47", "From £3,500"], ["BMW N57", "From £4,200"], ["JLR 2.0 Ingenium", "From £3,500"], ["JLR 3.0 TDV6 / SDV6", "From £4,750"], ["Ford Transit 2.0 EcoBlue", "From £3,000"], ["SVR / supercharged V8", "Quote only"], ["General mechanical labour", "£70 per hour"]]) {
   const row = [...pricing.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].find(match=>match[1].includes(name));
