@@ -174,11 +174,11 @@ const generalServices = [
   {
     slug: "brakes",
     title: "Brake Discs, Pads & Caliper Repairs in Birmingham",
-    short: "Front & rear brake discs & pads fitting (labour from £95), seized calipers, brake pipes & van brakes.",
-    desc: "Brake disc, pad, caliper and brake pipe repairs in Sparkbrook, Birmingham for cars and commercial vans. Front discs & pads fitting labour from £95 (parts by reg).",
+    short: "Brake discs, pads, calipers, brake pipes & van brakes — labour from £40 a side (parts by reg).",
+    desc: "Brake disc, pad, caliper and brake pipe repairs in Sparkbrook, Birmingham for cars and commercial vans. Brake fitting labour from £40 a side (parts by reg).",
     intro:
-      "Same-day front and rear brake discs and pads fitted at our 4-ramp Sparkbrook, Birmingham B11 workshop (front discs & pads fitting labour from £95, parts confirmed by registration). We also replace seized brake calipers, corroded brake pipes, handbrake cables and MOT brake failure items for cars and commercial vans.",
-    points: ["Front & rear discs & pads fitting (front labour from £95; pad-only from £40/side)", "Seized brake calipers, slider pins, flexi hoses & corroded brake pipes", "Cars & commercial vans (Transit, Custom, Vivaro, Sprinter) · Same-day MOT brake repairs"],
+      "Same-day front and rear brake discs and pads fitted at our 4-ramp Sparkbrook, Birmingham B11 workshop (brake fitting labour from £40 a side, parts confirmed by registration). We also replace seized brake calipers, corroded brake pipes, handbrake cables and MOT brake failure items for cars and commercial vans.",
+    points: ["Front & rear discs & pads fitting (labour from £40 a side, parts by reg)", "Seized brake calipers, slider pins, flexi hoses & corroded brake pipes", "Cars & commercial vans (Transit, Custom, Vivaro, Sprinter) · Same-day MOT brake repairs"],
     related: ["/services/mot-failure-repairs/", "/services/suspension-steering-repairs/", "/services/wheel-bearing-replacement/", "/services/van-repairs-birmingham/"]
   },
   {
@@ -820,13 +820,13 @@ const servicePhotos = {
 const servicePriceNotes = {
   'engine-diagnostics': 'Diagnostics: £50, credited in full against any repair booked on the same visit. Any additional testing or repair scope is discussed separately.',
   'servicing': 'Oil and filter service labour from £60; full service labour from £70 (parts and materials are additional). Returning customers: £15 off an oil and filter service booked within 12 months of any repair. Same-day turnaround available, subject to parts and booking.',
-  'brakes': 'Front brake discs and pads fitting labour from £95 (front pads only from £40 per side where discs are serviceable); rear brakes, seized calipers and brake pipes quoted at £70/hour mechanical labour (parts and materials are additional). Same-day turnaround available, subject to parts and booking.',
+  'brakes': 'Brake fitting labour from £40 a side (parts and materials are additional, confirmed by registration); rear brakes, seized calipers and brake pipes quoted at £70/hour mechanical labour. Same-day turnaround available, subject to parts and booking.',
   'suspension-steering-repairs': 'Wishbone / control arm fitting labour from £70; drop links fitting labour from £40; coil spring or shock absorber fitting labour from £55 (rear) / £90 (front). Parts are additional and confirmed by registration. Same-day turnaround available, subject to parts and booking.',
   'gearbox-repairs': 'Manual gearbox replacement fitting labour from £315 (automatic from £455); manual gearbox oil change labour from £45. Replacement units, fluids and any clutch parts are additional and quoted by registration.',
   'mot-failure-repairs': 'Labour only (£70/hour): front brake pad fitting from £40/side, wishbone fitting from £70, anti-roll bar drop link fitting from £40, coil spring or shock absorber fitting from £55 rear / £90 front, wheel bearing fitting from £70 and exhaust repairs from £55. Parts are quoted by registration. Send your MOT failure sheet for a written quote.',
   'wheel-bearing-replacement': 'Wheel bearing fitting labour from £70; driveshafts, CV joints and CV boots quoted at £70/hour mechanical labour (parts and hub kits are additional and confirmed by registration). Same-day turnaround available, subject to parts and booking.',
   'egr-valve-replacement-birmingham': 'General mechanical labour £70/hour; £50 Snap-on diagnostic credited in full against any repair booked on the same visit. OE-spec EGR valves, EGR coolers, gaskets and intake manifolds are confirmed in writing by registration.',
-  'van-repairs-birmingham': 'General mechanical labour £70/hour; £50 diagnostic credited on any same-visit repair. Front brake discs and pads fitting labour from £95, wheel bearings from £70, manual gearbox fitting from £315 and Ford Transit 2.0 EcoBlue wet belts from £1,050 (free oil & filter service included).',
+  'van-repairs-birmingham': 'General mechanical labour £70/hour; £50 diagnostic credited on any same-visit repair. Brake fitting labour from £40 a side, wheel bearings from £70, manual gearbox fitting from £315 and Ford Transit 2.0 EcoBlue wet belts from £1,050 (free oil & filter service included).',
   'cooling-system-repairs': 'Thermostat replacement labour from £70; standalone auxiliary-driven water pump fitting labour from £105 (parts and coolant are additional and confirmed by registration).',
   'battery-starter-alternator-repairs': 'Battery fitting labour from £25; starter motor or alternator fitting labour from £70 (parts are additional and confirmed by registration). Same-day turnaround available, subject to parts and booking.',
   'exhaust-repairs': 'Exhaust repair and replacement section fitting labour from £55 (parts are additional and confirmed by registration). Same-day turnaround available, subject to parts and booking.',
@@ -866,7 +866,7 @@ const heroOffers = {
   "range-rover-engine-rebuild": "Rebuild assessment for your Range Rover. TDV6/SDV6 from £4,750",
   "engine-diagnostics": "Find the cause before agreeing a repair. Diagnostics £50",
   "servicing": "Choose the service your car needs. Oil and filter labour from £60",
-  "brakes": "Front & rear brake discs & pads fitting — labour from £95 (parts by reg)",
+  "brakes": "Brake fitting labour from £40 a side (parts quoted by reg)",
   "suspension-steering-repairs": "Wishbones labour from £70 · Drop links from £40 · Shocks & springs from £55",
   "wheel-bearing-replacement": "Wheel bearing fitting labour from £70 · Driveshafts & CV joints quoted by reg",
   "cooling-system-repairs": "Thermostats labour from £70 · Standalone water pumps labour from £105",
@@ -1062,7 +1062,7 @@ const homeFaqs = [
 ];
 const homeTiles = [
   ["servicing", "Servicing", "Oil from £60, full from £70 (labour) · £15 off for returning customers."],
-  ["brakes", "Brakes, discs & calipers", "Front discs & pads fitting labour from £95 · Calipers, pipes & van brakes."],
+  ["brakes", "Brakes, discs & calipers", "Brake fitting labour from £40 a side · Calipers, pipes & van brakes."],
   ["suspension-steering-repairs", "Suspension & wishbones", "Wishbones labour from £70 · Drop links £40 · Springs & shocks £55."],
   ["mot-failure-repairs", "MOT failure repairs", "Fast mechanical MOT repairs (£70/hr) — send your failure sheet."],
   ["clutch-replacement", "Clutch & flywheel", "Clutches & DMF fitted from £449 (small cars) · Cars & vans · 6-month warranty."],
@@ -1121,8 +1121,7 @@ function renderPricing() {
     ["Engine diagnostics", "£50", "/services/engine-diagnostics/"],
     ["Oil and filter service", "Labour from £60", "/services/servicing/"],
     ["Full car service", "Labour from £70", "/services/servicing/"],
-    ["Front brake pad fitting", "Labour from £40 per side", "/services/brakes/"],
-    ["Front discs & pads", "Labour from £95", "/services/brakes/"],
+    ["Brake fitting (pads & discs)", "Labour from £40 per side", "/services/brakes/"],
     ["Wishbone fitting", "Labour from £70", "/services/suspension-steering-repairs/"],
     ["Wheel bearing fitting", "Labour from £70", "/services/wheel-bearing-replacement/"],
     ["Manual gearbox fitting", "Labour from £315", "/services/gearbox-repairs/"],
