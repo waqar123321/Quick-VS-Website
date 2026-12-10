@@ -15,6 +15,9 @@ const { quoteForm, trustStrip, offerBand, nextSteps, replyTime, warranty, paymen
 const growthServices = require("../content/growth-services");
 const paidLandings = require("../content/paid-landings");
 const areaPages = require("../content/areas");
+const servicingPlans = require("../content/servicing-plans");
+const oilServicePrice = servicingPlans.oilAndFilter.price;
+const fullServicePrice = servicingPlans.full.price;
 const heroImage = siteUrl + photos["5842"].fallback;
 
 const business = {
@@ -224,11 +227,11 @@ const generalServices = [
   {
     slug: "servicing",
     title: "Vehicle Servicing in Birmingham",
-    short: "Oil, filters, fluids, plugs and inspections — £15 off for returning customers.",
+    short: `Oil and filter from ${oilServicePrice}, full service from ${fullServicePrice} · £15 off for returning customers.`,
     desc: "Vehicle servicing in Birmingham for oil, filters, fluids, spark plugs and preventative maintenance. Returning customers get £15 off an oil & filter service within 12 months.",
     intro:
       "Regular servicing keeps small issues from becoming expensive ones. We carry out same-day oil, filter, fluid, plug and inspection work (subject to parts and booking) with clear advice on what needs attention now and what can wait. Returning customers receive £15 off an oil and filter service booked within 12 months of any repair.",
-    points: ["Oil & filter service labour from £60 · Full service labour from £70", "Returning customers: £15 off an oil and filter service booked within 12 months of any repair", "Same-day turnaround available, subject to parts and booking"],
+    points: ["Servicing prices include parts and labour", "Returning customers: £15 off an oil and filter service booked within 12 months of any repair", "Same-day turnaround available, subject to parts and booking"],
     related: ["/services/brakes/", "/services/suspension-steering-repairs/", "/services/cambelt-replacement-birmingham/", "/services/engine-diagnostics/"]
   },
   {
@@ -597,6 +600,7 @@ const jumpLabels = new Map([
   ["Turnaround, warranty and recovery", "Warranty and turnaround"],
   ["Turnaround, warranty and workshop details", "Warranty and turnaround"],
   ["A rebuild plan for the engine you actually have", "Rebuild planning"],
+  ["Which service does your car need?", "Service menu"],
   ["Match the service to the engine and its history", "Service history"],
   ["Oil, filters, plugs and practical inspections", "Service checks"],
   ["Maintenance after an engine repair", "After a repair"],
@@ -819,7 +823,7 @@ const servicePhotos = {
 };
 const servicePriceNotes = {
   'engine-diagnostics': 'Diagnostics: £50, credited in full against any repair booked on the same visit. Any additional testing or repair scope is discussed separately.',
-  'servicing': 'Oil and filter service labour from £60; full service labour from £70 (parts and materials are additional). Returning customers: £15 off an oil and filter service booked within 12 months of any repair. Same-day turnaround available, subject to parts and booking.',
+  'servicing': `Oil and filter service from ${oilServicePrice}, full service from ${fullServicePrice}. Returning customers: £15 off an oil and filter service booked within 12 months of any repair. Same-day turnaround available, subject to parts and booking.`,
   'brakes': 'Brake fitting labour from £40 a side (parts and materials are additional, confirmed by registration); rear brakes, seized calipers and brake pipes quoted at £70/hour mechanical labour. Same-day turnaround available, subject to parts and booking.',
   'suspension-steering-repairs': 'Wishbone / control arm fitting labour from £70; drop links fitting labour from £40; coil spring or shock absorber fitting labour from £55 (rear) / £90 (front). Parts are additional and confirmed by registration. Same-day turnaround available, subject to parts and booking.',
   'gearbox-repairs': 'Manual gearbox replacement fitting labour from £315 (automatic from £455); manual gearbox oil change labour from £45. Replacement units, fluids and any clutch parts are additional and quoted by registration.',
@@ -865,7 +869,7 @@ const heroOffers = {
   "bmw-n57-engine-rebuild": "Assessment and rebuild options for your 3.0 diesel. From £4,200",
   "range-rover-engine-rebuild": "Rebuild assessment for your Range Rover. TDV6/SDV6 from £4,750",
   "engine-diagnostics": "Find the cause before agreeing a repair. Diagnostics £50",
-  "servicing": "Choose the service your car needs. Oil and filter labour from £60",
+  "servicing": `Choose the service your car needs. Oil and filter from ${oilServicePrice}`,
   "brakes": "Brake fitting labour from £40 a side (parts quoted by reg)",
   "suspension-steering-repairs": "Wishbones labour from £70 · Drop links from £40 · Shocks & springs from £55",
   "wheel-bearing-replacement": "Wheel bearing fitting labour from £70 · Driveshafts & CV joints quoted by reg",
@@ -927,6 +931,22 @@ function fordWetBeltPrices(service) {
     `<p class="cost-disclaimer"><strong>Quoted separately</strong><br>${esc(fordWetBeltExcluded)}. ${esc(fordWetBeltPlanned)}</p></section>`;
 }
 
+function servicingMenu() {
+  const cards = Object.values(servicingPlans).map(({ name, price, byRegistration, interval, includes }) => {
+    const registrationNote = byRegistration ? ", confirmed by registration" : "";
+    const intervalHtml = interval ? '<p>' + esc(interval) + '</p>' : "";
+    const items = includes.map(item => '<li>' + esc(item) + '</li>').join("");
+    return '<article class="service-card"><h3>' + esc(name) + '</h3>' +
+      '<p class="servicing-menu-price"><strong>From ' + esc(price) + '</strong>' + registrationNote + '</p>' +
+      intervalHtml + '<ul>' + items + '</ul></article>';
+  }).join("");
+
+  return '<section class="section" aria-labelledby="servicing-menu"><h2 id="servicing-menu">Which service does your car need?</h2>' +
+    '<p>All prices include parts and labour. Cars that need special-specification oil or larger engines are quoted by registration.</p>' +
+    '<div class="servicing-menu-grid">' + cards + '</div>' +
+    '<p>Anything else we find is explained and priced before any extra work is done.</p></section>';
+}
+
 function renderService(service) {
   const cost = costLandings[service.slug];
   const costHtml = cost ? costs.costSection(cost.heading, cost.rows, esc, cost) : "";
@@ -973,6 +993,7 @@ function renderService(service) {
   const pageStyles = [
     service.fordWetBelt && "/assets/ford-wet-belt.css",
     service.slug === wetBelt.service.slug && wetBeltStyles,
+    service.slug === "servicing" && "/assets/servicing-menu.css",
     landing && "/assets/paid-landings.css"
   ].filter(Boolean);
   const layoutContext = { messageLink, pageStyles, socialPhoto: job === "wet_belt" ? photos["0429"] : undefined };
@@ -1028,6 +1049,7 @@ function renderService(service) {
   let body=serviceHero(isRebuild?"Engine rebuild workshop":"Mechanical repairs Birmingham",service.title,service.heroIntro||service.opening||service.intro)+(replacementLanding ? "" : costHtml)+top+
     '<div class="service-pricing-link"><a href="/pricing/">'+(isRebuild ? 'Workshop prices &amp; engine rebuild starting prices' : 'Workshop prices &amp; labour rates')+'</a></div>';
   if (!showEnginePrices && servicePriceNotes[service.slug]) body+='<aside class="service-price-note"><strong>Starting price:</strong> '+esc(servicePriceNotes[service.slug])+(isRebuild ? " "+payment+"." : "")+' <a href="/pricing/">See pricing details</a></aside>';
+  if (service.slug === "servicing") body += servicingMenu();
   if(isRebuild) body+='<section class="trust-strip" aria-label="Engine rebuild terms"><span>'+(service.beyondTenMiles ? 'UK-wide recovery quoted upfront (free within 10 miles of B11 on rebuilds)' : 'Free recovery within 10 miles of B11 (rebuilds)')+'</span><span>£50 diagnostic credited on any same-visit repair</span><span>Standard warranty: '+warranty+'.</span><span>Typical turnaround 1–3 weeks</span><span>'+payment+'.</span></section>';
   if (landing?.showStandardWarranty) body+='<section class="section assurance-strip"><p><strong>Standard warranty:</strong> '+costs.repairWarranty+', subject to the written job terms.</p></section>';
   if(showEnginePrices) body+='<section class="section service-detail" aria-labelledby="engine-prices"><p class="section-kicker">Clear starting prices</p><h2 id="engine-prices">Engine rebuild starting prices</h2>'+priceTable('Engine rebuild starting prices', enginePrices)+(replacementLanding ? '<p class="cost-disclaimer">'+costs.startingPrices+'</p><p class="pricing-note">'+payment+'.</p>' : '<p class="pricing-note">Starting prices, not fixed quotes. The final price and repair scope are confirmed after inspection. '+payment+'.</p>')+serviceButtons("engine_prices")+'</section>'+(replacementLanding ? costHtml : "");
@@ -1061,7 +1083,7 @@ const homeFaqs = [
   ["What warranty and payment methods apply?","Standard warranty on wet belts, timing chains, cambelts, clutches and engine rebuilds is "+warranty+". Used engines supplied and fitted carry 3 months or 3,000 miles, whichever comes first. "+payment+"."]
 ];
 const homeTiles = [
-  ["servicing", "Servicing", "Oil from £60, full from £70 (labour) · £15 off for returning customers."],
+  ["servicing", "Servicing", `Oil and filter from ${oilServicePrice}, full service from ${fullServicePrice} · £15 off for returning customers.`],
   ["brakes", "Brakes, discs & calipers", "Brake fitting labour from £40 a side · Calipers, pipes & van brakes."],
   ["suspension-steering-repairs", "Suspension & wishbones", "Wishbones labour from £70 · Drop links £40 · Springs & shocks £55."],
   ["mot-failure-repairs", "MOT failure repairs", "Fast mechanical MOT repairs (£70/hr) — send your failure sheet."],
@@ -1078,7 +1100,7 @@ const homeTiles = [
   [wetBelt.service.slug, "Wet belts (+ free oil service)", "EcoBoost £850, Transit EcoBlue £1,050, PureTech £650."],
   ["engine-rebuild-birmingham", "Engine rebuilds", "From £3,000 · Free 10-mile B11 recovery on rebuilds."],
   ["uk-nationwide-engine-rebuild-recovery", "UK-wide rebuild recovery", "UK flatbed recovery quoted upfront (free within 10mi of B11)."],
-  ["bmw-specialist-birmingham", "BMW specialist & N47/N57", "BMW servicing from £60, brakes, N47 (£3,250) & N57 (£4,200)."],
+  ["bmw-specialist-birmingham", "BMW specialist & N47/N57", `BMW servicing from ${oilServicePrice}, brakes, N47 (£3,250) & N57 (£4,200).`],
   ["land-rover-jaguar-specialist-birmingham", "Land Rover & Jaguar", "Ingenium (£3,500), TDV6/SDV6 (£4,750) & chains."],
   ["ford-transit-ecoblue-wet-belt-birmingham", "Transit EcoBlue vans", "2.0 EcoBlue wet belts (£1,050) & rebuilds (£3,000)."],
   [timingServices.vagSlug, "VW & Audi engines", "VW, Audi, Skoda & SEAT timing and engine repairs."]
@@ -1119,8 +1141,9 @@ const priceTable = (caption, rows) => '<table class="price-table"><caption class
 function renderPricing() {
   const workshopPrices = [
     ["Engine diagnostics", "£50", "/services/engine-diagnostics/"],
-    ["Oil and filter service", "Labour from £60", "/services/servicing/"],
-    ["Full car service", "Labour from £70", "/services/servicing/"],
+    ...Object.values(servicingPlans).map(({ name, price, byRegistration }) => [
+      name, `From ${price}${byRegistration ? ", by registration" : ""}`, "/services/servicing/"
+    ]),
     ["Brake fitting (pads & discs)", "Labour from £40 per side", "/services/brakes/"],
     ["Wishbone fitting", "Labour from £70", "/services/suspension-steering-repairs/"],
     ["Wheel bearing fitting", "Labour from £70", "/services/wheel-bearing-replacement/"],
@@ -1139,8 +1162,8 @@ function renderPricing() {
   ];
   const body=hero("Workshop prices", "Car repair and engine rebuild prices", "Transparent Birmingham starting prices. Diagnostics £50 — credited in full against any same-visit repair. Wet belts include a free oil and filter service.", { quoteHref: "#quote", breadcrumb: breadcrumbs("Pricing") })+trustStrip(maps, "rebuild")+form()+
     '<div class="pricing-layout"><section class="pricing-panel"><h2>Everyday garage work</h2>'+priceTable('Everyday garage prices', workshopPrices)+
-    '<p class="pricing-note">Labour-only prices have parts and materials additional. Diagnostics £50, credited in full against any repair booked on the same visit.</p>'+
-    '<p class="pricing-note">Every <a href="/services/wet-belt-replacement/">wet belt</a> includes a free oil and filter service (usually within 48 hrs). Returning customers: £15 off an oil service within 12 months.</p>'+
+    '<p class="pricing-note">Servicing prices include parts and labour. Labour-only prices have parts and materials additional. Diagnostics £50, credited in full against any repair booked on the same visit.</p>'+
+    '<p class="pricing-note">Every <a href="/services/wet-belt-replacement/">wet belt</a> includes a free oil and filter service (usually within 48 hrs). Returning customers: £15 off an oil and filter service booked within 12 months of any repair.</p>'+
     '<p class="pricing-note">Warranty: 6 months / 10,000 miles on belts, chains, clutches and rebuilds (used engines: 3 months / 3,000 miles). '+payment+'.</p></section>'+
     '<section class="pricing-panel"><h2>Engine rebuilds</h2>'+priceTable('Engine rebuild starting prices', enginePrices)+'<p class="pricing-note">Confirmed in writing after inspection. Free 10-mile B11 recovery on rebuilds; UK-wide quoted upfront. '+payment+'.</p></section></div>'+
     reviewSection("", { limit: 3, home: true })+

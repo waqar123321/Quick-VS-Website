@@ -15,7 +15,7 @@
 - Position QuickVS as an all-makes general mechanical workshop with specialist engine-rebuild capability. Keep servicing, brakes, suspension/control arms and MOT failure repairs easy to find; do not make the homepage appear engine-rebuild-only.
 - Keep the Services navigation usable by click/tap and keyboard, with grouped direct links to individual repair pages and a secondary link to the full services directory.
 - Pricing must reflect confirmed, current workshop terms. Do not invent a "from £" figure, imply a fixed engine-rebuild price or copy competitor rates. Keep pricing short and scan-friendly: no scope/parts lists or repeated descriptions. Mark labour-only prices clearly and confirm the final quote before work.
-- Owner-approved October 2026 figures: diagnostics £50; oil and filter service labour from £60; full service labour from £70; front brake pad fitting labour from £40 per side; general mechanical labour £70/hour. Engine rebuild starting prices: BMW N47 £3,250; BMW B47 £3,500; BMW N57 £4,200; JLR 2.0 Ingenium £3,500; JLR 3.0 TDV6/SDV6 £4,750; Ford Transit 2.0 EcoBlue £3,000. SVR/supercharged V8 is quote only. Engine figures are not fixed quotations or confirmation of universal parts/fitting inclusions. Other repairs are quoted individually. The owner confirms the business is not VAT registered; do not add VAT to these figures or imply VAT registration.
+- Owner-approved October 2026 figures: diagnostics £50; front brake pad fitting labour from £40 per side; general mechanical labour £70/hour. Engine rebuild starting prices: BMW N47 £3,250; BMW B47 £3,500; BMW N57 £4,200; JLR 2.0 Ingenium £3,500; JLR 3.0 TDV6/SDV6 £4,750; Ford Transit 2.0 EcoBlue £3,000. SVR/supercharged V8 is quote only. Engine figures are not fixed quotations or confirmation of universal parts/fitting inclusions. Other repairs are quoted individually. The owner confirms the business is not VAT registered; do not add VAT to these figures or imply VAT registration.
 - Owner-approved 31 October 2026 wet belt replacement starting prices: applicable 1.2 PureTech engines £650; Ford 1.0 EcoBoost wet timing belt engines £850; Ford 2.0 EcoBlue Transit/Transit Custom £1,050. These are planned replacement starting prices; existing faults, failed belts and engine damage need assessment. Publish only genuine, reviewed workshop photos. Use WebP with a JPEG fallback, about 1600px on the longest side, and descriptive alt text. Strip EXIF and blur visible registrations and faces.
 - Owner-confirmed additional services: battery replacement, starter motors, alternators, wheel bearings, shocks/springs, cooling systems/water pumps/thermostats, exhaust repairs and diesel injector diagnostics/replacement. Group related work into useful pages without crowding the main navigation. Do not advertise DPF cleaning.
 - MOT work means repairing mechanical failures and advisories, not operating an MOT test centre. Do not advertise MOT testing, wheel alignment/tracking, bodywork or tyre sales. Tyre fitting is for customer-supplied tyres only.
@@ -77,3 +77,33 @@
 - Other wet-clutch DSG and Audi S tronic gearboxes quoted by registration. Don't advertise or price a service for dry-clutch DSG gearboxes.
 - Same-day DSG servicing, subject to parts and booking.
 - Don't mention adaptations, resets or relearns. Don't advertise a warranty on the DSG service.
+
+## Owner-approved 10 December 2026 servicing prices
+
+These starting prices are all-in and include parts and labour. The servicing page may show the inclusion lists below. Keep the pricing page to service names and starting prices.
+
+- Oil and filter service, from £79.95
+  - Engine oil to the manufacturer's specification
+  - New oil filter
+- Interim service, from £100 (every 6 months or 6,000 miles)
+  - Everything in the oil and filter service
+  - Fluid top-ups: screenwash, coolant, brake fluid and power steering fluid
+  - Checks on lights, horn, wipers and washers
+  - Tyre tread and pressures checked and set
+  - Visual check of brake pads, discs and pipes
+  - Visual check of steering, suspension and exhaust
+  - Oil and fluid leak check
+  - Service light reset and service record stamp
+- Full service, from £130 (every 12 months or 12,000 miles)
+  - Everything in the interim service
+  - New air filter
+  - Brake fluid condition and antifreeze strength checked
+  - Hoses, radiator and auxiliary drive belt checked
+  - Steering rack and driveshaft gaiters, shock absorbers, springs and wheel bearings checked
+  - Handbrake operation checked
+  - Cambelt replacement interval advice
+  - Pollen filter replaced if needed (quoted separately)
+- Major service, from £150, confirmed by registration (every 2 years or 24,000 miles)
+  - Everything in the full service
+  - New spark plugs (petrol) or fuel filter (diesel), where due
+  - Clutch operation checked
