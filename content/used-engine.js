@@ -3,8 +3,8 @@ module.exports = {
   "slug": "used-engine-supply-and-fit-birmingham",
   "customerLanding": true,
   "title": "Used engines supplied and fitted in Birmingham",
-  "metaTitle": "Used Engine Supply & Fitting Birmingham | QuickVS",
-  "desc": "Used engines supplied and fitted in Birmingham from £1,395 for common smaller engines. Larger diesels quoted by registration. Discuss replacement options.",
+  "metaTitle": "Used Engine Supply & Fit Birmingham | From £1,395 | QuickVS",
+  "desc": "Used engines supplied & fitted in Birmingham from £1,395 (small engines; larger diesels by reg). 3-month / 3,000-mile warranty. Call QuickVS Sparkbrook.",
   "short": "Used engines supplied and fitted from £1,395 · Common smaller engines",
   "intro": "If your engine cannot be repaired sensibly, a used replacement may be another route. Quick Solution Vehicles supplies and fits used engines at the Sparkbrook workshop, with larger diesels quoted by registration.",
   "priceRows": [

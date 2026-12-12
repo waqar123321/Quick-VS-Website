@@ -11,7 +11,9 @@ module.exports = [
       "all-makes-engine-rebuilds",
       "engine-rebuilds",
       "performance-engine-rebuilds",
-      "engine-rebuild-birmingham"
+      "engine-rebuild-birmingham",
+      "used-engine-supply-and-fit-birmingham",
+      "cooling-system-repairs"
     ],
     "sections": [
       [
@@ -28,7 +30,7 @@ module.exports = [
       ],
       [
         "Compare the scope of two quotes",
-        "Compare the written inclusions rather than the headline price alone. Ask whether the proposal includes removal and refitting, agreed internal parts, required machining, fluids, associated damaged components and checks before handover. Establish which items remain subject to inspection and whether the quoted total includes any applicable tax. A timing repair, a bottom-end repair and a complete strip-down rebuild are different jobs. Ask what happens if additional damage is found and obtain agreement before extra work proceeds."
+        "Compare the written inclusions rather than the headline price alone. Ask whether the proposal includes removal and refitting, agreed internal parts, required machining, fluids, associated damaged components and checks before handover. Establish which items remain subject to inspection and whether the quoted total includes any applicable tax. A timing repair, a [water pump or cooling system repair](/services/cooling-system-repairs/), a [used engine supply and fit](/services/used-engine-supply-and-fit-birmingham/) and a complete strip-down rebuild at our [Birmingham engine rebuild workshop](/services/engine-rebuild-birmingham/) are different jobs. Ask what happens if additional damage is found and obtain agreement before extra work proceeds."
       ],
       [
         "Check the rebuild terms and timescale",
@@ -67,7 +69,7 @@ module.exports = [
       ],
       [
         "Identify the engine before choosing a timing procedure",
-        "Engine families and variants use different timing layouts. BMW N47 and N57 enquiries and JLR 2.0 Ingenium enquiries involve chain-driven engines. JLR AJ200D diesel has rear-mounted timing chains; AJ200P petrol has its own timing layout and procedure. Ingenium should not be described as a wet-belt engine. Particular Ford EcoBoost/EcoBlue and earlier 1.2 PureTech variants require different belt-related assessment. A registration, engine code and maintenance history help establish the correct starting point."
+        "Engine families and variants use different timing layouts. BMW N47 and N57 enquiries and JLR 2.0 Ingenium enquiries involve chain-driven engines. JLR AJ200D diesel has rear-mounted timing chains; AJ200P petrol has its own timing layout and procedure. Ingenium should not be described as a wet-belt engine. Particular [Ford 1.0 EcoBoost wet belt](/services/ford-ecoboost-wet-belt-birmingham/) and [Ford Transit 2.0 EcoBlue wet belt](/services/ford-transit-ecoblue-wet-belt-birmingham/) variants require different belt-related assessment. A registration, engine code and maintenance history help establish the correct starting point."
       ],
       [
         "What a timing repair is intended to address",
@@ -79,7 +81,7 @@ module.exports = [
       ],
       [
         "When rebuilding or replacement becomes the discussion",
-        "If inspection identifies internal damage, the available repair routes need comparing. Consider which components can be retained, the work needed to restore serviceability and whether rebuilding is commercially sensible for the vehicle. A replacement proposal also needs a clear scope: identify the proposed unit, its condition and the applicable terms rather than comparing only an advertised engine price. Repair, rebuild and replacement decisions should follow the findings and your agreement of costs."
+        "If inspection identifies internal damage, the available repair routes need comparing. Consider which components can be retained, the work needed to restore serviceability and whether rebuilding at our [Birmingham engine rebuild workshop](/services/engine-rebuild-birmingham/) is commercially sensible for the vehicle. A [used engine supply and fitting](/services/used-engine-supply-and-fit-birmingham/) proposal also needs a clear scope: identify the proposed unit, its condition and the applicable terms rather than comparing only an advertised engine price. Repair, rebuild and replacement decisions should follow the findings and your agreement of costs."
       ],
       [
         "Keep the original cause in the repair plan",
@@ -108,8 +110,9 @@ module.exports = [
     "photoHeading": "BMW X5 M: damage uncovered during strip-down",
     "intro": "This BMW X5 M arrived at our Sparkbrook workshop as a non-runner. During strip-down, we discovered serious damage to the engine block, including a large hole through the casting. After seeing the extent of the damage, the customer chose a replacement engine rather than rebuilding the damaged unit. Here is what we found, what it means and how we approach failures like this.",
     "services": [
-      "engine-rebuilds",
       "engine-rebuild-birmingham",
+      "used-engine-supply-and-fit-birmingham",
+      "bmw-specialist-birmingham",
       "performance-engine-rebuilds",
       "engine-diagnostics"
     ],
@@ -136,7 +139,7 @@ module.exports = [
       ],
       [
         "Engine failure? Speak to the workshop before spending thousands",
-        "A non-runner, heavy knocking or severe oil-pressure warning can mean anything from a repairable fault to major internal damage. We handle performance engine failure enquiries as well as everyday petrol and diesel rebuilds in Birmingham. Read more about our [performance engine repair options](/services/performance-engine-rebuilds/), see our [engine rebuild and replacement process](/services/engine-rebuilds/), or [contact our Sparkbrook workshop](/services/engine-rebuild-birmingham/) with your registration, symptoms and running status. We can discuss the best next step before further money is committed."
+        "A non-runner, heavy knocking or severe oil-pressure warning can mean anything from a repairable fault to major internal damage. We handle performance engine failure enquiries as well as everyday petrol and diesel rebuilds in Birmingham. Read more about our [independent BMW specialist workshop](/services/bmw-specialist-birmingham/), [used engine supply and fitting](/services/used-engine-supply-and-fit-birmingham/), [performance engine repair options](/services/performance-engine-rebuilds/), or [contact our Birmingham engine rebuild workshop](/services/engine-rebuild-birmingham/) with your registration, symptoms and running status. We can discuss the best next step before further money is committed."
       ]
     ]
   },
@@ -175,7 +178,7 @@ module.exports = [
       ],
       [
         "EcoBoost warning signs that mean switch off immediately",
-        "A red oil-pressure warning light, sudden loss of brake-servo assistance (hard brake pedal), metallic knocking, turbo whine or cam-timing fault codes all require immediate attention. Do not continue driving or repeatedly restart the engine to check whether the light clears.\n\nIf you have warning lights or noise without a confirmed cause, our [Snap-on engine diagnostics service](/services/engine-diagnostics/) is £50 — credited in full against any repair booked on the same visit. If low oil pressure has already damaged internal bearings, a belt change alone will not restore the engine; we explain the findings honestly and discuss [all-makes engine rebuild options](/services/all-makes-engine-rebuilds/)."
+        "A red oil-pressure warning light, sudden loss of brake-servo assistance (hard brake pedal), metallic knocking, turbo whine or cam-timing fault codes all require immediate attention. Do not continue driving or repeatedly restart the engine to check whether the light clears.\n\nIf you have warning lights or noise without a confirmed cause, our [Snap-on engine diagnostics service](/services/engine-diagnostics/) is £50 — credited in full against any repair booked on the same visit. If overheating or a coolant leak is also present, see our [water pump and cooling system repairs](/services/cooling-system-repairs/). If low oil pressure has already damaged internal bearings, a belt change alone will not restore the engine; we explain the findings honestly and discuss our [Birmingham engine rebuild options](/services/engine-rebuild-birmingham/) or [Ford Transit 2.0 EcoBlue wet belt replacement](/services/ford-transit-ecoblue-wet-belt-birmingham/) for commercial vans."
       ],
       [
         "Book a planned EcoBoost wet belt in Birmingham",
@@ -218,7 +221,7 @@ module.exports = [
       ],
       [
         "Oil dilution, balance shafts and related JLR checks",
-        "Many 2.0 Ingenium diesel failures are linked to incomplete DPF regenerations diluting the sump oil with diesel fuel, accelerating chain stretch, balance-shaft whine and turbo wear. Checking oil condition and addressing underlying running or emissions faults is essential alongside timing work.\n\nFor broader Land Rover and Jaguar servicing, brakes, diagnostics and V6 engines, visit our [independent Land Rover and Jaguar specialist page](/services/land-rover-jaguar-specialist-birmingham/) or [Range Rover engine rebuild page](/services/range-rover-engine-rebuild/)."
+        "Many 2.0 Ingenium diesel failures are linked to incomplete DPF regenerations diluting the sump oil with diesel fuel, accelerating chain stretch, balance-shaft whine and turbo wear. Checking oil condition and addressing underlying [EGR valve and cooler faults](/services/egr-valve-replacement-birmingham/) or [diesel injector issues](/services/diesel-injector-repairs/) is essential alongside timing work.\n\nFor broader Land Rover and Jaguar servicing, brakes, diagnostics and V6 engines, visit our [independent Land Rover and Jaguar specialist page](/services/land-rover-jaguar-specialist-birmingham/) or [Range Rover engine rebuild page](/services/range-rover-engine-rebuild/)."
       ],
       [
         "Recovery options and booking an Ingenium assessment",
@@ -292,7 +295,7 @@ module.exports = [
       ],
       [
         "Why working Transit vans wear wet belts faster than expected",
-        "High urban mileage, long idling periods, towing loads and fuel dilution from interrupted DPF regenerations all punish the 2.0 EcoBlue rubber belt running inside the engine oil. Waiting for the original optimistic mileage intervals has caught thousands of UK van owners out.\n\nIf you bought a used Transit Custom with unclear timing history or approaching interval age, changing the wet belt proactively avoids roadside breakdown and multi-week downtime."
+        "High urban mileage, long idling periods, towing loads and fuel dilution from interrupted DPF regenerations all punish the 2.0 EcoBlue rubber belt running inside the engine oil. Waiting for the original optimistic mileage intervals has caught thousands of UK van owners out.\n\nIf you bought a used Transit Custom with unclear timing history or approaching interval age, changing the wet belt proactively avoids roadside breakdown and multi-week downtime. We also handle everyday [commercial van mechanical repairs](/services/van-repairs-birmingham/), [EGR valve and cooler replacements](/services/egr-valve-replacement-birmingham/) and [diesel injector diagnostics and replacement](/services/diesel-injector-repairs/) for working vans."
       ],
       [
         "Sump and oil-pickup debris checks save rebuilt and serviced vans",
@@ -335,7 +338,7 @@ module.exports = [
       ],
       [
         "When gear-selection trouble is hydraulic or gearbox-related",
-        "A spongy pedal sinking to the floor, crunching into reverse or difficulty selecting gears when stationary can stem from a leaking master or slave cylinder, linkage wear or an internal transmission fault rather than the clutch plate alone. If the cause is unclear, our [gearbox and driveline assessment](/services/gearbox-repairs/) and [Snap-on diagnostics](/services/engine-diagnostics/) (£50, credited in full against any repair booked on the same visit) pinpoint the fault before parts are ordered."
+        "A spongy pedal sinking to the floor, crunching into reverse or difficulty selecting gears when stationary can stem from a leaking master or slave cylinder, linkage wear or an internal transmission fault rather than the clutch plate alone. If the cause is unclear, our [gearbox replacement and oil-change service](/services/gearbox-repairs/) and [Snap-on diagnostics](/services/engine-diagnostics/) (£50, credited in full against any repair booked on the same visit) pinpoint the fault before parts are ordered. For automatic VW/Audi/SEAT/Skoda wet-clutch servicing, see our [DSG gearbox service page](/services/dsg-service-birmingham/), and for working vans see our [commercial van mechanical repairs page](/services/van-repairs-birmingham/)."
       ],
       [
         "Book a same-day clutch check in Sparkbrook, Birmingham",

@@ -411,11 +411,20 @@ function esc(value) {
 }
 function urlFor(pathname) { return siteUrl + pathname; }
 function jsonLd(value) { return '<script type="application/ld+json">\n' + JSON.stringify(value, null, 2).replace(/</g, "\\u003c") + "\n</script>"; }
+const previousPublicHtml = new Map();
+function snapshotPublicHtml(dir, prefix = "/") {
+  if (!fs.existsSync(dir)) return;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) snapshotPublicHtml(full, prefix + entry.name + "/");
+    else if (entry.name === "index.html") previousPublicHtml.set(prefix, fs.readFileSync(full, "utf8").replace(/\r\n/g, "\n"));
+  }
+}
 function writePage(pathname, content) {
   const relativeFile = path.join(pathname.slice(1), "index.html");
-  const baseline = path.join(root, relativeFile);
-  const previous = fs.existsSync(baseline) ? fs.readFileSync(baseline, "utf8").replace(/\r\n/g, "\n") : null;
   const file = path.join(output, relativeFile);
+  const rootFallback = path.join(root, relativeFile);
+  const previous = previousPublicHtml.get(pathname) || (fs.existsSync(rootFallback) ? fs.readFileSync(rootFallback, "utf8").replace(/\r\n/g, "\n") : null);
   content = stripInternalComments(content);
   if (!dates[pathname] || (previous && contentForDateComparison(previous) !== contentForDateComparison(content))) dates[pathname] = today;
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -1231,7 +1240,7 @@ function renderArea(area) {
     cta("#quote");
   writePage(pathname, layout({ title: area.metaTitle, description: area.desc, pathname, body, faqs: area.faqs }));
 }
-if (!updateBaseline) preparePublicOutput();
+if (!updateBaseline) { snapshotPublicHtml(publicRoot); preparePublicOutput(); }
 renderHome(); renderServices(); allServices.forEach(renderService); renderAreas(); areaPages.forEach(renderArea); renderPricing(); renderContact(); renderAbout(); renderReviews(); renderAdvice(); guides.forEach(renderGuide); renderPrivacy();
 delete dates["/services/timing-belt-replacement/"];
 const legacyBeltDir = path.join(output, "services/timing-belt-replacement");

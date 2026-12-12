@@ -11,7 +11,7 @@ module.exports = {
       ],
       [
         "Repair, rebuild or replace: agreeing the scope",
-        "A rebuild is worth considering when the main castings and repairable components provide a sound basis. Severe cracks, excessive bore damage or parts availability can change that decision. We explain the findings and discuss rebuilding against replacement before major work proceeds. The quote should identify the parts, labour, machining and associated repairs that are included. Tell us about earlier repairs and any previous engine replacement, as the fitted unit may differ from the original registration record. This page explains the rebuild process; our all-makes and performance pages cover individual engine families."
+        "A rebuild is worth considering when the main castings and repairable components provide a sound basis. Severe cracks, excessive bore damage or parts availability can change that decision. We explain the findings and discuss rebuilding at our [Birmingham engine rebuild workshop](/services/engine-rebuild-birmingham/) against [used engine supply and fitting](/services/used-engine-supply-and-fit-birmingham/) before major work proceeds. Where overheating caused the failure, we also check [water pump and cooling system faults](/services/cooling-system-repairs/). The quote should identify the parts, labour, machining and associated repairs that are included. Tell us about earlier repairs and any previous engine replacement, as the fitted unit may differ from the original registration record."
       ]
     ],
     "faqs": [
@@ -33,7 +33,7 @@ module.exports = {
     "sections": [
       [
         "Warning lights, live data and mechanical evidence",
-        "A fault code records a condition detected by a control unit; it does not automatically identify the failed part. A misfire may involve ignition, fuelling, air leaks or compression. A boost code can come from a hose, actuator, sensor or turbo fault. We consider stored codes, operating conditions and live data alongside the reported symptoms. The right next check is selected from that evidence. Clearing a warning light without investigating the cause is unlikely to resolve a fault that returns under the same conditions."
+        "A fault code records a condition detected by a control unit; it does not automatically identify the failed part. A misfire may involve ignition, [diesel injector faults](/services/diesel-injector-repairs/), air leaks or compression. A boost or emissions code can come from a hose, actuator, sensor or [EGR valve and cooler fault](/services/egr-valve-replacement-birmingham/), while overheating warnings call for [water pump and cooling system checks](/services/cooling-system-repairs/). We consider stored codes, operating conditions and live data alongside the reported symptoms. The right next check is selected from that evidence. Clearing a warning light without investigating the cause is unlikely to resolve a fault that returns under the same conditions."
       ],
       [
         "Non-start, knocking and oil-pressure warnings",
@@ -199,8 +199,8 @@ module.exports = {
   "gearbox-repairs": {
     "sections": [
       [
-        "Gearbox replacements, repairs and oil changes",
-        "Whether your gearbox is whining, jumping out of gear, refusing to select or needs a replacement unit fitted, Quick Solution Vehicles handles manual and automatic gearbox fault finding, gearbox oil changes and replacement gearbox fitting at our Sparkbrook workshop. Manual gearbox replacement fitting labour starts from £315 (automatic fitting labour from £455) and manual gearbox oil change labour starts from £45, with replacement units, fluids and any related clutch parts confirmed in writing from your registration before work begins. For a routine fluid and filter change, see our [DSG gearbox service (£279 on 6-speed wet-clutch DSG)](/services/dsg-service-birmingham/)."
+        "Gearbox replacements and gearbox oil changes",
+        "Whether your gearbox has failed and needs a replacement unit fitted or is due a fluid change, Quick Solution Vehicles handles manual and automatic gearbox replacement fitting and gearbox oil changes at our Sparkbrook workshop (we do not carry out internal gearbox rebuilds or refurbishments). Manual gearbox replacement fitting labour starts from £315 (automatic fitting labour from £455) and manual gearbox oil change labour starts from £45, with replacement units, fluids and any related [clutch and dual-mass flywheel replacement](/services/clutch-replacement/) parts confirmed in writing from your registration before work begins. For wet-clutch DSG servicing, see our [DSG gearbox service (£279 on 6-speed wet-clutch DSG)](/services/dsg-service-birmingham/)."
       ],
       [
         "Separate gearbox faults from related components",
@@ -290,7 +290,7 @@ module.exports = {
     "sections": [
       [
         "Match the service to the engine and its history",
-        "The correct oil specification matters as much as its viscosity, particularly with turbocharged engines, particulate filters and belt-in-oil designs. We identify the fitted engine and the relevant service requirements before selecting oil and filters. A previous engine replacement or missing maintenance record can change what needs checking. Routine servicing is also a chance to notice leaks, low fluid levels, damaged hoses and developing mechanical noises. Tell us about any warning light or unusual oil consumption before booking so those concerns are not treated as a routine filter change."
+        "The correct oil specification matters as much as its viscosity, particularly with turbocharged engines, particulate filters and belt-in-oil designs — see our [wet belt replacement](/services/wet-belt-replacement/) and [cambelt and water pump replacement](/services/cambelt-replacement-birmingham/) pages when timing maintenance is due. We identify the fitted engine and the relevant service requirements before selecting oil and filters. Routine servicing is also a chance to spot [water pump and cooling system leaks](/services/cooling-system-repairs/), worn brakes, damaged hoses or scheduled [DSG gearbox servicing](/services/dsg-service-birmingham/). Tell us about any warning light or unusual oil consumption before booking so those concerns are not treated as a routine filter change."
       ],
       [
         "Oil, filters, plugs and practical inspections",
@@ -328,7 +328,7 @@ module.exports = {
       ],
       [
         "Mechanical defects and related checks",
-        "We handle mechanical rectification such as brakes, suspension and steering components, wheel bearings, exhaust faults and relevant engine or emissions concerns. The reported defect guides the work, and we check whether another condition has contributed to it. A worn bush, seized caliper or leaking component may require attention alongside the obvious failed part. For an emissions failure, a diagnostic assessment (£50, credited in full against any same-visit repair) may be needed before a parts quote is meaningful."
+        "We handle mechanical rectification such as brakes, suspension and steering components, wheel bearings, exhaust faults, [water pump and cooling leaks](/services/cooling-system-repairs/) and relevant engine or [EGR valve and emissions faults](/services/egr-valve-replacement-birmingham/), across all-makes cars and [commercial vans](/services/van-repairs-birmingham/). The reported defect guides the work, and we check whether another condition has contributed to it. A worn bush, seized caliper or leaking component may require attention alongside the obvious failed part. For an emissions failure, a diagnostic assessment (£50, credited in full against any same-visit repair) may be needed before a parts quote is meaningful."
       ],
       [
         "Repair planning and your retest",
@@ -414,7 +414,7 @@ module.exports = {
     "sections": [
       [
         "N47 chain damage and lubrication assessment",
-        "The N47 family is a four-cylinder BMW diesel range used in several BMW and MINI applications; the engine code and vehicle installation must be confirmed before selecting parts. Rear-mounted timing access makes the diagnosis and repair scope important. A failed chain can damage valves, pistons and guides, while knocking or contaminated oil may point to a separate bottom-end problem. We consider compression, the timing position and the oil/filter findings where the engine can safely be tested. During strip-down, crankshaft journals, bearings, bores and cylinder-head condition are assessed before deciding what can be reused."
+        "The N47 family is a four-cylinder BMW diesel range used in several BMW and MINI applications; the engine code and vehicle installation must be confirmed before selecting parts. Rear-mounted timing access makes the diagnosis and repair scope important — read our [BMW N47 & N57 timing chain symptoms and cost guide](/blog/bmw-n47-n57-timing-chain-symptoms-cost/) or [independent BMW specialist page](/services/bmw-specialist-birmingham/). A failed chain can damage valves, pistons and guides, while knocking or contaminated oil may point to a separate bottom-end problem. We consider compression, the timing position and the oil/filter findings where the engine can safely be tested. During strip-down, crankshaft journals, bearings, bores and cylinder-head condition are assessed before deciding what can be reused."
       ]
     ],
     "faqs": []
@@ -423,7 +423,7 @@ module.exports = {
     "sections": [
       [
         "N57 bottom-end, turbo and cooling checks",
-        "The N57 is a 3.0-litre six-cylinder diesel family with different outputs, turbo arrangements and vehicle installations. A quote must match the fitted variant rather than assume every N57 uses the same parts. Heavy knocking and metal in the oil need a different assessment from a boost fault or a rear-chain noise. If internal wear has contaminated the oil circuit, pump, pickup, oil feed and turbo-related components may need assessment alongside bearings and crankshaft surfaces. Cooling faults and overheating history also matter when assessing the head and sealing surfaces."
+        "The N57 is a 3.0-litre six-cylinder diesel family with different outputs, turbo arrangements and vehicle installations. A quote must match the fitted variant rather than assume every N57 uses the same parts. Heavy knocking and metal in the oil need a different assessment from a boost fault or a rear-chain noise — see our [BMW N47 & N57 timing chain and rebuild guide](/blog/bmw-n47-n57-timing-chain-symptoms-cost/). If internal wear has contaminated the oil circuit, pump, pickup, oil feed and turbo-related components may need assessment alongside bearings and crankshaft surfaces. Cooling faults and overheating history also matter when assessing the head and sealing surfaces."
       ]
     ],
     "faqs": []
@@ -436,7 +436,7 @@ module.exports = {
       ],
       [
         "Chain, balance shaft, turbo and oil dilution faults",
-        "A diesel rattle, whine, oil warning or repeated DPF concern needs diagnosis rather than an assumption that every noise is the chain. Timing components, balance-shaft bearings, turbo lubrication and oil condition can all be relevant. Rising oil level or fuel dilution needs attention to the cause as well as the damaged parts. The AJ200P petrol can require timing-adjuster and chain-system assessment using its own specifications. We separate the symptom from the confirmed failed component and inspect associated damage before agreeing a chain repair, rebuild or replacement route."
+        "A diesel rattle, whine, oil warning or repeated DPF concern needs diagnosis rather than an assumption that every noise is the chain — see our [JLR Ingenium timing chain vs rebuild cost guide](/blog/jlr-ingenium-timing-chain-rattle-vs-rebuild-cost/). Timing components, balance-shaft bearings, turbo lubrication and oil condition can all be relevant. Rising oil level or fuel dilution needs attention to the cause as well as the damaged parts. The AJ200P petrol can require timing-adjuster and chain-system assessment using its own specifications. We separate the symptom from the confirmed failed component and inspect associated damage before agreeing a chain repair, rebuild or replacement route."
       ]
     ],
     "faqs": []
@@ -454,7 +454,7 @@ module.exports = {
     "sections": [
       [
         "Planning a local workshop rebuild in Birmingham",
-        "Our workshop is at 56a Stratford Street North, Sparkbrook, Birmingham B11 1BP. This page covers the practical booking and assessment route for Birmingham drivers, while our rebuild-process page explains the work itself. Start with the registration, engine details and symptoms, then tell us whether the vehicle still runs. If it has stopped elsewhere, call before arranging delivery. We need to understand the vehicle's condition and access requirements so the first assessment can be planned without repeated transport or unnecessary running of a damaged engine."
+        "Our workshop is at 56a Stratford Street North, Sparkbrook, Birmingham B11 1BP. This page covers the practical booking and assessment route for Birmingham drivers; you can also read our [engine rebuild assessment and quote guide](/blog/engine-rebuild-assessment-and-quote/) or compare [used engine supply and fitting](/services/used-engine-supply-and-fit-birmingham/) if the original block cannot be saved. Start with the registration, engine details and symptoms, then tell us whether the vehicle still runs. If it has stopped elsewhere, call before arranging delivery. We need to understand the vehicle's condition and access requirements so the first assessment can be planned without repeated transport or unnecessary running of a damaged engine."
       ],
       [
         "From first enquiry to collection",

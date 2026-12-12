@@ -47,7 +47,7 @@
 
 ## Owner-approved 25 November 2026 terms
 
-- Google reviews: 5.0 from 18 reviews. Workshop has 4 ramps. Snap-on diagnostic equipment.
+- Google reviews: 5.0 from 20 reviews. Workshop has 4 ramps. Snap-on diagnostic equipment.
 - Free recovery within 10 miles of 56a Stratford Street North, Sparkbrook, Birmingham B11 1BP when the customer proceeds with an engine rebuild. UK-wide recovery arranged with upfront pricing.
 - Diagnostics £50, credited in full against any repair booked on the same visit.
 - Every wet belt replacement includes a free oil and filter service.
@@ -60,7 +60,7 @@
 
 - Keep all existing specialist pages and approved figures intact while making everyday mechanical repairs easy to find and quote.
 - Approved labour-only starting figures (parts confirmed separately by registration, final price agreed in writing before work; not VAT registered):
-  - Front brake discs and pads fitting: labour from £95 (front pads only remains labour from £40 per side).
+  - Brake fitting: labour from £40 per side (front and rear discs, pads and calipers quoted by registration; owner removed the £95 front discs & pads figure on 10–12 Dec 2026).
   - Wishbone / lower suspension arm fitting: labour from £70.
   - Anti-roll bar drop links fitting: labour from £40.
   - Coil spring or shock absorber fitting: labour from £55 (rear) / £90 (front).

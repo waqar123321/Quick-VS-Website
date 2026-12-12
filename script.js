@@ -169,11 +169,15 @@
   }));
 
   document.addEventListener("qsv:quote-success", event => {
-    if (!measurementId || typeof window.gtag !== "function") return;
-    window.gtag("event", "generate_lead", {
+    if (typeof window.gtag !== "function") return;
+    if (measurementId) window.gtag("event", "generate_lead", {
       send_to: measurementId,
       job_type: event.detail,
       page_path: location.pathname
+    });
+    window.gtag("event", "conversion", {
+      send_to: "AW-18511720683/kmhrCKGm_sodEOvhiftE",
+      transport_type: "beacon"
     });
   });
 
