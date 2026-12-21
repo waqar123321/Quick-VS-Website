@@ -81,7 +81,7 @@ const serviceMenuGroups = [
     ["Suspension & wishbones", "/services/suspension-steering-repairs/"],
     ["MOT failure repairs", "/services/mot-failure-repairs/"],
     ["Clutch & flywheel", "/services/clutch-replacement/"],
-    ["Gearbox repair & replacement", "/services/gearbox-repairs/"],
+    ["Gearbox replacement & oil changes", "/services/gearbox-repairs/"],
     ["DSG & gearbox oil service (£279)", "/services/dsg-service-birmingham/"],
     ["Wheel bearings & driveshafts", "/services/wheel-bearing-replacement/"],
     ["Commercial van repairs", "/services/van-repairs-birmingham/"],
@@ -196,13 +196,13 @@ const generalServices = [
   },
   {
     slug: "gearbox-repairs",
-    title: "Gearbox Replacement and Mechanical Repairs in Birmingham",
-    short: "Manual & automatic gearbox repairs, gearbox oil changes (from £45) & replacement fitting (from £315).",
-    desc: "Gearbox replacement, fault diagnosis and gearbox oil changes in Sparkbrook, Birmingham for whining, gear-selection faults and driveline issues.",
+    title: "Gearbox Replacement Fitting & Oil Changes in Birmingham",
+    short: "Manual & automatic gearbox replacement fitting (from £315) & gearbox oil changes (from £45).",
+    desc: "Gearbox replacement fitting, fault diagnosis and gearbox oil changes in Sparkbrook, Birmingham for whining, gear-selection faults and driveline issues.",
     intro:
-      "If your gearbox whines, crunches or jumps out of gear, tell us when it happens. We check transmission and driveline faults before recommending a repair or replacement.",
+      "If your gearbox whines, crunches or jumps out of gear, tell us when it happens. We diagnose clutch, linkage and driveline faults first, and carry out manual and automatic gearbox replacement fitting (labour from £315 manual, £455 automatic) and gearbox oil changes (from £45 labour). We do not carry out internal gearbox rebuilds.",
     points: ["Manual gearbox replacement fitting labour from £315 (auto from £455)", "Manual gearbox oil change labour from £45 · Clutch & flywheel checks combined", "Honest diagnosis before ordering a replacement gearbox"],
-    related: ["/services/clutch-replacement/", "/services/engine-diagnostics/"]
+    related: ["/services/clutch-replacement/", "/services/dsg-service-birmingham/", "/services/engine-diagnostics/"]
   },
   {
     slug: "dpf-egr-emissions",
@@ -232,7 +232,7 @@ const generalServices = [
     intro:
       "Regular servicing keeps small issues from becoming expensive ones. We carry out same-day oil, filter, fluid, plug and inspection work (subject to parts and booking) with clear advice on what needs attention now and what can wait. Returning customers receive £15 off an oil and filter service booked within 12 months of any repair.",
     points: ["Servicing prices include parts and labour", "Returning customers: £15 off an oil and filter service booked within 12 months of any repair", "Same-day turnaround available, subject to parts and booking"],
-    related: ["/services/brakes/", "/services/suspension-steering-repairs/", "/services/cambelt-replacement-birmingham/", "/services/engine-diagnostics/"]
+    related: ["/services/brakes/", "/services/suspension-steering-repairs/", "/services/cooling-system-repairs/", "/services/cambelt-replacement-birmingham/", "/services/engine-diagnostics/"]
   },
   {
     slug: "mot-failure-repairs",
@@ -242,7 +242,7 @@ const generalServices = [
     intro:
       "Send a photo of your MOT failure sheet on WhatsApp for a quote on mechanical failures or advisories.",
     points: ["Brakes, wishbones, springs, wheel bearings, exhausts & emissions", "Transparent £70/hour mechanical labour — written price before work", "Same-day turnaround on routine MOT items (subject to parts & booking)"],
-    related: ["/services/brakes/", "/services/suspension-steering-repairs/", "/services/wheel-bearing-replacement/", "/services/exhaust-repairs/", "/services/servicing/"]
+    related: ["/services/brakes/", "/services/suspension-steering-repairs/", "/services/wheel-bearing-replacement/", "/services/exhaust-repairs/", "/services/cooling-system-repairs/", "/services/servicing/"]
   },
   {
     slug: "customer-supplied-tyre-fitting",
@@ -440,7 +440,7 @@ function businessSchema() {
     email: business.email, address: { "@type": "PostalAddress", streetAddress: business.streetAddress,
       addressLocality: "Birmingham", addressRegion: "West Midlands", postalCode: business.postcode, addressCountry: "GB" },
     geo: { "@type": "GeoCoordinates", latitude: 52.4686661, longitude: -1.877204 },
-    hasMap: maps, sameAs: [maps], priceRange: "££", paymentAccepted: ["Debit Card", "Bank Transfer"],
+    hasMap: maps, sameAs: [maps, "https://find-and-update.company-information.service.gov.uk/company/16525397", "https://birmingham.cylex-uk.co.uk/company/quick-solution-vehicles-ltd-29119915.html"], priceRange: "££", paymentAccepted: ["Debit Card", "Bank Transfer"],
     openingHoursSpecification: [{ "@type": "OpeningHoursSpecification",
       dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], opens: "10:00", closes: "18:00" }],
     areaServed: [...areas, "United Kingdom"],
@@ -459,10 +459,14 @@ function breadcrumbSchema(pathname, title) {
 }
 function faqSchema(faqs) { return { "@context": "https://schema.org", "@type": "FAQPage",
   mainEntity: faqs.map(([name,text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text: text.replace(/\[([^\]]+)\]\(\/[^\s)]+\)/g, "$1") } })) }; }
-function serviceSchema(service) { return { "@context": "https://schema.org", "@type": "Service",
-  "@id": urlFor("/services/" + service.slug + "/#service"), url: urlFor("/services/" + service.slug + "/"),
-  name: service.title, serviceType: service.keyword || service.title, provider: { "@id": urlFor("/#business") },
-  areaServed: [...areas,"United Kingdom"] }; }
+function serviceSchema(service) {
+  const nationwide = Boolean(service.rebuild) || rebuildSlugs.has(service.slug) || service.slug === "trade-warranty-repairs" || service.slug === "used-engine-supply-and-fit-birmingham";
+  return { "@context": "https://schema.org", "@type": "Service",
+    "@id": urlFor("/services/" + service.slug + "/#service"), url: urlFor("/services/" + service.slug + "/"),
+    name: service.title, description: service.metaDescription || service.desc,
+    serviceType: service.keyword || service.title, provider: { "@id": urlFor("/#business") },
+    areaServed: nationwide ? [...areas, "West Midlands", "United Kingdom"] : [...areas, "West Midlands"] };
+}
 function analyticsSnippet() {
   return '<script>\nwindow.dataLayer=window.dataLayer||[];\nfunction gtag(){dataLayer.push(arguments);}\n' +
     'gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});\n' +
@@ -505,7 +509,7 @@ function workshopLocationMap(location) {
 function footer(quoteHref, hasJumpMenu, messageLink) {
   const repairLinks = [
     ["Servicing", "servicing"], ["Brakes", "brakes"], ["Suspension & wishbones", "suspension-steering-repairs"],
-    ["MOT repairs", "mot-failure-repairs"], ["Clutch", "clutch-replacement"], ["Gearbox repairs", "gearbox-repairs"],
+    ["MOT repairs", "mot-failure-repairs"], ["Clutch", "clutch-replacement"], ["Gearbox replacement", "gearbox-repairs"],
     ["Timing chains", "timing-chain-replacement"], ["Wet belts", wetBelt.service.slug], ["Cambelt", timingServices.cambeltSlug], ["Engine rebuilds", "engine-rebuild-birmingham"]
   ];
   const companyLinks = [
@@ -569,6 +573,7 @@ const jumpLabels = new Map([
   ["Planning the repair, warranty and checking operation", "Warranty & booking"],
   ["Coolant loss and overheating checks", "Cooling checks"],
   ["Coolant loss, water pumps and thermostat checks", "Water pumps & stats"],
+  ["Signs of a failing water pump", "Water pump signs"],
   ["Stop safely if the engine overheats", "Overheating"],
   ["Cooling repair or engine assessment?", "Repair options"],
   ["Check the tyre specification before booking", "Tyre specification"],
@@ -592,6 +597,7 @@ const jumpLabels = new Map([
   ["Corrosion, replacement sections and repair scope", "Repair scope"],
   ["Exhaust-related MOT failures and safe driving", "MOT failures"],
   ["Gearbox replacements, repairs and oil changes", "Gearbox prices"],
+  ["Gearbox replacements and gearbox oil changes", "Gearbox prices"],
   ["Separate gearbox faults from related components", "Gear selection"],
   ["Leaks, noises and mechanical inspection", "Gearbox checks"],
   ["Agree the route before removal", "Repair process"],
@@ -743,6 +749,7 @@ function layout({ title, description, pathname, body, faqs = [], service, noinde
   if (mobileSections.paths.has(pathname)) body = mobileSections.collapsibleSections(body);
   const hasJumpMenu = body.includes('<nav class="jump-menu"');
   const schemas = [businessSchema(), breadcrumbSchema(pathname, title)];
+  if (pathname === "/") schemas.push({ "@context": "https://schema.org", "@type": "WebSite", "@id": urlFor("/#website"), url: urlFor("/"), name: business.name, alternateName: "QuickVS", publisher: { "@id": urlFor("/#business") } });
   if (faqs.length) schemas.push(faqSchema(faqs));
   if (service) schemas.push(serviceSchema(service));
   const articleImages = article ? photos[article.photo].articleImages.map(urlFor) : [];
@@ -752,7 +759,7 @@ function layout({ title, description, pathname, body, faqs = [], service, noinde
     '\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>'+esc(title)+'</title>\n<meta name="description" content="'+esc(description)+'">\n' +
     '<meta name="robots" content="'+(noindex?'noindex, follow':'index, follow, max-image-preview:large')+'">\n<meta name="theme-color" content="#111827">\n' +
     '<link rel="canonical" href="'+urlFor(pathname)+'">\n<meta property="og:type" content="'+(article?"article":"website")+'">\n<meta property="og:title" content="'+esc(title)+'">\n<meta property="og:description" content="'+esc(description)+'">\n<meta property="og:url" content="'+urlFor(pathname)+'">\n<meta property="og:image" content="'+socialImage+'">\n<meta property="og:image:alt" content="'+esc((socialPhoto || photos[article ? article.photo : "5842"]).alt)+'">\n' +
-    '<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="'+esc(title)+'">\n<meta name="twitter:description" content="'+esc(description)+'">\n<meta name="twitter:image" content="'+socialImage+'">\n<link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48 64x64">\n<link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">\n<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" sizes="any">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">\n<link rel="stylesheet" href="/styles.css?v=20261125-menufix">\n<script defer src="/script.js?v=20261115-navigation"></script>\n' +
+    '<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="'+esc(title)+'">\n<meta name="twitter:description" content="'+esc(description)+'">\n<meta name="twitter:image" content="'+socialImage+'">\n<link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48 64x64">\n<link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">\n<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" sizes="any">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">\n<link rel="stylesheet" href="/styles.css?v=20261125-menufix">\n<script defer src="/script.js?v=20261221-cro"></script>\n' +
     heroPreloads(body) +
     (quoteHref === "#quote" ? '<script defer src="/quote-form.js?v=20261125-cro"></script>\n' : '') +
     pageStyles.map(href => '<link rel="stylesheet" href="'+href+'">\n').join("") +
@@ -828,7 +835,17 @@ const servicePhotos = {
   'performance-engine-rebuilds':['5842','6220'],
   'engine-diagnostics':['6204','5846','5847','5851'],
   'egr-valve-replacement-birmingham':['5846','5847'],
-  'van-repairs-birmingham':['0423','5850','0839']
+  'van-repairs-birmingham':['0423','5850','0839'],
+  'clutch-replacement':['0441','0423'],
+  'brakes':['5842','0441'],
+  'dsg-service-birmingham':['0441','5842'],
+  'gearbox-repairs':['0438','0441'],
+  'wheel-bearing-replacement':['5842','0441'],
+  'cambelt-replacement-birmingham':['0441','5846'],
+  'suspension-steering-repairs':['5842','0441'],
+  'cooling-system-repairs':['5846','0441'],
+  'servicing':['0423','5842'],
+  'mot-failure-repairs':['0441','5842']
 };
 const servicePriceNotes = {
   'engine-diagnostics': 'Diagnostics: £50, credited in full against any repair booked on the same visit. Any additional testing or repair scope is discussed separately.',
@@ -882,10 +899,10 @@ const heroOffers = {
   "brakes": "Brake fitting labour from £40 a side (parts quoted by reg)",
   "suspension-steering-repairs": "Wishbones labour from £70 · Drop links from £40 · Shocks & springs from £55",
   "wheel-bearing-replacement": "Wheel bearing fitting labour from £70 · Driveshafts & CV joints quoted by reg",
-  "cooling-system-repairs": "Thermostats labour from £70 · Standalone water pumps labour from £105",
+  "cooling-system-repairs": "Standalone water pumps labour from £105 · Thermostats labour from £70 (parts by reg)",
   "battery-starter-alternator-repairs": "Battery fitting labour from £25 · Starter & alternator labour from £70",
   "exhaust-repairs": "Exhaust repair & section fitting labour from £55 · Parts by registration",
-  "timing-chain-replacement": "VW/Audi from £549 · BMW N47 from £1,195 · JLR Ingenium from £1,495 · 6-month / 10k warranty",
+  "timing-chain-replacement": "VW/Audi from £549 / £795 · BMW N47 from £1,195 · JLR Ingenium from £1,495 · 6-month / 10k warranty",
   [timingServices.vagSlug]: quoteLead,
   [timingServices.cambeltSlug]: quoteLead
 };
@@ -963,7 +980,9 @@ function renderService(service) {
   const everydayLanding = Boolean(landing?.ctaHeading);
   const priceLead = service.slug === timingServices.cambeltSlug
     ? "Cambelt & water pump: small petrol from £" + costs.cambelt[0][1] + " · VW/Audi 1.6/2.0 TDI from £" + costs.cambelt[1][1]
-    : landing?.price ? "" : cost ? cost.rows[0][0]+" · From £"+cost.rows[0][1] : "";
+    : service.slug === "timing-chain-replacement"
+      ? "VW/Audi from £549 / £795 · BMW N47 from £1,195 · JLR Ingenium from £1,495"
+      : landing?.price ? "" : cost ? cost.rows[0][0]+" · From £"+cost.rows[0][1] : "";
   const replacementLanding = service.slug === "engine-rebuild-birmingham";
   const isRebuild = Boolean(service.rebuild) || rebuildSlugs.has(service.slug);
   const job = service.jobType || (isRebuild ? "engine_rebuild" : {
@@ -1030,7 +1049,7 @@ function renderService(service) {
     const prices = service.fordWetBelt ? fordWetBeltPrices(service) :
       '<section class="section service-detail landing-cost"><h2>Prices and quotations</h2><div class="wet-prices">'+service.priceRows.map(([name, price]) => '<article class="wet-price-card"><h3>'+esc(name)+'</h3><p class="wet-price">'+esc(price)+'</p></article>').join("")+'</div>'+priceNotes+'</section>';
     const faqs = service.fordWetBelt ? [...service.faqs, fordWetBeltCostFaq] : service.faqs;
-    const body = serviceHero("Independent all-makes workshop", service.title, service.intro) + prices + top + sections(service.sections) + gallery + serviceReviews() + faqsHtml(faqs) + (service.related?.length ? related(service) : "") + cta("#quote-bottom", messageLink) + bottom;
+    const body = serviceHero("Independent all-makes workshop", service.title, service.intro) + prices + top + sections(service.sections) + gallery + serviceReviews() + faqsHtml(faqs) + (service.related?.length ? related(service) : "") + guideCards(service.slug, isRebuild) + cta("#quote-bottom", messageLink) + bottom;
     const pathname = "/services/"+service.slug+"/";
     writePage(pathname, layout({ title: service.metaTitle, description: service.desc, pathname, body, faqs, service, ...layoutContext }));
     return;
@@ -1079,7 +1098,7 @@ function renderService(service) {
   }
   body+=cta("#quote-bottom", messageLink, landing?.ctaHeading, everydayLanding)+bottom;
   const pathname="/services/"+service.slug+"/";
-  writePage(pathname,layout({title:replacementLanding ? "Engine Rebuild & Replacement Birmingham | QuickVS" : service.metaTitle||service.title+" | Quick Solution Vehicles",description:service.metaDescription||service.desc,pathname,body,faqs,service,...layoutContext}));
+  writePage(pathname,layout({title:service.metaTitle||service.title+" | Quick Solution Vehicles",description:service.metaDescription||service.desc,pathname,body,faqs,service,...layoutContext}));
 }
 const homeFaqs = [
   ["Can you repair a car that has failed its MOT?","Yes. We repair mechanical MOT failures and advisories, including brakes and suspension, with same-day turnaround available on routine repairs (subject to parts and booking). We do not conduct MOT tests or retests; those are carried out at a testing station."],
@@ -1097,7 +1116,7 @@ const homeTiles = [
   ["suspension-steering-repairs", "Suspension & wishbones", "Wishbones labour from £70 · Drop links £40 · Springs & shocks £55."],
   ["mot-failure-repairs", "MOT failure repairs", "Fast mechanical MOT repairs (£70/hr) — send your failure sheet."],
   ["clutch-replacement", "Clutch & flywheel", "Clutches & DMF fitted from £449 (small cars) · Cars & vans · 6-month warranty."],
-  ["gearbox-repairs", "Gearbox replacement & repairs", "Manual fitting labour from £315 · Gearbox oil change from £45."],
+  ["gearbox-repairs", "Gearbox replacement & oil changes", "Manual fitting labour from £315 · Auto from £455 · Gearbox oil change from £45."],
   ["dsg-service-birmingham", "DSG & gearbox oil service", generalServices.find(service => service.slug === "dsg-service-birmingham").short],
   ["wheel-bearing-replacement", "Wheel bearings & driveshafts", "Bearing fitting labour from £70 · Driveshafts, CV joints & boots."],
   ["van-repairs-birmingham", "Commercial van repairs", "Transit, Custom, Vivaro, Sprinter & Transporter mechanical repairs (£70/hr)."],
@@ -1127,7 +1146,7 @@ function renderHome() {
     workshopGallery(['5842','5849','5847'], "Workshop photos", { link: "/about/#workshop-photos" })+
     faqsHtml(homeFaqs)+
     '<section class="section local-seo"><h2>Serving Birmingham, the West Midlands &amp; UK-wide rebuilds</h2><p>Our 4-ramp Sparkbrook workshop supports drivers across Birmingham, Solihull, Edgbaston, Harborne, Oldbury, Quinton, Sutton Coldfield, Wolverhampton, Dudley, Walsall and Coventry — with free recovery within 10 miles of B11 1BP on engine rebuilds and <a href="/services/uk-nationwide-engine-rebuild-recovery/">UK-wide flatbed recovery quoted upfront.</a></p><div class="link-grid">'+areaLinksHtml+'</div><p>'+business.address+'</p><p><a class="text-link" href="/areas/">All West Midlands areas we cover →</a></p><p><a class="text-link" href="'+maps+'">Find the workshop on Google Maps</a></p></section>'+cta("#quote-bottom")+'<div id="quote-bottom">'+form()+'</div>';
-  writePage("/",layout({title:"Quick Solution Vehicles | Car Repairs & Engine Rebuilds Birmingham",description:"Quick Solution Vehicles in Birmingham: servicing, brakes, wet belts (+ free oil service), clutches & engine rebuilds. £50 diag credited on any repair.",pathname:"/",body,faqs:homeFaqs}));
+  writePage("/",layout({title:"Quick Solution Vehicles: Car Repairs & Rebuilds Birmingham",description:"Quick Solution Vehicles in Birmingham: servicing, brakes, wet belts (+ free oil service), clutches & engine rebuilds. £50 diag credited on any repair.",pathname:"/",body,faqs:homeFaqs}));
 }
 function renderServices() {
   const body=hero("Workshop services","Car and van repair services in Birmingham","Choose the service that fits your car or van. We handle everyday mechanical repairs, MOT failures and specialist engine rebuilds. Call or WhatsApp the workshop to discuss the work.", { breadcrumb: breadcrumbs("Services"), hideEyebrow: true })+
@@ -1157,7 +1176,7 @@ function renderPricing() {
     ["Wishbone fitting", "Labour from £70", "/services/suspension-steering-repairs/"],
     ["Wheel bearing fitting", "Labour from £70", "/services/wheel-bearing-replacement/"],
     ["Manual gearbox fitting", "Labour from £315", "/services/gearbox-repairs/"],
-    ["DSG gearbox service (6-speed)", "£279", "/services/dsg-service-birmingham/"],
+    ["DSG gearbox service (6-speed wet-clutch)", "£279", "/services/dsg-service-birmingham/"],
     ["General mechanical labour", "£70 per hour"],
     ["Clutch kit fitted (small cars)", "From £449", "/services/clutch-replacement/"],
     ["VW/Audi 1.2 & 1.4 TSI timing chain", "From £549", "/services/timing-chain-replacement/"],
@@ -1180,9 +1199,10 @@ function renderPricing() {
   writePage("/pricing/",layout({title:"Car Repair & Engine Rebuild Prices Birmingham | QuickVS",description:"Birmingham prices: £50 diagnostics (credited on any same-visit repair), cambelts from £299, clutches from £449, wet belts from £650 & rebuilds from £3,000.",pathname:"/pricing/",body}));
 }
 function renderContact() {
+  const contactFaqs = [homeFaqs[3], homeFaqs[4], homeFaqs[5], homeFaqs[6]];
   const body=hero("Contact the workshop","Get a quote for your service or repair.","Car servicing, brakes, clutches, wet belts (+ free oil service), MOT failure repairs or a major engine rebuild — send your reg for a reply within 30 minutes. £50 diagnostic credited on any same-visit repair.", { quoteHref: "#quote" })+trustStrip(maps, "rebuild")+form("other")+nextSteps()+
-    '<section class="section contact-grid"><div class="contact-card"><h2>Workshop details</h2><address>'+business.address+'</address><p><a href="tel:'+business.primaryTel+'">'+business.primaryPhone+'</a><br><a href="mailto:'+business.email+'">'+business.email+'</a></p><p>'+business.hours+'</p><p>'+payment+'.</p><p>Free recovery within 10 miles of B11 1BP when proceeding with an engine rebuild; UK-wide recovery quoted upfront. £50 diagnostic credited in full against any repair booked on the same visit.</p><p>Standard wet belt, timing chain, cambelt, clutch and engine rebuild warranty: '+warranty+'. Used engines: 3 months or 3,000 miles.</p><a class="text-link" href="'+maps+'">Google Maps &amp; directions</a>'+workshopLocationMap("contact")+'<p><strong>Parking &amp; access</strong><br>Call the workshop if you need help planning your arrival.</p><p><a class="text-link" href="/pricing/">How pricing and quotations work</a></p></div><div class="contact-panel"><h2>What to send on WhatsApp</h2><ul class="check-list"><li>Your name, vehicle registration, make/model and mileage</li><li>The service or repair you need, or the fault symptoms</li><li>A photograph of the MOT failure report, if relevant</li><li>Whether the vehicle drives safely or needs local / UK-wide recovery</li><li>Any existing fault report or useful photographs</li></ul><p>For serious engine faults, do not run a distressed engine just to record the noise. We will discuss the assessment needed before major work is agreed.</p>'+contactButtons("contact", "#quote")+'</div></section>'+reviewSection("", { limit: 3, home: true })+faqsHtml([homeFaqs[3], homeFaqs[4], homeFaqs[5], homeFaqs[6]])+cta("#quote")+mobileSections.quoteReturn();
-  writePage("/contact/",layout({title:"Contact Quick Solution Vehicles LTD | Birmingham Workshop",description:"Call 07522 179040 or WhatsApp your reg for servicing, wet belts, clutches, MOT repairs or engine rebuilds in Birmingham B11. £50 diag credited on repair.",pathname:"/contact/",body}));
+    '<section class="section contact-grid"><div class="contact-card"><h2>Workshop details</h2><address>'+business.address+'</address><p><a href="tel:'+business.primaryTel+'">'+business.primaryPhone+'</a><br><a href="mailto:'+business.email+'">'+business.email+'</a></p><p>'+business.hours+'</p><p>'+payment+'.</p><p>Free recovery within 10 miles of B11 1BP when proceeding with an engine rebuild; UK-wide recovery quoted upfront. £50 diagnostic credited in full against any repair booked on the same visit.</p><p>Standard wet belt, timing chain, cambelt, clutch and engine rebuild warranty: '+warranty+'. Used engines: 3 months or 3,000 miles.</p><a class="text-link" href="'+maps+'">Google Maps &amp; directions</a>'+workshopLocationMap("contact")+'<p><strong>Parking &amp; access</strong><br>Call the workshop if you need help planning your arrival.</p><p><a class="text-link" href="/pricing/">How pricing and quotations work</a></p></div><div class="contact-panel"><h2>What to send on WhatsApp</h2><ul class="check-list"><li>Your name, vehicle registration, make/model and mileage</li><li>The service or repair you need, or the fault symptoms</li><li>A photograph of the MOT failure report, if relevant</li><li>Whether the vehicle drives safely or needs local / UK-wide recovery</li><li>Any existing fault report or useful photographs</li></ul><p>For serious engine faults, do not run a distressed engine just to record the noise. We will discuss the assessment needed before major work is agreed.</p>'+contactButtons("contact", "#quote")+'</div></section>'+reviewSection("", { limit: 3, home: true })+faqsHtml(contactFaqs)+cta("#quote")+mobileSections.quoteReturn();
+  writePage("/contact/",layout({title:"Contact Quick Solution Vehicles LTD | Birmingham Workshop",description:"Call 07522 179040 or WhatsApp your reg for servicing, wet belts, clutches, MOT repairs or engine rebuilds in Birmingham B11. £50 diag credited on repair.",pathname:"/contact/",body,faqs:contactFaqs}));
 }
 function renderAbout() {
   const body=hero("Quick Solution Vehicles LTD","A mechanical workshop in Sparkbrook, Birmingham.","We handle general mechanical repairs alongside engine rebuild enquiries across all makes, models and engine ranges.")+
@@ -1208,7 +1228,7 @@ function renderGuide(article) {
 }
 function renderAdvice() {
   const body=hero("Practical repair advice","Before you drive with an engine fault","The symptoms and the circumstances matter. These checks help you describe the problem to the workshop and plan the right next step.", { breadcrumb: breadcrumbs("Repair advice"), hideEyebrow: true })+
-    sections([["Red oil warning, knocking or sudden timing noise","A red oil-pressure warning is different from a routine service reminder. Stop safely and switch the engine off if a serious oil warning or heavy knocking develops. Continuing to run a distressed engine can increase internal damage. An oil level check can provide useful information, but a correct level does not prove that pressure is adequate. Tell the workshop when the warning appeared, whether noise accompanied it and what happened immediately beforehand. Do not repeatedly restart the engine merely to see whether the warning goes away."],["Overheating and coolant loss","A temperature warning, steam or sudden coolant loss calls for a safe stop and assessment. Do not open a hot cooling system. The repair may involve a leak, circulation fault or more extensive damage; overheating alone does not prove that the head gasket is the original cause. Tell us whether the coolant level has been dropping, the heater behaviour changed or another garage recently worked on the cooling system. A pressure test and relevant mechanical checks may be needed before choosing parts or deciding whether internal engine work is required."],["Non-start and fault-code reports","Describe whether the engine turns normally, clicks, cranks unusually quickly or will not turn. Those are different starting points for diagnosis. Keep any existing code report and note whether the fault is intermittent, hot or cold. A stored code identifies a detected condition; the wiring, supply, fuel, timing or mechanical cause still needs checking. Tell us about recent battery, engine or timing work and whether the vehicle stopped while moving. Send the registration and running status before arranging recovery so the initial assessment and access can be discussed."],["Timing chains and wet belts are different designs","BMW N47/N57 and JLR 2.0 Ingenium enquiries often involve timing chains. Wet-belt assessment applies to particular Ford EcoBoost/EcoBlue and earlier PureTech engines. Similar names and engine capacities do not prove that the drive design is the same. A preventative belt or chain job also differs from repairing an engine after timing loss. We identify the fitted engine, consider its maintenance record and assess any associated damage before agreeing the scope. Use the service pages below to read about the relevant repair route."]])+
+    sections([["Red oil warning, knocking or sudden timing noise","A red oil-pressure warning is different from a routine service reminder. Stop safely and switch the engine off if a serious oil warning or heavy knocking develops. Continuing to run a distressed engine can increase internal damage. An oil level check can provide useful information, but a correct level does not prove that pressure is adequate. Tell the workshop when the warning appeared, whether noise accompanied it and what happened immediately beforehand. Do not repeatedly restart the engine merely to see whether the warning goes away."],["Overheating and coolant loss","A temperature warning, steam or sudden coolant loss calls for a safe stop and assessment. Do not open a hot cooling system. The repair may involve a leak, circulation fault (see our [water pump and cooling system repairs](/services/cooling-system-repairs/)) or more extensive damage; overheating alone does not prove that the head gasket is the original cause, though suspected cases should start with a [head gasket repair assessment](/services/head-gasket-repair-birmingham/). Tell us whether the coolant level has been dropping, the heater behaviour changed or another garage recently worked on the cooling system. A pressure test and relevant mechanical checks may be needed before choosing parts or deciding whether internal engine work is required."],["Non-start and fault-code reports","Describe whether the engine turns normally, clicks, cranks unusually quickly or will not turn. Those are different starting points for diagnosis. Keep any existing code report and note whether the fault is intermittent, hot or cold. A stored code identifies a detected condition; the wiring, supply, fuel, timing or mechanical cause still needs checking. Tell us about recent battery, engine or timing work and whether the vehicle stopped while moving. Send the registration and running status before arranging recovery so the initial assessment and access can be discussed."],["Timing chains and wet belts are different designs","BMW N47/N57 and JLR 2.0 Ingenium enquiries often involve timing chains. Wet-belt assessment applies to particular Ford EcoBoost/EcoBlue and earlier PureTech engines. Similar names and engine capacities do not prove that the drive design is the same. A preventative belt or chain job also differs from repairing an engine after timing loss. We identify the fitted engine, consider its maintenance record and assess any associated damage before agreeing the scope. Use the service pages below to read about the relevant repair route."]])+
     '<section class="section section-muted"><h2>Relevant workshop services</h2>'+cards(allServices.filter(s=>["engine-diagnostics","timing-chain-replacement","cambelt-replacement-birmingham"].includes(s.slug)))+'</section>'+cta();
   writePage("/blog/",layout({title:"Engine Warning Signs & Repair Advice | QuickVS",description:"Practical guidance on oil warnings, knocking, overheating, non-starts, timing chains and wet belts from Quick Solution Vehicles in Birmingham.",pathname:"/blog/",body:body+guideCards()}));
 }
@@ -1225,7 +1245,7 @@ function renderAreas() {
     '</div></section>'+
     '<section class="section section-muted"><h2>Outside the West Midlands?</h2><p>We recover and rebuild failed engines from across mainland UK. See our <a href="/services/uk-nationwide-engine-rebuild-recovery/">UK-wide engine rebuild and recovery service</a> for upfront flatbed collection quotes and starting prices.</p></section>'+
     form("engine_rebuild")+cta("#quote");
-  writePage("/areas/", layout({ title: "Areas We Cover | West Midlands Garage & UK Recovery | QuickVS", description: "Quick Solution Vehicles in Sparkbrook B11 serves Solihull, Edgbaston, Oldbury, Sutton Coldfield, Wolverhampton, Coventry & UK-wide engine rebuild recovery.", pathname: "/areas/", body }));
+  writePage("/areas/", layout({ title: "Areas Covered | West Midlands Garage & Recovery | QuickVS", description: "Quick Solution Vehicles in Sparkbrook B11 serves Solihull, Edgbaston, Oldbury, Sutton Coldfield, Wolverhampton, Coventry & UK-wide engine rebuild recovery.", pathname: "/areas/", body }));
 }
 function renderArea(area) {
   const pathname = "/areas/" + area.slug + "/";

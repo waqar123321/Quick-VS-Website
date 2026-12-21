@@ -4,7 +4,7 @@ const jobs = {
   suspension: "Suspension, wishbones, springs or steering",
   mot_repairs: "MOT failure or advisory repairs",
   clutch: "Clutch & flywheel",
-  gearbox: "Gearbox repair or replacement",
+  gearbox: "Gearbox replacement or oil change",
   wheel_bearing_exhaust_electrical: "Wheel bearing, driveshaft, exhaust or electrical",
   egr_emissions: "EGR valve, cooler or intake manifold replacement",
   van_repairs: "Commercial van mechanical repair",

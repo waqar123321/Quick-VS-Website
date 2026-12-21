@@ -17,7 +17,9 @@ module.exports = {
   "ford-transit-ecoblue-wet-belt-birmingham": {
     job: "a Ford Transit 2.0 EcoBlue wet belt replacement",
     prompt: wetBeltPrompt,
-    facts: wetBeltFacts
+    facts: "4-ramp Sparkbrook B11 workshop · Free oil & filter service included · " + wetBeltFacts,
+    showWorkshopMap: true,
+    showStandardWarranty: true
   },
   "peugeot-citroen-puretech-wet-belt-birmingham": {
     job: "a 1.2 PureTech wet belt replacement",
@@ -33,10 +35,10 @@ module.exports = {
     showWorkshopMap: true
   },
   "gearbox-repairs": {
-    ctaHeading: "Need your gearbox repaired or replaced?",
-    job: "gearbox work",
+    ctaHeading: "Need a replacement gearbox fitted or gearbox oil change?",
+    job: "a gearbox replacement or gearbox oil change",
     prompt: "Symptoms (whining, crunching, jumping out of gear):",
-    facts: "Parts quoted by registration · 6 months or 10,000 miles warranty on the work",
+    facts: "Replacement fitting & gearbox oil changes (no internal rebuilds) · Parts quoted by registration · Written job terms confirmed before work",
     price: "Manual gearbox fitting labour from £315 · Automatic from £455 · Gearbox oil change labour from £45",
     showWorkshopMap: true,
     showStandardWarranty: true
@@ -44,16 +46,16 @@ module.exports = {
   "dsg-service-birmingham": {
     ctaHeading: "Need a DSG service or gearbox oil change?",
     job: "a DSG gearbox service or gearbox oil change",
-    prompt: "Car, year, gearbox type (DSG / auto / manual) and mileage:",
+    prompt: "Car, year and gearbox type (wet-clutch DSG / auto / manual):",
     facts: "Same-day DSG & gearbox oil servicing, subject to parts and booking · Genuine or OEM-equivalent fluid and filter · Manual gearbox oil labour from £45",
-    price: "6-speed DSG service £279 · 7-speed DSG, S tronic & gearbox oil changes quoted by reg",
+    price: "6-speed wet-clutch DSG service £279 · 7-speed wet-clutch DSG, S tronic & gearbox oil changes quoted by reg",
     showWorkshopMap: true
   },
   "mot-failure-repairs": {
     job: "MOT failure repairs",
     prompt: "I can send my MOT failure sheet:",
     facts: "Same-day on routine MOT failure repairs, subject to parts and booking · We fix MOT failures before your retest elsewhere",
-    price: "Wishbone fitting labour from £70 · Drop links from £40 · Shocks & springs from £55",
+    price: "Brakes labour from £40/side · Wishbones from £70 · Wheel bearings from £70 · Exhausts from £55 · £70/hr labour",
     showStandardWarranty: true
   },
   "brakes": {
@@ -61,7 +63,7 @@ module.exports = {
     job: "brake discs, pads, calipers or pipe repairs",
     prompt: "Vehicle & symptoms (grinding, vibration, seized caliper, MOT fail):",
     price: "Brake fitting labour from £40 a side (parts quoted by reg)",
-    facts: "Seized calipers, brake pipes & MOT brake failure repairs · Cars & commercial vans · Same-day available · 6 months or 10,000 miles warranty",
+    facts: "Seized calipers, brake pipes & MOT brake failure repairs · Cars & commercial vans · Same-day available · Written job terms confirmed before work",
     showWorkshopMap: true,
     showStandardWarranty: true
   },
@@ -69,7 +71,7 @@ module.exports = {
     ctaHeading: "Need a suspension or steering repair?",
     job: "suspension repairs",
     prompt: "Symptoms (knocking, clunking, MOT advisory):",
-    facts: "Same-day on routine suspension repairs, subject to parts and booking · Parts priced by registration · 6 months or 10,000 miles warranty on the work",
+    facts: "Same-day on routine suspension repairs, subject to parts and booking · Parts priced by registration · Written job terms confirmed before work",
     showWorkshopMap: true,
     showStandardWarranty: true
   },
@@ -87,7 +89,7 @@ module.exports = {
     job: "a wheel bearing, driveshaft or CV joint replacement",
     prompt: "Symptoms (humming at speed, clicking on lock, vibration, MOT fail):",
     price: "Wheel bearing fitting labour from £70 · Driveshafts & CV joints quoted by reg",
-    facts: "Same-day wheel bearings, hubs, driveshafts & CV joints, subject to parts and booking · Cars & vans · 6 months or 10,000 miles warranty",
+    facts: "Same-day wheel bearings, hubs, driveshafts & CV joints, subject to parts and booking · Cars & vans · Written job terms confirmed before work",
     showWorkshopMap: true,
     showStandardWarranty: true
   },
@@ -112,7 +114,8 @@ module.exports = {
   "cambelt-replacement-birmingham": {
     job: "a cambelt and water pump replacement",
     prompt: "Last cambelt change (date or miles, if known):",
-    facts: "Same-day on routine cambelt changes, subject to parts and booking",
-    showWorkshopMap: true
+    facts: "Same-day routine cambelts, subject to parts & booking · 6-month / 10,000-mile warranty",
+    showWorkshopMap: true,
+    showStandardWarranty: true
   }
 };

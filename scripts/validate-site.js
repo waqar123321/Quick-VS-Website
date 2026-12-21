@@ -230,10 +230,10 @@ for (const slug of ["battery-starter-alternator-repairs", "wheel-bearing-replace
     const main = page.text.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
     assert.doesNotMatch(main, /\bwarrant(?:y|ies)\b/i, "DSG service must have no warranty copy");
     assert.ok(inbound.some(service => service.pathname === "/services/gearbox-repairs/"), "Gearbox repairs must link to the DSG service");
-    assert.match(page.text, /<p class="hero-offer">6-speed DSG service £279 ·/, "Expected fixed DSG service price in the hero");
+    assert.match(page.text, /<p class="hero-offer">6-speed wet-clutch DSG service £279 ·/, "Expected fixed DSG service price in the hero");
     assert.equal([...page.text.matchAll(/<option value="gearbox" selected>DSG gearbox service<\/option>/g)].length, 2, "Both DSG quote forms must label the existing gearbox category as a DSG service");
     assert.ok(homeServices.includes('href="'+page.pathname+'"'), "Homepage service list must include DSG servicing");
-    assert.ok(pricingMain.includes('<a href="'+page.pathname+'">DSG gearbox service (6-speed)</a></th><td>£279</td>'), "Expected fixed DSG service price on the pricing page");
+    assert.ok(pricingMain.includes('<a href="'+page.pathname+'">DSG gearbox service (6-speed wet-clutch)</a></th><td>£279</td>'), "Expected fixed DSG service price on the pricing page");
   } else if (slug === "egr-valve-replacement-birmingham") {
     const main = page.text.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
     assert.ok(/class="service-price-note"/.test(page.text), "Expected labour-rate price note: " + slug);

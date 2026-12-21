@@ -33,7 +33,7 @@ module.exports = {
     "sections": [
       [
         "Warning lights, live data and mechanical evidence",
-        "A fault code records a condition detected by a control unit; it does not automatically identify the failed part. A misfire may involve ignition, [diesel injector faults](/services/diesel-injector-repairs/), air leaks or compression. A boost or emissions code can come from a hose, actuator, sensor or [EGR valve and cooler fault](/services/egr-valve-replacement-birmingham/), while overheating warnings call for [water pump and cooling system checks](/services/cooling-system-repairs/). We consider stored codes, operating conditions and live data alongside the reported symptoms. The right next check is selected from that evidence. Clearing a warning light without investigating the cause is unlikely to resolve a fault that returns under the same conditions."
+        "A fault code records a condition detected by a control unit; it does not automatically identify the failed part. A misfire may involve ignition, [diesel injector faults](/services/diesel-injector-repairs/), air leaks or compression. A boost or emissions code can come from a hose, actuator, sensor or [EGR valve and cooler fault](/services/egr-valve-replacement-birmingham/), overheating warnings call for [water pump and cooling system checks](/services/cooling-system-repairs/), and blowing joints or noisy underbody leaks are covered on our [exhaust repairs page](/services/exhaust-repairs/). We consider stored codes, operating conditions and live data alongside the reported symptoms. The right next check is selected from that evidence. Clearing a warning light without investigating the cause is unlikely to resolve a fault that returns under the same conditions."
       ],
       [
         "Non-start, knocking and oil-pressure warnings",
@@ -185,7 +185,7 @@ module.exports = {
       ],
       [
         "Mechanical MOT failure and advisory repairs",
-        "If the MOT report lists worn wishbones, suspension joints, bushes, springs, steering components or related mechanical defects, send the full wording or a photograph on WhatsApp before booking. We check the reported area and explain the repair required, including any related wear found during inspection. Quick Solution Vehicles repairs mechanical MOT failures and advisories, but is not an MOT test centre. You arrange the MOT retest with a testing station after the agreed repair."
+        "If the MOT report lists worn wishbones, suspension joints, bushes, springs, steering components, [exhaust leaks or loose hangers](/services/exhaust-repairs/) or related mechanical defects, send the full wording or a photograph on WhatsApp before booking. We check the reported area and explain the repair required, including any related wear found during inspection. Quick Solution Vehicles repairs mechanical MOT failures and advisories, but is not an MOT test centre. You arrange the MOT retest with a testing station after the agreed repair."
       ]
     ],
     "faqs": [
@@ -204,15 +204,15 @@ module.exports = {
       ],
       [
         "Separate gearbox faults from related components",
-        "Difficulty selecting a gear, vibration under load or a driveline noise can originate outside the gearbox. A clutch that does not fully release, worn mounts, a linkage fault or driveshaft wear can produce similar complaints. The transmission type and when the symptom occurs guide the first checks. Tell us whether it happens stationary, while moving, during gear changes or only when hot. We investigate the mechanical cause before suggesting a replacement gearbox, and explain when the evidence points towards a specialist internal transmission rebuild."
+        "Difficulty selecting a gear, vibration under load or a driveline noise can originate outside the gearbox. A clutch that does not fully release, worn mounts, a linkage fault or driveshaft wear can produce similar complaints. The transmission type and when the symptom occurs guide the first checks. Tell us whether it happens stationary, while moving, during gear changes or only when hot. We investigate the mechanical cause before suggesting a replacement gearbox, and tell you honestly when an internal transmission fault needs a specialist gearbox rebuilder."
       ],
       [
         "Leaks, noises and mechanical inspection",
-        "Visible oil leakage needs identification because engine oil, gearbox oil and other fluids can collect in similar places. We look at seals, accessible housings, mounting points and associated parts, then consider whether fluid level or contamination is relevant to the reported fault. A road test can help distinguish a wheel-speed-related noise from an engine-speed-related noise where the car is safe to drive. Internal gearbox repair suitability depends on the particular unit, findings and parts route."
+        "Visible oil leakage needs identification because engine oil, gearbox oil and other fluids can collect in similar places. We look at seals, accessible housings, mounting points and associated parts, then consider whether fluid level or contamination is relevant to the reported fault. A road test can help distinguish a wheel-speed-related noise from an engine-speed-related noise where the car is safe to drive. Where inspection confirms an internal gearbox failure, we do not strip or rebuild gearboxes internally — instead we quote clearly for supplying and fitting a replacement unit."
       ],
       [
         "Agree the route before removal",
-        "Removing a gearbox also provides access to the clutch, dual-mass flywheel and rear crankshaft oil seal, which can save significant labour if worn components are replaced together. We discuss diagnosis, used or reconditioned gearbox supply and fitting, and any clutch work clearly before ordering parts. If a gear cannot be selected or the driveline is locking, arrange advice before attempting further driving."
+        "Removing a gearbox also provides access to the clutch, dual-mass flywheel and rear crankshaft oil seal, which can save significant labour if worn components are replaced together. We discuss diagnosis, replacement gearbox supply and fitting, and any clutch work clearly before ordering parts. If a gear cannot be selected or the driveline is locking, arrange advice before attempting further driving."
       ]
     ],
     "faqs": [
@@ -229,8 +229,8 @@ module.exports = {
         "Yes. Because the gearbox is already removed during replacement, checking or renewing a worn clutch and flywheel at the same time avoids paying twice for gearbox removal labour."
       ],
       [
-        "Do you rebuild every automatic gearbox?",
-        "The work we can undertake depends on the specific transmission and diagnosis. Call with the registration and fault details before booking."
+        "Do you carry out internal gearbox repairs or rebuilds?",
+        "No. We do not strip, refurbish or internally rebuild manual or automatic gearboxes. We diagnose transmission faults, carry out gearbox oil changes, and supply and fit replacement manual and automatic gearboxes (labour from £315 manual, £455 automatic; replacement units quoted by registration)."
       ]
     ]
   },
@@ -246,7 +246,7 @@ module.exports = {
       ],
       [
         "A repair route that retains emissions equipment",
-        "Our work focuses on diagnosis and mechanical repair of the fitted DPF, EGR and related systems. Where physical EGR component failure is confirmed, see our dedicated [EGR valve, EGR cooler and intake manifold replacement page](/services/egr-valve-replacement-birmingham/). We do not use deletion as the advertised solution to a warning light. For an MOT emissions failure, send the report and any existing diagnostic results so we can relate the measured problem to the vehicle's symptoms. After a repair, relevant data and warning behaviour are checked, and a road test may be needed where safe. Tell us if the vehicle has previously been modified, because altered software or missing components can change what must be investigated."
+        "Our work focuses on diagnosis and mechanical repair of the fitted DPF, EGR and related systems. Where physical EGR component failure is confirmed, see our dedicated [EGR valve, EGR cooler and intake manifold replacement page](/services/egr-valve-replacement-birmingham/). For blowing pipes, split flexis or mechanical exhaust leaks, see our [exhaust repairs page](/services/exhaust-repairs/). We do not use deletion as the advertised solution to a warning light. For an MOT emissions failure, send the report and any existing diagnostic results so we can relate the measured problem to the vehicle's symptoms. After a repair, relevant data and warning behaviour are checked, and a road test may be needed where safe. Tell us if the vehicle has previously been modified, because altered software or missing components can change what must be investigated."
       ]
     ],
     "faqs": [

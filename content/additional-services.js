@@ -9,12 +9,11 @@ module.exports = [
     intro: "Book a 6-speed wet-clutch DSG gearbox service in Birmingham for £279, including genuine or OEM-equivalent fluid and filter, on cars such as the Mk7 Volkswagen Golf GTI. We also service 7-speed wet-clutch DSG and Audi S tronic gearboxes, carry out automatic transmission fluid (ATF) services quoted by registration, and complete manual gearbox oil changes (labour from £45, oil additional) at our Sparkbrook B11 workshop.",
     jobType: "gearbox",
     jobLabel: "DSG gearbox service",
-    heroEmail: true,
     sections: [
       ["What the £279 DSG service includes", "The fixed £279 price covers the fluid and filter change on 6-speed wet-clutch DSG gearboxes using genuine or OEM-equivalent fluid and filter. We work on Volkswagen, Audi, SEAT, Skoda and Cupra cars at our 4-ramp Sparkbrook workshop, with same-day servicing available subject to parts and booking. Send your registration for a written quote on 7-speed wet-clutch DSG and wet-clutch Audi S tronic gearboxes."],
       ["Gearbox oil change and automatic transmission fluid service", "Need a gearbox oil change or automatic transmission fluid (ATF) service on a non-DSG car or van? We carry out scheduled automatic transmission fluid and filter/sump services across BMW, Mercedes, Ford, Vauxhall, Land Rover and all makes, priced accurately by registration using manufacturer-specification fluid.\n\nFor manual transmissions, a manual gearbox oil change starts from £45 labour (gearbox oil confirmed separately by registration). Send your registration and mileage on WhatsApp so we can identify the exact gearbox fitted and confirm the full written price before booking."],
       ["Is your DSG or gearbox oil due?", "Many wet-clutch DSG gearboxes are scheduled for a fluid and filter change at around 40,000 miles, while other automatic and manual transmissions have their own intervals depending on make, mileage and how the vehicle is driven. Check your handbook or service schedule, or send your registration and mileage and we’ll check for you. Some smaller petrol models have a 7-speed dry-clutch DSG with no scheduled fluid change."],
-      ["Routine fluid service or gearbox fault?", "Juddering, slipping, harsh shifts, whining, warning lights and limp mode need fault finding before a routine fluid change. If you're seeing any of these symptoms, tell us what's happening and see our [gearbox repairs page](/services/gearbox-repairs/) or book [diagnostics](/services/engine-diagnostics/). Diagnostics cost £50, credited in full against any repair booked on the same visit."]
+      ["Routine fluid service or gearbox fault?", "Juddering, slipping, harsh shifts, whining, warning lights and limp mode need fault finding before a routine fluid change. If you're seeing any of these symptoms, tell us what's happening and see our [gearbox replacement page](/services/gearbox-repairs/) or book [diagnostics](/services/engine-diagnostics/). Diagnostics cost £50, credited in full against any repair booked on the same visit."]
     ],
     faqs: [
       ["How much is a DSG service or gearbox oil change in Birmingham?", "A 6-speed wet-clutch DSG fluid and filter service is £279. Manual gearbox oil changes start from £45 labour (oil additional). 7-speed wet-clutch DSG, Audi S tronic and automatic transmission fluid (ATF) services are quoted in writing by registration."],
@@ -48,9 +47,9 @@ module.exports = [
   {
     slug: "wheel-bearing-replacement",
     title: "Wheel Bearing, Driveshaft & CV Joint Replacement in Birmingham",
-    metaTitle: "Wheel Bearing & Driveshaft Replacement Birmingham | QuickVS",
+    metaTitle: "Wheel Bearing Replacement Birmingham | £70 Labour | Same-Day",
     short: "Wheel bearings & hubs (labour from £70), driveshafts & CV joints — same-day repairs.",
-    desc: "Wheel bearing, hub, driveshaft and CV joint replacement in Sparkbrook, Birmingham. Bearing fitting labour from £70 (parts by reg), cars & vans, MOT repairs.",
+    desc: "Same-day wheel bearing, hub, driveshaft & CV joint replacement in Sparkbrook, Birmingham. Bearing fitting labour from £70 (parts by reg), cars & vans.",
     intro: "Humming or rumbling that rises with road speed, clicking on full lock, split CV boot or vibration under acceleration? Our 4-ramp Sparkbrook, Birmingham B11 workshop inspects and replaces wheel bearings, bolt-on hub assemblies, driveshafts, CV joints and CV boots on cars and commercial vans — with wheel bearing fitting labour from £70 (parts confirmed by registration) and same-day turnaround available subject to parts and booking.",
     sections: [
       ["Find the noisy or worn wheel-end component", "Tell us when the noise starts, whether it changes when turning and whether you feel vibration under acceleration or braking. We inspect wheel bearings, hub play, driveshafts, CV joints and boots on the ramp rather than guessing from a recording alone. A bearing may drone without obvious looseness, while clicking on turns or vibration under load often points to a worn CV joint or driveshaft. If a wheel feels loose, the noise worsens suddenly or handling changes, stop safely and call us before driving further."],
@@ -67,26 +66,29 @@ module.exports = [
   },
   {
     slug: "cooling-system-repairs",
-    title: "Cooling System, Water Pump and Thermostat Repairs in Birmingham",
-    metaTitle: "Water Pump & Cooling System Repairs Birmingham | QuickVS",
-    short: "Coolant leaks, overheating, thermostats (labour from £70) & water pumps (from £105).",
-    desc: "Water pump, thermostat and cooling system repairs in Sparkbrook, Birmingham. Thermostat labour from £70, auxiliary water pump labour from £105 (parts by reg).",
-    intro: "Losing coolant, seeing the temperature gauge climb or suspecting a leaking water pump? Quick Solution Vehicles diagnoses cooling leaks and overheating at our Sparkbrook workshop and replaces thermostats (labour from £70), standalone auxiliary-driven water pumps (labour from £105), hoses and radiators with parts confirmed in writing from your registration.",
+    title: "Water Pump, Thermostat & Cooling System Repairs in Birmingham",
+    metaTitle: "Water Pump Repairs Birmingham | From £105 Labour | QuickVS",
+    short: "Standalone water pumps (labour from £105), thermostats (from £70), coolant leaks & overheating.",
+    desc: "Water pump, thermostat & cooling system repairs in Sparkbrook, Birmingham. Standalone water pump labour from £105, thermostats from £70 (parts by reg).",
+    intro: "Losing coolant, seeing the temperature gauge climb or suspecting a leaking water pump? Quick Solution Vehicles diagnoses cooling leaks and overheating at our 4-ramp Sparkbrook workshop and replaces standalone auxiliary-driven water pumps (labour from £105), thermostats (labour from £70), hoses and radiators with parts confirmed in writing from your registration.",
     sections: [
-      ["Coolant loss, water pumps and thermostat checks", "A wet patch, low coolant warning or temperature swing helps guide inspection but does not pinpoint one failed part on its own. We check hoses, connections, the radiator, thermostat operation and water pump drive before recommending parts. Thermostat fitting labour starts from £70 and standalone auxiliary-driven water pump fitting labour starts from £105 (parts and coolant quoted by registration). Where a water pump is driven by the timing belt, we quote it alongside the [cambelt and water pump replacement](/services/cambelt-replacement-birmingham/) (from £299 on applicable small petrol engines)."],
-      ["Stop safely if the engine overheats", "Do not continue driving with an overheating warning or steam. Switch off when safely stopped and do not open a hot coolant cap. Contact us before arranging delivery if the vehicle cannot be driven safely. Once the cause is established, we agree the repair in writing, bleed the system and check cooling operation afterwards."]
+      ["Coolant loss, water pumps and thermostat checks", "A wet patch under the car, a low coolant warning or a climbing temperature gauge helps guide inspection, but several faults can look identical from the driver's seat. We pressure-test the cooling circuit and check hoses, plastic flanges, the radiator, expansion tank cap, thermostat operation and the water pump drive before recommending parts.\n\nStandalone auxiliary-driven water pump fitting labour starts from £105 and thermostat fitting labour starts from £70 (parts and correct-specification coolant are additional and confirmed in writing by registration). Where a water pump is driven by the timing belt, we quote it alongside the [cambelt and water pump replacement](/services/cambelt-replacement-birmingham/) (from £299 on applicable small petrol engines and £399 on VW/Audi 1.6/2.0 TDI)."],
+      ["Signs of a failing water pump", "A failing water pump does not always leave an obvious puddle on the driveway. Common warning signs include a weeping coolant stain or crusty residue around the pump housing or pulley, a whining or grinding bearing noise from the front of the engine, a temperature gauge that climbs in slow traffic and drops at steady road speed, or a cabin heater blowing lukewarm or cold air despite a warm engine.\n\nInternal plastic impellers can also slip on their shaft without any external leak, stopping coolant circulation altogether. On water-cooled diesels, unexplained coolant loss with no visible floor drip can also come from a leaking EGR cooler — see our [EGR valve and cooler replacement page](/services/egr-valve-replacement-birmingham/). We check circulation, thermostat opening and pump condition before ordering parts so you only pay for the actual fault."],
+      ["Stop safely if the engine overheats", "Do not continue driving with a red temperature warning, rising gauge or steam. Switch off as soon as it is safe to stop and never open a hot coolant expansion cap. Continuing to drive an overheating engine can quickly turn a straightforward water pump or thermostat job into cylinder-head or gasket damage — see our [head gasket repair assessment page](/services/head-gasket-repair-birmingham/) if overheating has already occurred.\n\nContact us before arranging delivery if the vehicle cannot be driven safely. Once the fault is confirmed, we agree the written price before starting, refill with manufacturer-specification coolant, bleed the circuit thoroughly and verify fan cut-in and operating temperature before handover."]
     ],
     faqs: [
-      ["How much is a water pump or thermostat replacement?", "Thermostat replacement labour starts from £70 and standalone auxiliary-driven water pump fitting labour starts from £105 (parts and coolant confirmed by registration). Belt-driven pumps are quoted with the cambelt kit (from £299 on small petrol engines)."],
-      ["Can you replace a water pump or thermostat?", "Yes. We diagnose the fault, identify the correct components and agree the written price for your vehicle."],
-      ["Does overheating mean I need an engine rebuild?", "Not necessarily. The cooling fault and any resulting engine damage need assessment before deciding the repair."]
+      ["How much is a water pump or thermostat replacement in Birmingham?", "Standalone auxiliary-driven water pump fitting labour starts from £105 and thermostat replacement labour starts from £70 (parts and coolant confirmed by registration). Timing-belt-driven water pumps are quoted with the cambelt kit (from £299 on small petrol engines and £399 on VW/Audi 1.6/2.0 TDI)."],
+      ["What are the symptoms of a failing water pump?", "Typical signs include coolant weeping from the pump area, a whining or grinding noise from the pump bearing, rising engine temperature in traffic, low coolant warnings, or the cabin heater blowing cold even once the engine is warm. A cooling-system pressure test and circulation check confirm the exact cause."],
+      ["Can you replace a water pump or thermostat the same day?", "Routine thermostat and accessible water pump jobs can often be turned around quickly, subject to parts availability and workshop booking. Send your registration early on WhatsApp so we can confirm the fitted pump type and parts stock."],
+      ["Can you replace a timing-belt-driven water pump on its own?", "Where the water pump is driven by the cambelt, disturbing an old belt without replacing the timing kit is rarely sensible. We inspect the setup by registration and quote the appropriate belt-and-pump route in writing."],
+      ["Does overheating mean I need an engine rebuild?", "Not necessarily. Many overheating faults are resolved by replacing a failed water pump, thermostat, leaking hose or radiator. We assess the cooling fault and check for any secondary engine damage before recommending further work."]
     ],
-    related: ["/services/engine-diagnostics/", "/services/cambelt-replacement-birmingham/", "/services/engine-rebuilds/"]
+    related: ["/services/cambelt-replacement-birmingham/", "/services/head-gasket-repair-birmingham/", "/services/engine-diagnostics/", "/services/servicing/", "/services/mot-failure-repairs/"]
   },
   {
     slug: "diesel-injector-repairs",
     title: "Diesel Injector Diagnostics and Replacement in Birmingham",
-    metaTitle: "Diesel Injector Diagnostics & Replacement Birmingham | QuickVS",
+    metaTitle: "Diesel Injector Repairs & Replacement Birmingham | QuickVS",
     short: "Injector fault finding and replacement for diesel cars and vans.",
     desc: "Diesel injector diagnostics and replacement in Sparkbrook, Birmingham for rough running, difficult starting, smoke and injector-related fault codes.",
     intro: "Rough idle, difficult starting or smoke does not automatically mean a failed injector. We investigate diesel injector concerns and carry out replacement when the findings support it. Send the registration, symptoms and any existing diagnostic report before booking.",
@@ -153,7 +155,7 @@ module.exports = [
   {
     slug: "van-repairs-birmingham",
     title: "Commercial Van Mechanical Repairs in Birmingham",
-    metaTitle: "Commercial Van Repairs Birmingham | Transit, Vivaro | QuickVS",
+    metaTitle: "Commercial Van Repairs Birmingham | £70/hr | QuickVS",
     short: "Transit, Custom, Vivaro, Sprinter & Transporter clutches, brakes, gearboxes & wet belts (£70/hr).",
     desc: "Commercial van mechanical repairs in Sparkbrook, Birmingham (B11): clutches, brakes, bearings, driveshafts, gearboxes, EcoBlue wet belts & MOT repairs.",
     intro: "Keep your working van earning with honest, mechanic-led repairs at our 4-ramp Sparkbrook, Birmingham B11 workshop. We repair Ford Transit, Transit Custom, Vauxhall Vivaro, Mercedes Sprinter and VW Transporter vans — covering clutches and dual-mass flywheels, brake discs and pads, wheel bearings and driveshafts, gearboxes, 2.0 EcoBlue wet belts and mechanical MOT failure repairs at £70/hour mechanical labour.",

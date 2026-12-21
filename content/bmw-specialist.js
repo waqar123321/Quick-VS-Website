@@ -48,7 +48,7 @@ module.exports = {
     ],
     [
       "Send the details before booking",
-      "Send your registration, mileage, petrol or diesel, symptoms and whether the car runs. Include any existing inspection report. We can discuss the next step before you bring the vehicle in; a fault may need workshop checks before a final quote.\n\nRepairs are carried out at 56a Stratford Street North, Sparkbrook, Birmingham, B11 1BP, United Kingdom. Monday-Saturday 10:00-18:00. Closed Sundays. Final price agreed in writing before work."
+      "Send your registration, mileage, petrol or diesel, symptoms and whether the car runs. Include any existing inspection report. We can discuss the next step before you bring the vehicle in; a fault may need workshop checks before a final quote.\n\nBMW owners travel to our Sparkbrook workshop from across West and South Birmingham — see our dedicated [Oldbury, Smethwick, Quinton and Bearwood BMW specialist page](/areas/oldbury-smethwick-quinton/) and [Edgbaston, Harborne, Moseley and Selly Oak garage page](/areas/edgbaston-harborne-moseley/) for travel times and free 10-mile rebuild recovery coverage. Repairs are carried out at 56a Stratford Street North, Sparkbrook, Birmingham, B11 1BP, United Kingdom. Monday-Saturday 10:00-18:00. Closed Sundays. Final price agreed in writing before work."
     ]
   ],
   "faqs": [

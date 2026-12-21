@@ -36,7 +36,7 @@ const services = [
     timingLanding: true,
     title: 'Cambelt (timing belt) replacement in Birmingham',
     metaTitle: 'Cambelt & Water Pump Birmingham | From £299 | QuickVS',
-    desc: 'Cambelt & water pump replacement in Birmingham from £299 (small petrol) & £399 (VW/Audi TDI). Same-day fitting, 6-month / 10k warranty. WhatsApp your reg.',
+    desc: 'Cambelt & water pump in Birmingham from £299 (petrol) & £399 (VW/Audi TDI). Same-Day Quote & fitting, 6-month / 10k warranty. WhatsApp your reg.',
     short: 'Conventional dry cambelts, tensioners, idlers and water pumps where applicable.',
     intro: 'Planning a cambelt change? Send your registration, mileage and service history to our Sparkbrook workshop. We identify the engine and agree the work before booking the replacement.',
     sections: [

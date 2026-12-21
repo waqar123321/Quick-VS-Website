@@ -87,7 +87,7 @@ module.exports = [
       ],
       [
         "Ford Cars & Commercial Vans",
-        "Ford coverage includes 2.0 EcoBlue Transit, Transit Custom and relevant Ranger applications, 2.2 and 3.2 TDCi Duratorq diesels, and 1.0, 1.5, 1.6 and 2.0 EcoBoost petrol rebuild enquiries. Timing designs differ across those engines. Wet-belt-equipped 1.0 EcoBoost and 2.0 EcoBlue engines can need belt-debris and oil-pickup assessment as well as internal repair. The three-cylinder 1.5 EcoBoost uses chain-driven camshafts; other EcoBoost versions must be identified separately. Oil starvation, overheating, non-start and internal damage are assessed around the actual engine and its service history."
+        "Ford coverage includes 2.0 EcoBlue Transit, Transit Custom and relevant Ranger applications, 2.2 and 3.2 TDCi Duratorq diesels, and 1.0, 1.5, 1.6 and 2.0 EcoBoost petrol rebuild enquiries. Timing designs differ across those engines. Wet-belt-equipped 1.0 EcoBoost and 2.0 EcoBlue engines can need belt-debris and oil-pickup assessment as well as internal repair. The three-cylinder 1.5 EcoBoost uses chain-driven camshafts; other EcoBoost versions must be identified separately. Oil starvation, overheating, non-start and internal damage are assessed around the actual engine and its service history. For everyday van servicing, clutches, brakes, gearboxes and MOT repairs, see our [commercial van mechanical repairs page](/services/van-repairs-birmingham/)."
       ],
       [
         "Volkswagen, Audi, SEAT & Skoda (VAG)",
@@ -111,7 +111,7 @@ module.exports = [
       ],
       [
         "A rebuild plan for the engine you actually have",
-        "The registration, engine code, symptoms and maintenance history guide the first assessment. Further checks and strip-down establish whether the crankshaft, head, block, pistons and bores can be repaired or reused. We discuss diagnosis, parts, machining and labour before the major work proceeds. The original cooling, timing or lubrication failure needs consideration alongside damaged internals. If another engine is the better route, its specification and condition also need checking. A clear decision is more useful than promising every failed engine can be restored with one standard package."
+        "The registration, engine code, symptoms and maintenance history guide the first assessment. Further checks and strip-down establish whether the crankshaft, head, block, pistons and bores can be repaired or reused. We discuss diagnosis, parts, machining and labour before the major work proceeds. The original cooling, timing or lubrication failure needs consideration alongside damaged internals. If another engine is the better route, see our [used engine supply and fitting service](/services/used-engine-supply-and-fit-birmingham/) — its specification and condition also need checking. A clear decision is more useful than promising every failed engine can be restored with one standard package."
       ],
       [
         "Turnaround, warranty and workshop details",
@@ -138,6 +138,8 @@ module.exports = [
     ],
     "related": [
       "/services/performance-engine-rebuilds/",
+      "/services/van-repairs-birmingham/",
+      "/services/used-engine-supply-and-fit-birmingham/",
       "/services/cambelt-replacement-birmingham/",
       "/services/jlr-ingenium-engine-rebuild/",
       "/services/engine-rebuilds/"

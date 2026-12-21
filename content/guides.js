@@ -98,7 +98,7 @@ module.exports = [
     "slug": "severe-engine-block-damage",
     "title": "BMW X5 M engine failure: severe block damage found on strip-down",
     "metaTitle": "BMW X5 M Engine Failure & Block Damage | QuickVS Birmingham",
-    "description": "A BMW X5 M arrived at our Birmingham workshop with a dead engine. See the major block damage we found during strip-down and why the customer chose a replacement.",
+    "description": "A BMW X5 M arrived at our Birmingham workshop non-running. See the severe block damage found on strip-down and why the owner chose a replacement.",
     "published": "2026-10-20",
     "updated": "2026-10-20",
     "photo": "5844",
@@ -147,9 +147,9 @@ module.exports = [
     "slug": "ford-ecoboost-wet-belt-cost-warning-signs",
     "title": "Ford 1.0 EcoBoost wet belt replacement cost, intervals and warning signs",
     "metaTitle": "Ford 1.0 EcoBoost Wet Belt Cost & Warning Signs | QuickVS",
-    "description": "Ford 1.0 EcoBoost wet belt replacement cost from £850 (free oil & filter service included), warning signs, oil pickup checks and timing intervals in Birmingham.",
+    "description": "Ford 1.0 EcoBoost wet belt cost from £850 (free oil & filter service included), warning signs, oil pickup checks and replacement intervals in Birmingham.",
     "published": "2026-11-26",
-    "updated": "2026-11-26",
+    "updated": "2026-12-21",
     "photo": "0429",
     "photos": [
       "0429",
@@ -178,7 +178,7 @@ module.exports = [
       ],
       [
         "EcoBoost warning signs that mean switch off immediately",
-        "A red oil-pressure warning light, sudden loss of brake-servo assistance (hard brake pedal), metallic knocking, turbo whine or cam-timing fault codes all require immediate attention. Do not continue driving or repeatedly restart the engine to check whether the light clears.\n\nIf you have warning lights or noise without a confirmed cause, our [Snap-on engine diagnostics service](/services/engine-diagnostics/) is £50 — credited in full against any repair booked on the same visit. If overheating or a coolant leak is also present, see our [water pump and cooling system repairs](/services/cooling-system-repairs/). If low oil pressure has already damaged internal bearings, a belt change alone will not restore the engine; we explain the findings honestly and discuss our [Birmingham engine rebuild options](/services/engine-rebuild-birmingham/) or [Ford Transit 2.0 EcoBlue wet belt replacement](/services/ford-transit-ecoblue-wet-belt-birmingham/) for commercial vans."
+        "A red oil-pressure warning light, sudden loss of brake-servo assistance (hard brake pedal), metallic knocking, turbo whine or cam-timing fault codes all require immediate attention. Do not continue driving or repeatedly restart the engine to check whether the light clears.\n\nIf you have warning lights or noise without a confirmed cause, our [Snap-on engine diagnostics service](/services/engine-diagnostics/) is £50 — credited in full against any repair booked on the same visit. If overheating or a coolant leak is also present, see our [water pump and cooling system repairs](/services/cooling-system-repairs/). If low oil pressure has already damaged internal bearings, a belt change alone will not restore the engine; we explain the findings honestly and discuss our [Birmingham engine rebuild options](/services/engine-rebuild-birmingham/). Running a commercial van? Read our [Ford Transit Custom 2.0 EcoBlue wet belt failure guide](/blog/ford-transit-custom-ecoblue-wet-belt-failure-guide/) or [Ford Transit 2.0 EcoBlue wet belt replacement page](/services/ford-transit-ecoblue-wet-belt-birmingham/)."
       ],
       [
         "Book a planned EcoBoost wet belt in Birmingham",
@@ -231,11 +231,11 @@ module.exports = [
   },
   {
     "slug": "bmw-n47-n57-timing-chain-symptoms-cost",
-    "title": "BMW N47 and N57 timing chain symptoms, replacement cost and rebuild options",
-    "metaTitle": "BMW N47 & N57 Timing Chain & Rebuild Cost UK | QuickVS",
-    "description": "BMW N47 timing chain replacement from £1,195, N47 rebuild from £3,250 and N57 3.0 diesel rebuild from £4,200 in Birmingham. Honest symptoms & recovery guide.",
+    "title": "BMW N47 and N57 timing chain symptoms, intervals and replacement cost",
+    "metaTitle": "BMW N47 & N57 Timing Chain Symptoms & Cost | QuickVS",
+    "description": "BMW N47 timing chain replacement from £1,195 in Birmingham: cold-start rattle symptoms, replacement intervals, rear-chain layout and when to stop driving.",
     "published": "2026-11-26",
-    "updated": "2026-11-26",
+    "updated": "2026-12-21",
     "photo": "6201",
     "photos": [
       "6201",
@@ -274,7 +274,7 @@ module.exports = [
     "metaTitle": "Ford Transit 2.0 EcoBlue Wet Belt & Rebuild Guide | QuickVS",
     "description": "Ford Transit & Custom 2.0 EcoBlue wet belt replacement from £1,050 (free oil & filter service included) vs engine rebuild from £3,000 in Birmingham.",
     "published": "2026-11-26",
-    "updated": "2026-11-26",
+    "updated": "2026-12-21",
     "photo": "0423",
     "photos": [
       "0423",
@@ -295,7 +295,7 @@ module.exports = [
       ],
       [
         "Why working Transit vans wear wet belts faster than expected",
-        "High urban mileage, long idling periods, towing loads and fuel dilution from interrupted DPF regenerations all punish the 2.0 EcoBlue rubber belt running inside the engine oil. Waiting for the original optimistic mileage intervals has caught thousands of UK van owners out.\n\nIf you bought a used Transit Custom with unclear timing history or approaching interval age, changing the wet belt proactively avoids roadside breakdown and multi-week downtime. We also handle everyday [commercial van mechanical repairs](/services/van-repairs-birmingham/), [EGR valve and cooler replacements](/services/egr-valve-replacement-birmingham/) and [diesel injector diagnostics and replacement](/services/diesel-injector-repairs/) for working vans."
+        "High urban mileage, long idling periods, towing loads and fuel dilution from interrupted DPF regenerations all punish the 2.0 EcoBlue rubber belt running inside the engine oil. Waiting for the original optimistic mileage intervals has caught thousands of UK van owners out.\n\nIf you bought a used Transit Custom with unclear timing history or approaching interval age, changing the wet belt proactively avoids roadside breakdown and multi-week downtime. We also handle everyday [commercial van mechanical repairs](/services/van-repairs-birmingham/), [EGR valve and cooler replacements](/services/egr-valve-replacement-birmingham/) and [diesel injector diagnostics and replacement](/services/diesel-injector-repairs/) for working vans, as well as [Ford 1.0 EcoBoost wet belt replacements](/services/ford-ecoboost-wet-belt-birmingham/) for petrol cars (see our [Ford 1.0 EcoBoost wet belt cost and warning signs guide](/blog/ford-ecoboost-wet-belt-cost-warning-signs/))."
       ],
       [
         "Sump and oil-pickup debris checks save rebuilt and serviced vans",

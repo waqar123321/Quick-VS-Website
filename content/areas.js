@@ -8,7 +8,7 @@ module.exports = [
     distance: "10–15 minutes from our Sparkbrook B11 workshop (within our 10-mile B11 rebuild recovery zone)",
     title: "Car Repairs, Wet Belts & Engine Rebuilds near Solihull",
     metaTitle: "Car Repairs & Engine Rebuilds Solihull | QuickVS Garage",
-    desc: "Independent garage near Solihull for engine rebuilds, JLR & BMW timing chains, wet belts (+ free oil service), clutches & servicing. Free 10-mile B11 recovery.",
+    desc: "Independent garage near Solihull for engine rebuilds, JLR & BMW chains, wet belts (+ free oil service), clutches & servicing. Free 10-mile B11 recovery.",
     intro: "Looking for an honest independent garage near Solihull without main-dealer labour rates? Just 10–15 minutes up the A34/A41 at our Sparkbrook B11 workshop, Quick Solution Vehicles handles Range Rover, Land Rover, Jaguar, BMW, VW/Audi and all-makes servicing, wet belts (with a free oil and filter service included), clutches, cambelts and engine rebuilds.",
     sections: [
       [
@@ -36,7 +36,7 @@ module.exports = [
     beyondTenMiles: false,
     distance: "5–15 minutes from our Sparkbrook B11 workshop (within our FREE 10-mile rebuild recovery zone)",
     title: "Car Repairs, BMW Specialist & Engine Rebuilds for Edgbaston, Harborne & Moseley",
-    metaTitle: "Garage Edgbaston, Harborne & Moseley | BMW & Repairs | QuickVS",
+    metaTitle: "BMW & Car Repairs Edgbaston, Harborne & Moseley | QuickVS",
     desc: "Independent garage serving Edgbaston, Harborne, Moseley & Selly Oak. BMW specialist, wet belts (+ free oil service), clutches, cambelts & engine rebuilds.",
     intro: "Just 5–15 minutes from Edgbaston, Harborne, Moseley, Kings Heath and Selly Oak, Quick Solution Vehicles in Sparkbrook B11 delivers straight-talking mechanical repairs, independent BMW and JLR expertise, wet belts (with a free oil and filter service), clutches and full engine rebuilds.",
     sections: [
@@ -65,7 +65,7 @@ module.exports = [
     beyondTenMiles: false,
     distance: "15–20 minutes from our Sparkbrook B11 workshop (within our FREE 10-mile rebuild recovery zone)",
     title: "BMW Specialist, Wet Belts & Engine Rebuilds for Oldbury, Smethwick & Quinton",
-    metaTitle: "BMW Specialist & Garage Oldbury, Quinton & Smethwick | QuickVS",
+    metaTitle: "BMW Specialist Oldbury, Quinton & Smethwick | QuickVS",
     desc: "Independent BMW specialist & all-makes garage serving Oldbury, Smethwick, Quinton & Bearwood. Timing chains, wet belts (+ free oil service) & rebuilds.",
     intro: "Searching for a reliable independent BMW specialist or engine workshop from Oldbury, Smethwick, Quinton or Bearwood? Quick Solution Vehicles in Sparkbrook, Birmingham (B11 1BP) handles BMW N47/B47/N57 timing chains and rebuilds, Ford & PureTech wet belts (with a free oil and filter service), clutches, cambelts and everyday repairs.",
     sections: [
@@ -94,7 +94,7 @@ module.exports = [
     beyondTenMiles: true,
     distance: "20–25 minutes from our Sparkbrook B11 workshop (recovery quoted upfront)",
     title: "Car Repairs, Wet Belts & Engine Rebuilds for Sutton Coldfield",
-    metaTitle: "Engine Rebuilds & Garage Sutton Coldfield | QuickVS Birmingham",
+    metaTitle: "Engine Rebuilds & Garage Sutton Coldfield | QuickVS",
     desc: "Independent garage for Sutton Coldfield drivers: JLR Ingenium & TDV6 rebuilds, BMW specialists, wet belts (+ free oil service), chains & clutches.",
     intro: "Need specialist engine rebuilds, timing chains, wet belts or honest mechanical repairs from Sutton Coldfield, Four Oaks, Wylde Green or Boldmere? Quick Solution Vehicles at our 4-ramp Sparkbrook B11 workshop saves North Birmingham drivers thousands versus main-dealer quotes — with written pricing before work begins and £50 diagnostics credited in full against any repair booked on the same visit.",
     sections: [
@@ -152,7 +152,7 @@ module.exports = [
     beyondTenMiles: true,
     distance: "25–35 minutes via A45 to our Sparkbrook B11 workshop (flatbed recovery quoted upfront)",
     title: "Engine Rebuilds, Wet Belts & Car Repairs for Coventry & Warwickshire",
-    metaTitle: "Engine Rebuilds & Wet Belts Coventry & West Midlands | QuickVS",
+    metaTitle: "Engine Rebuilds & Wet Belts Coventry & Warwick | QuickVS",
     desc: "Specialist engine rebuilds, JLR Ingenium & BMW timing chains, wet belts (+ free oil service) & clutches for Coventry & Warwickshire. Recovery quoted upfront.",
     intro: "Just 25–35 minutes straight up the A45 from Coventry, Kenilworth, Warwick and Leamington Spa, Quick Solution Vehicles in Sparkbrook, Birmingham delivers honest, transparent engine rebuilds, wet belt replacements (with a free oil and filter service included), timing chains and mechanical repairs — backed by our 5.0-star Google rating.",
     sections: [
