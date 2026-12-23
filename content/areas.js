@@ -6,8 +6,8 @@ module.exports = [
     name: "Solihull",
     beyondTenMiles: false,
     distance: "10–15 minutes from our Sparkbrook B11 workshop (within our 10-mile B11 rebuild recovery zone)",
-    title: "Car Repairs, Wet Belts & Engine Rebuilds near Solihull",
-    metaTitle: "Car Repairs & Engine Rebuilds Solihull | QuickVS Garage",
+    title: "Range Rover, BMW, Wet Belts & Car Repairs near Solihull",
+    metaTitle: "Range Rover, BMW & Car Repairs Solihull | QuickVS",
     desc: "Independent garage near Solihull for engine rebuilds, JLR & BMW chains, wet belts (+ free oil service), clutches & servicing. Free 10-mile B11 recovery.",
     intro: "Looking for an honest independent garage near Solihull without main-dealer labour rates? Just 10–15 minutes up the A34/A41 at our Sparkbrook B11 workshop, Quick Solution Vehicles handles Range Rover, Land Rover, Jaguar, BMW, VW/Audi and all-makes servicing, wet belts (with a free oil and filter service included), clutches, cambelts and engine rebuilds.",
     sections: [
@@ -151,10 +151,10 @@ module.exports = [
     name: "Coventry & Warwickshire",
     beyondTenMiles: true,
     distance: "25–35 minutes via A45 to our Sparkbrook B11 workshop (flatbed recovery quoted upfront)",
-    title: "Engine Rebuilds, Wet Belts & Car Repairs for Coventry & Warwickshire",
-    metaTitle: "Engine Rebuilds & Wet Belts Coventry & Warwick | QuickVS",
-    desc: "Specialist engine rebuilds, JLR Ingenium & BMW timing chains, wet belts (+ free oil service) & clutches for Coventry & Warwickshire. Recovery quoted upfront.",
-    intro: "Just 25–35 minutes straight up the A45 from Coventry, Kenilworth, Warwick and Leamington Spa, Quick Solution Vehicles in Sparkbrook, Birmingham delivers honest, transparent engine rebuilds, wet belt replacements (with a free oil and filter service included), timing chains and mechanical repairs — backed by our 5.0-star Google rating.",
+    title: "Car Repairs, Engine Rebuilds & Wet Belts for Coventry & Warwickshire",
+    metaTitle: "Car Engine Rebuilds & Wet Belts Coventry | QuickVS",
+    desc: "Car & van engine rebuilds, JLR Ingenium & BMW chains, wet belts (+ free oil service) & clutches for Coventry & Warwickshire. Recovery quoted upfront.",
+    intro: "Just 25–35 minutes straight up the A45 from Coventry, Kenilworth, Warwick and Leamington Spa, Quick Solution Vehicles in Sparkbrook, Birmingham delivers honest, transparent car and van engine rebuilds, automotive wet belt replacements (with a free oil and filter service included), timing chains and mechanical repairs — backed by our 5.0-star Google rating.",
     sections: [
       [
         "JLR, BMW and all-makes engine rebuild specialists near Coventry",

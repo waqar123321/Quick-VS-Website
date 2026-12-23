@@ -18,7 +18,22 @@ const areaPages = require("../content/areas");
 const servicingPlans = require("../content/servicing-plans");
 const oilServicePrice = servicingPlans.oilAndFilter.price;
 const fullServicePrice = servicingPlans.full.price;
-const heroImage = siteUrl + photos["5842"].fallback;
+const heroImage = siteUrl + photos["0441"].fallback;
+const showHolidayBanner = true;
+
+function socialPhotoForPath(pathname) {
+  if (/bmw|severe-engine-block-damage|edgbaston-harborne-moseley|oldbury-smethwick-quinton/.test(pathname)) return photos["5842"];
+  if (/transit/.test(pathname)) return photos["0423"];
+  if (/wet-belt|ecoboost|puretech/.test(pathname)) return photos["0429"];
+  if (/dsg-service/.test(pathname)) return photos["2148"] || photos["5291"];
+  if (/vw-audi|timing-chain/.test(pathname)) return photos["5291"];
+  if (/clutch-replacement/.test(pathname)) return photos["2364"] || photos["0441"];
+  if (/van-repairs/.test(pathname)) return photos["0839"];
+  if (/jlr|land-rover|range-rover|ingenium/.test(pathname)) {
+    return photos["2185"] || Object.values(photos).find(p => /jlr|range-rover|land-rover|ingenium/.test(p.slug)) || photos["0438"];
+  }
+  return photos["0441"];
+}
 
 const business = {
   legalName: "Quick Solution Vehicles LTD",
@@ -433,6 +448,11 @@ function writePage(pathname, content) {
 }
 function businessSchema() {
   const legalName = business.legalName;
+  const offer = (name, price, pathname) => ({
+    "@type": "Offer",
+    itemOffered: { "@type": "Service", name, url: urlFor(pathname) },
+    priceSpecification: { "@type": "PriceSpecification", minPrice: price, priceCurrency: "GBP" }
+  });
   const schema = {
     "@context": "https://schema.org", "@type": "AutoRepair", "@id": urlFor("/#business"),
     name: legalName, legalName, url: urlFor("/"),
@@ -440,10 +460,69 @@ function businessSchema() {
     email: business.email, address: { "@type": "PostalAddress", streetAddress: business.streetAddress,
       addressLocality: "Birmingham", addressRegion: "West Midlands", postalCode: business.postcode, addressCountry: "GB" },
     geo: { "@type": "GeoCoordinates", latitude: 52.4686661, longitude: -1.877204 },
-    hasMap: maps, sameAs: [maps, "https://find-and-update.company-information.service.gov.uk/company/16525397", "https://birmingham.cylex-uk.co.uk/company/quick-solution-vehicles-ltd-29119915.html"], priceRange: "££", paymentAccepted: ["Debit Card", "Bank Transfer"],
+    hasMap: maps,
+    sameAs: [
+      maps,
+      "https://find-and-update.company-information.service.gov.uk/company/16525397",
+      "https://birmingham.cylex-uk.co.uk/company/quick-solution-vehicles-ltd-29119915.html",
+      "https://www.youtube.com/@QuickSolutionVehiclesLTD",
+      "https://www.ebay.co.uk/usr/quickvs-parts"
+    ],
+    priceRange: "££", paymentAccepted: ["Debit Card", "Bank Transfer"],
     openingHoursSpecification: [{ "@type": "OpeningHoursSpecification",
       dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], opens: "10:00", closes: "18:00" }],
     areaServed: [...areas, "United Kingdom"],
+    knowsAbout: [
+      "Car servicing and general mechanical repairs",
+      "Snap-on engine diagnostics",
+      "Brake discs, pads and caliper repairs",
+      "Clutch and dual-mass flywheel replacement",
+      "Suspension, wishbones, shocks and springs",
+      "Mechanical MOT failure repairs",
+      "Commercial van mechanical repairs",
+      "Timing chain replacement",
+      "Cambelt and water pump replacement",
+      "Wet timing belt replacement",
+      "Ford 1.0 EcoBoost wet belt replacement",
+      "Ford Transit 2.0 EcoBlue wet belt and engine rebuilds",
+      "Peugeot and Citroen 1.2 PureTech wet belt replacement",
+      "BMW N47, B47 and N57 timing chains and engine rebuilds",
+      "JLR 2.0 Ingenium and 3.0 TDV6/SDV6 engine rebuilds",
+      "VW, Audi, Skoda and SEAT engine, timing and 6-speed wet-clutch DSG servicing"
+    ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Quick Solution Vehicles workshop services",
+      itemListElement: [
+        offer("Engine diagnostics (credited against same-visit repair)", 50, "/services/engine-diagnostics/"),
+        offer("Oil and filter service", 79.95, "/services/servicing/"),
+        offer("Interim car service", 100, "/services/servicing/"),
+        offer("Full car service", 130, "/services/servicing/"),
+        offer("Major car service", 150, "/services/servicing/"),
+        offer("Brake pad fitting labour (per side)", 40, "/services/brakes/"),
+        offer("Wishbone and control arm fitting labour", 70, "/services/suspension-steering-repairs/"),
+        offer("Wheel bearing fitting labour", 70, "/services/wheel-bearing-replacement/"),
+        offer("Standalone auxiliary-driven water pump fitting labour", 105, "/services/cooling-system-repairs/"),
+        offer("6-speed wet-clutch DSG gearbox service", 279, "/services/dsg-service-birmingham/"),
+        offer("Cambelt and water pump replacement (small petrol)", 299, "/services/cambelt-replacement-birmingham/"),
+        offer("Cambelt and water pump replacement (VW/Audi 1.6/2.0 TDI)", 399, "/services/cambelt-replacement-birmingham/"),
+        offer("Clutch kit fitted (small cars)", 449, "/services/clutch-replacement/"),
+        offer("VW/Audi 1.2 and 1.4 TSI timing chain replacement", 549, "/services/timing-chain-replacement/"),
+        offer("VW/Audi 1.8 and 2.0 TSI/TFSI timing chain replacement", 795, "/services/timing-chain-replacement/"),
+        offer("BMW N47 timing chain replacement", 1195, "/services/timing-chain-replacement/"),
+        offer("JLR 2.0 Ingenium diesel timing chain replacement", 1495, "/services/timing-chain-replacement/"),
+        offer("1.2 PureTech wet belt replacement", 650, "/services/peugeot-citroen-puretech-wet-belt-birmingham/"),
+        offer("Ford 1.0 EcoBoost wet belt replacement", 850, "/services/ford-ecoboost-wet-belt-birmingham/"),
+        offer("Ford Transit 2.0 EcoBlue wet belt replacement", 1050, "/services/ford-transit-ecoblue-wet-belt-birmingham/"),
+        offer("Used engine supplied and fitted", 1395, "/services/used-engine-supply-and-fit-birmingham/"),
+        offer("Ford Transit 2.0 EcoBlue engine rebuild", 3000, "/services/ford-transit-ecoblue-engine-rebuild-uk/"),
+        offer("BMW N47 engine rebuild", 3250, "/services/bmw-n47-engine-rebuild/"),
+        offer("BMW B47 engine rebuild", 3500, "/services/all-makes-engine-rebuilds/"),
+        offer("JLR 2.0 Ingenium engine rebuild", 3500, "/services/jlr-ingenium-engine-rebuild/"),
+        offer("BMW N57 engine rebuild", 4200, "/services/bmw-n57-engine-rebuild/"),
+        offer("JLR 3.0 TDV6 / SDV6 engine rebuild", 4750, "/services/jlr-tdv6-sdv6-engine-rebuild-uk/")
+      ]
+    },
     identifier: { "@type": "PropertyValue", propertyID: "Companies House", value: business.companiesHouse }
   };
   return schema;
@@ -502,9 +581,13 @@ function contactButtons(location = "content", quoteHref = "/contact/#quote", mes
 }
 const quotePages = new Set(["/", "/contact/", "/pricing/"]);
 function form(job = "servicing_repair", id, context = {}) { return quoteForm({ job, id, business, whatsapp, ...context }); }
+function holidayBanner(quoteHref, messageLink) {
+  if (!showHolidayBanner) return "";
+  return '<div class="holiday-banner" role="region" aria-label="Festive booking notice"><p>Festive hours: booking early January slots now — send your registration on <a data-contact-location="holiday_banner" href="'+messageLink+'">WhatsApp</a> or via our <a data-contact-location="holiday_banner" href="'+quoteHref+'">quote form</a> and we&#39;ll confirm your slot.</p></div>';
+}
 function workshopLocationMap(location) {
   const contactLocation = location ? ' data-contact-location="'+esc(location)+'"' : "";
-  return '<figure class="contact-map"><a href="'+maps+'"'+contactLocation+' aria-label="Open workshop location in Google Maps"><img src="/assets/workshop-location-map.png" width="640" height="320" loading="lazy" decoding="async" alt="Location map showing the workshop on Stratford Street North, Sparkbrook"></a><figcaption>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · Humanitarian map style</figcaption></figure>';
+  return '<figure class="contact-map"><a href="'+maps+'"'+contactLocation+' aria-label="Open workshop location in Google Maps"><picture><source type="image/webp" srcset="/assets/workshop-location-map.webp 640w" sizes="(max-width: 760px) calc(100vw - 36px), 640px"><img src="/assets/workshop-location-map.png" width="640" height="320" loading="lazy" decoding="async" alt="Location map showing the workshop on Stratford Street North, Sparkbrook"></picture></a><figcaption>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · Humanitarian map style</figcaption></figure>';
 }
 function footer(quoteHref, hasJumpMenu, messageLink) {
   const repairLinks = [
@@ -753,18 +836,21 @@ function layout({ title, description, pathname, body, faqs = [], service, noinde
   if (faqs.length) schemas.push(faqSchema(faqs));
   if (service) schemas.push(serviceSchema(service));
   const articleImages = article ? photos[article.photo].articleImages.map(urlFor) : [];
-  const socialImage = socialPhoto ? urlFor(socialPhoto.articleImages[0]) : articleImages[0] || heroImage;
+  const resolvedSocialPhoto = socialPhoto || (article ? photos[article.photo] : socialPhotoForPath(pathname));
+  const socialImage = socialPhoto
+    ? urlFor((socialPhoto.articleImages && socialPhoto.articleImages[0]) || socialPhoto.fallback)
+    : articleImages[0] || urlFor((resolvedSocialPhoto.articleImages && resolvedSocialPhoto.articleImages[0]) || resolvedSocialPhoto.fallback);
   if (article) schemas.push({"@context":"https://schema.org","@type":"Article","@id":urlFor(pathname+"#article"),"image":articleImages,"headline":article.title,"description":article.description,"mainEntityOfPage":urlFor(pathname),"datePublished":article.published,"dateModified":article.updated,"author":{"@type":"Organization","name":business.legalName,"url":urlFor("/about/"),"logo":urlFor("/assets/qsv-logo.svg")},"publisher":{"@id":urlFor("/#business")}});
   return '<!doctype html>\n<html lang="en-GB">\n<head>\n<meta charset="utf-8">\n' + analyticsSnippet() +
     '\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>'+esc(title)+'</title>\n<meta name="description" content="'+esc(description)+'">\n' +
     '<meta name="robots" content="'+(noindex?'noindex, follow':'index, follow, max-image-preview:large')+'">\n<meta name="theme-color" content="#111827">\n' +
-    '<link rel="canonical" href="'+urlFor(pathname)+'">\n<meta property="og:type" content="'+(article?"article":"website")+'">\n<meta property="og:title" content="'+esc(title)+'">\n<meta property="og:description" content="'+esc(description)+'">\n<meta property="og:url" content="'+urlFor(pathname)+'">\n<meta property="og:image" content="'+socialImage+'">\n<meta property="og:image:alt" content="'+esc((socialPhoto || photos[article ? article.photo : "5842"]).alt)+'">\n' +
-    '<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="'+esc(title)+'">\n<meta name="twitter:description" content="'+esc(description)+'">\n<meta name="twitter:image" content="'+socialImage+'">\n<link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48 64x64">\n<link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">\n<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" sizes="any">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">\n<link rel="stylesheet" href="/styles.css?v=20261125-menufix">\n<script defer src="/script.js?v=20261221-cro"></script>\n' +
+    '<link rel="canonical" href="'+urlFor(pathname)+'">\n<meta property="og:type" content="'+(article?"article":"website")+'">\n<meta property="og:title" content="'+esc(title)+'">\n<meta property="og:description" content="'+esc(description)+'">\n<meta property="og:url" content="'+urlFor(pathname)+'">\n<meta property="og:image" content="'+socialImage+'">\n<meta property="og:image:alt" content="'+esc(resolvedSocialPhoto.alt)+'">\n' +
+    '<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="'+esc(title)+'">\n<meta name="twitter:description" content="'+esc(description)+'">\n<meta name="twitter:image" content="'+socialImage+'">\n<link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48 64x64">\n<link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">\n<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" sizes="any">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">\n<link rel="stylesheet" href="/styles.css?v=20261223-cro">\n<script defer src="/script.js?v=20261223-cro"></script>\n' +
     heroPreloads(body) +
-    (quoteHref === "#quote" ? '<script defer src="/quote-form.js?v=20261125-cro"></script>\n' : '') +
+    (quoteHref === "#quote" ? '<script defer src="/quote-form.js?v=20261223-cro"></script>\n' : '') +
     pageStyles.map(href => '<link rel="stylesheet" href="'+href+'">\n').join("") +
     (hasJumpMenu ? '<link rel="stylesheet" href="/assets/mobile-service-sections.css?v=20261125-cro">\n<script defer src="/mobile-service-sections.js?v=20261115-sections"></script>\n' : '') +
-    schemas.map(jsonLd).join("\n")+'\n</head>\n<body>\n<div class="site-content"'+(hasJumpMenu ? ' id="top" tabindex="-1"' : '')+'>'+header(pathname)+'\n<main id="main-content"'+(pathname === "/" ? ' class="home-content"' : '')+'>'+body+'</main>\n'+footer(quoteHref, hasJumpMenu, messageLink)+'\n</body>\n</html>\n';
+    schemas.map(jsonLd).join("\n")+'\n</head>\n<body>\n<div class="site-content"'+(hasJumpMenu ? ' id="top" tabindex="-1"' : '')+'>'+header(pathname)+holidayBanner(quoteHref, messageLink)+'\n<main id="main-content"'+(pathname === "/" ? ' class="home-content"' : '')+'>'+body+'</main>\n'+footer(quoteHref, hasJumpMenu, messageLink)+'\n</body>\n</html>\n';
 }
 function breadcrumbs(current, parent) {
   const separator = '<span class="breadcrumb-separator" aria-hidden="true">/</span>';
@@ -814,9 +900,9 @@ function workshopGallery(ids, heading='Inside our Birmingham workshop', { id, li
 const servicePhotos = {
   'engine-rebuilds':['5843','6202','6220','5851'],
   'engine-rebuild-birmingham':['5842','5850','5291'],
-  'timing-chain-replacement':['5319','5318'],
+  'timing-chain-replacement':['2137','2348','5319'],
   'used-engine-supply-and-fit-birmingham':['0839','0432'],
-  'vw-audi-engine-repairs-birmingham':['5291','5319'],
+  'vw-audi-engine-repairs-birmingham':['5291','2137','2148'],
   'wet-belt-replacement':['0429','0423'],
   'ford-ecoboost-wet-belt-birmingham':['0429','0441'],
   'ford-transit-ecoblue-wet-belt-birmingham':['0423','0429'],
@@ -827,25 +913,25 @@ const servicePhotos = {
   'head-gasket-repair-birmingham':['6203','5847'],
   'bmw-n47-engine-rebuild':['0434','6220'],
   'bmw-n57-engine-rebuild':['6201','6204'],
-  'jlr-ingenium-engine-rebuild':['0434','6203'],
-  'range-rover-engine-rebuild':['6201','0438'],
+  'jlr-ingenium-engine-rebuild':['2348','2364','0434'],
+  'range-rover-engine-rebuild':['2185','2364','0438'],
   'bmw-specialist-birmingham':['5842','0434'],
-  'land-rover-jaguar-specialist-birmingham':['0438','6201'],
+  'land-rover-jaguar-specialist-birmingham':['2185','2348','6201'],
   'all-makes-engine-rebuilds':['5849','5850'],
   'performance-engine-rebuilds':['5842','6220'],
   'engine-diagnostics':['6204','5846','5847','5851'],
   'egr-valve-replacement-birmingham':['5846','5847'],
   'van-repairs-birmingham':['0423','5850','0839'],
-  'clutch-replacement':['0441','0423'],
-  'brakes':['5842','0441'],
-  'dsg-service-birmingham':['0441','5842'],
+  'clutch-replacement':['2364','0441'],
+  'brakes':['3439','0441'],
+  'dsg-service-birmingham':['2148','3439'],
   'gearbox-repairs':['0438','0441'],
-  'wheel-bearing-replacement':['5842','0441'],
+  'wheel-bearing-replacement':['3439','0441'],
   'cambelt-replacement-birmingham':['0441','5846'],
-  'suspension-steering-repairs':['5842','0441'],
+  'suspension-steering-repairs':['3439','0441'],
   'cooling-system-repairs':['5846','0441'],
-  'servicing':['0423','5842'],
-  'mot-failure-repairs':['0441','5842']
+  'servicing':['3439','0423'],
+  'mot-failure-repairs':['0441','3439']
 };
 const servicePriceNotes = {
   'engine-diagnostics': 'Diagnostics: £50, credited in full against any repair booked on the same visit. Any additional testing or repair scope is discussed separately.',
@@ -1267,8 +1353,64 @@ const legacyBeltDir = path.join(output, "services/timing-belt-replacement");
 fs.mkdirSync(legacyBeltDir, {recursive:true});
 fs.writeFileSync(path.join(legacyBeltDir, "index.html"), '<!doctype html>\n<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cambelt page moved | QuickVS</title><meta name="robots" content="noindex, follow"><meta http-equiv="refresh" content="0; url=/services/cambelt-replacement-birmingham/"><link rel="canonical" href="https://quickvs.com/services/cambelt-replacement-birmingham/"></head><body><main><h1>Cambelt replacement</h1><p>This information is now on our <a href="/services/cambelt-replacement-birmingham/">cambelt replacement page</a>.</p></main></body></html>\n');
 if (updateBaseline) fs.writeFileSync(datesFile, JSON.stringify(dates, null, 2)+"\n");
+function buildLlmsTxt() {
+  const serviceLines = allServices.map(s => `- [${s.title}](${urlFor("/services/" + s.slug + "/")}): ${s.metaDescription || s.desc}`);
+  const areaLines = areaPages.map(a => `- [${a.name}](${urlFor("/areas/" + a.slug + "/")}): ${a.desc}`);
+  const guideLines = guides.map(g => `- [${g.title}](${urlFor("/blog/" + g.slug + "/")}): ${g.description}`);
+  return [
+    "# Quick Solution Vehicles LTD (QuickVS)",
+    "",
+    "> Independent all-makes mechanical garage and specialist engine-rebuild workshop in Sparkbrook, Birmingham (B11 1BP), serving Birmingham, the West Midlands and UK-wide engine rebuild recovery.",
+    "",
+    "## Workshop Details",
+    `- Legal name: ${business.legalName} (Companies House No. ${business.companiesHouse})`,
+    `- Address: ${business.address}`,
+    `- Phone & WhatsApp: ${business.primaryPhone} (${business.primaryTel})`,
+    `- Email: ${business.email}`,
+    `- Opening hours: ${business.hours}`,
+    `- Customer feedback: ${reviewSummary}`,
+    `- Facilities: 4-ramp Sparkbrook workshop with Snap-on diagnostic equipment`,
+    `- Payment: ${payment}. No payment plans or finance. Not registered for Value Added Tax.`,
+    `- Warranty: Standard warranty on wet belts, timing chains, cambelts, clutches and engine rebuilds is ${warranty}. Used engines supplied and fitted carry 3 months or 3,000 miles, whichever comes first. Individual job terms are confirmed in writing.`,
+    "- Recovery: Free recovery within 10 miles of Sparkbrook B11 1BP when proceeding with an engine rebuild; UK-wide flatbed recovery quoted upfront.",
+    "- Service boundaries: Mechanical MOT failure and advisory repairs only (no MOT testing); customer-supplied tyre fitting only (no tyre sales); no wheel alignment/tracking, bodywork, internal gearbox rebuilds or DPF cleaning.",
+    "",
+    "## Approved Starting Prices (GBP)",
+    "- Engine diagnostics: £50 (credited in full against any repair booked on the same visit)",
+    `- Servicing (includes parts and labour): Oil and filter from ${oilServicePrice}; Interim from ${servicingPlans.interim.price}; Full from ${fullServicePrice}; Major from ${servicingPlans.major.price} (confirmed by registration). Returning customers receive £15 off an oil and filter service booked within 12 months of any repair.`,
+    "- Routine mechanical labour-only starting rates (£70/hour benchmark; parts confirmed separately by registration): Brake fitting from £40 per side; Wishbone / lower arm from £70; Anti-roll bar drop links from £40; Coil spring or shock absorber from £55 rear / £90 front; Wheel bearing from £70; Standalone auxiliary-driven water pump from £105; Thermostat from £70; Battery fitting from £25; Starter motor or alternator from £70; Exhaust section from £55; Manual gearbox replacement fitting from £315 (automatic from £455); Manual gearbox oil change from £45.",
+    "- 6-speed wet-clutch DSG gearbox service (fluid and filter change): £279 (other wet-clutch DSG / S tronic quoted by registration; dry-clutch DSG not priced).",
+    "- Clutch kit fitted (small cars): from £449 (DMF and vans quoted by registration).",
+    "- Cambelt and water pump: from £299 (small petrol) and £399 (VW/Audi 1.6/2.0 TDI).",
+    "- Planned wet belt replacement (includes free oil and filter service; usually completed within 48 hours of drop-off): 1.2 PureTech from £650; Ford 1.0 EcoBoost from £850; Ford Transit / Transit Custom 2.0 EcoBlue from £1,050.",
+    "- Timing chain replacement: VW/Audi 1.2 & 1.4 TSI from £549; VW/Audi 1.8 & 2.0 TSI/TFSI from £795; BMW N47 from £1,195; JLR 2.0 Ingenium diesel from £1,495; others quoted by registration.",
+    "- Used engine supplied and fitted: from £1,395 (common smaller engines; larger diesels quoted by registration).",
+    "- Engine rebuild starting prices (confirmed after inspection, not fixed quotes): Ford Transit 2.0 EcoBlue from £3,000; BMW N47 from £3,250; BMW B47 from £3,500; JLR 2.0 Ingenium (AJ200D/AJ200P) from £3,500; BMW N57 from £4,200; JLR 3.0 TDV6/SDV6 from £4,750; SVR / supercharged V8 quote only.",
+    "",
+    "## Core Pages",
+    `- [Homepage](${urlFor("/")})`,
+    `- [All Workshop Services](${urlFor("/services/")})`,
+    `- [Workshop Prices & Quotes](${urlFor("/pricing/")})`,
+    `- [Areas Covered](${urlFor("/areas/")})`,
+    `- [Repair Advice & Guides](${urlFor("/blog/")})`,
+    `- [Google Customer Reviews](${urlFor("/testimonials/")})`,
+    `- [About Quick Solution Vehicles](${urlFor("/about/")})`,
+    `- [Contact & Free Quote](${urlFor("/contact/")})`,
+    "",
+    "## Workshop Services",
+    ...serviceLines,
+    "",
+    "## West Midlands Areas Covered",
+    ...areaLines,
+    "",
+    "## Repair Advice Guides",
+    ...guideLines,
+    ""
+  ].join("\n");
+}
 fs.writeFileSync(path.join(output,"sitemap.xml"),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+sitePages.map(p=>'  <url><loc>'+urlFor(p)+'</loc><lastmod>'+dates[p]+'</lastmod></url>').join("\n")+'\n</urlset>\n');
 fs.writeFileSync(path.join(output,"robots.txt"),"User-agent: *\nAllow: /\n\nSitemap: https://quickvs.com/sitemap.xml\n");
+fs.writeFileSync(path.join(output,"llms.txt"),buildLlmsTxt(),"utf8");
 fs.writeFileSync(path.join(output,".nojekyll"),"");
 const notFoundBody=hero("Page not found","We couldn't find that page.","Use the services list or speak directly to the workshop about your vehicle.")+cta();
 fs.writeFileSync(path.join(output,"404.html"),stripInternalComments(layout({title:"Page Not Found | Quick Solution Vehicles",description:"Find workshop services or contact Quick Solution Vehicles in Birmingham.",pathname:"/404.html",body:notFoundBody,noindex:true})));

@@ -7,7 +7,7 @@
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   document.querySelectorAll("[data-quote-form]").forEach(form => {
-    const { registration, name, phone, email, job, recovery, mileage, message, botcheck } = form.elements;
+    const { registration, name, phone, email, job, recovery, mileage, referral_source, message, botcheck } = form.elements;
     const button = form.querySelector('button[type="submit"]');
     const feedback = form.querySelector(".quote-feedback");
     const fields = [
@@ -63,6 +63,7 @@
       const jobType = job.value;
       const jobLabel = job.selectedOptions[0].textContent;
       const recoveryLabel = recovery && recovery.selectedOptions[0] ? recovery.selectedOptions[0].textContent : "";
+      const referralSource = referral_source ? referral_source.value.trim() : "";
       const payload = {
         access_key: accessKey,
         subject: `New quote request – ${jobLabel} – ${registrationValue}`,
@@ -74,6 +75,7 @@
         job: jobLabel,
         ...(recoveryLabel ? { recovery_status: recoveryLabel } : {}),
         mileage: mileage.value.trim(),
+        ...(referralSource ? { referral_source: referralSource } : {}),
         message: message.value.trim(),
         page_url: document.querySelector('link[rel="canonical"]').href
       };

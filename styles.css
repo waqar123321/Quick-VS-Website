@@ -1408,3 +1408,34 @@ main h2[id], main #quote, .home-content > #quote-bottom { scroll-margin-top: 92p
   .cost-hero .contact-actions { margin-top: 6px; }
   .cost-hero .cost-disclaimer, .wet-hero .cost-disclaimer { margin-block: 5px; }
 }
+
+.holiday-banner {
+  color: #fff;
+  background: var(--night-2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+.holiday-banner p {
+  width: min(var(--max), calc(100% - 36px));
+  margin: 0 auto;
+  padding: 9px 0;
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: center;
+}
+.holiday-banner a {
+  color: var(--gold);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.holiday-banner a:hover,
+.holiday-banner a:focus-visible {
+  color: #fff;
+}
+@media (max-width: 760px) {
+  .holiday-banner p {
+    padding: 8px 0;
+    font-size: 14px;
+    text-align: left;
+  }
+}

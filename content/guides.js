@@ -345,5 +345,49 @@ module.exports = [
         "If drive is slipping heavily or engagement feels unpredictable, book it in before the car loses drive completely. Send your registration, mileage and symptoms via WhatsApp or call 07522 179040 for a written quote within 30 minutes (Monday–Saturday, 10:00–18:00). Pay by debit card or bank transfer — and returning customers get £15 off an oil and filter service booked within 12 months of any repair."
       ]
     ]
+  },
+  {
+    "slug": "vw-audi-timing-chain-cambelt-dsg-cost-birmingham",
+    "title": "VW, Audi, SEAT & Skoda timing chain, cambelt and DSG service costs in Birmingham",
+    "metaTitle": "VW & Audi Timing Chain, Cambelt & DSG Cost | QuickVS",
+    "description": "VW, Audi, SEAT & Skoda timing chains from £549, TDI cambelt & water pump from £399, and 6-speed wet-clutch DSG service £279 in Sparkbrook, Birmingham.",
+    "published": "2026-12-23",
+    "updated": "2026-12-23",
+    "photo": "5291",
+    "photos": [
+      "5291",
+      "5318",
+      "5319"
+    ],
+    "photoHeading": "Audi 3.0 TFSI timing drive strip-down in our Sparkbrook, Birmingham workshop",
+    "intro": "Volkswagen, Audi, SEAT, Skoda and Cupra models share petrol and diesel engines across several generations, which means two cars with the same badge can have completely different maintenance requirements. Here is how to identify whether your VAG car uses a timing chain or cambelt, what the main warning signs look like, and what timing and wet-clutch DSG fluid servicing cost at our Birmingham workshop.",
+    "services": [
+      "vw-audi-engine-repairs-birmingham",
+      "cambelt-replacement-birmingham",
+      "dsg-service-birmingham",
+      "timing-chain-replacement"
+    ],
+    "sections": [
+      [
+        "VW, Audi, SEAT & Skoda starting prices in Birmingham",
+        "At Quick Solution Vehicles in Sparkbrook, Birmingham (B11 1BP), our approved starting figures for VW Group timing and transmission maintenance are transparent and agreed in writing before work begins:\n\n• VW/Audi 1.2 & 1.4 TSI timing chain replacement: from £549 (see our [timing chain replacement page](/services/timing-chain-replacement/) for assessment details).\n• VW/Audi 1.8 & 2.0 TSI/TFSI timing chain replacement: from £795.\n• VW/Audi 1.6 & 2.0 TDI cambelt and water pump replacement: from £399 (small petrol cambelt and water pump replacements start from £299 — see our [cambelt replacement page](/services/cambelt-replacement-birmingham/) for full details).\n• 6-speed wet-clutch DSG gearbox fluid and filter service (such as Mk7 Golf GTI): £279 using genuine or OEM-equivalent fluid and filter; 7-speed wet-clutch DSG and wet-clutch Audi S tronic gearboxes are quoted by registration on our [DSG gearbox service page](/services/dsg-service-birmingham/).\n• Snap-on fault diagnosis: £50, credited in full against any repair booked on the same visit (see [engine diagnostics](/services/engine-diagnostics/)).\n\nTiming chain and cambelt replacements carry our 6-month or 10,000-mile written warranty (whichever comes first; exact cover confirmed in writing). Same-day turnaround is available on routine cambelts and DSG fluid services, subject to parts and booking."
+      ],
+      [
+        "Does your VW, Audi, SEAT or Skoda have a timing chain or a cambelt?",
+        "Never rely on the tailgate badge or model year alone when budgeting for timing work. Earlier VW Group EA111 1.2 and 1.4 TSI engines and EA888 1.8 and 2.0 TSI/TFSI petrol engines use timing chains, whereas later EA211 1.0, 1.2, 1.4 and 1.5 TSI engines switched to dry cambelts. Almost all 1.6 TDI and 2.0 TDI four-cylinder diesels use a cambelt that drives the water pump, while V6 3.0 TDI and 3.0 TFSI engines use multi-chain assemblies at the rear of the block.\n\nSend your UK registration and mileage so we can confirm the exact engine code and drive layout fitted to your car — you can also read more on our [VW, Audi, SEAT and Skoda engine repairs page](/services/vw-audi-engine-repairs-birmingham/) before booking."
+      ],
+      [
+        "Warning signs of a stretched TSI/TFSI timing chain vs overdue TDI cambelt",
+        "A worn VW or Audi TSI/TFSI timing chain typically announces itself with a brief metallic rattle on cold start-up, rough idle, extended cranking or cam/crank correlation fault codes (such as P0016). Ignoring a chain rattle risks the tensioner reaching full travel and the chain jumping teeth, which can bend valves on start-up.\n\nBy contrast, a dry cambelt on a 1.6 or 2.0 TDI rarely gives an audible warning before failing. Instead, watch for overdue age or mileage intervals, coolant weeping from the belt-driven water pump, or rising engine temperature in traffic — if you notice coolant loss on a separate auxiliary-driven pump or thermostat, see our [water pump replacement and cooling system repairs page](/services/cooling-system-repairs/). Replacing the cambelt kit and water pump together prevents paying labour twice."
+      ],
+      [
+        "Wet-clutch DSG fluid and filter servicing (every 40,000 miles)",
+        "Many VW, Audi, SEAT and Skoda wet-clutch DSG gearboxes are scheduled for a fluid and filter change at around 40,000 miles to keep the clutch packs and mechatronic unit lubricated with clean oil. At £279 for 6-speed wet-clutch DSG units (using genuine or OEM-equivalent fluid and filter), routine servicing is straightforward when booked before symptoms appear — and same-day turnaround is available subject to parts and booking.\n\nIf a gearbox is already juddering, slipping, refusing a gear or logging transmission warning lights, book a diagnostic inspection first rather than assuming a routine fluid change will cure an underlying mechanical fault. Note that some smaller VW Group petrol models use a 7-speed dry-clutch gearbox with no scheduled fluid service; send your registration and we will confirm which gearbox is fitted."
+      ],
+      [
+        "Common VW & Audi owner questions before booking",
+        "Should I drive my Golf, A3, A4 or Octavia if the timing chain rattles on cold start? Avoid continued driving until the timing system is checked. A preventative chain replacement from £549 (1.2/1.4 TSI) or £795 (1.8/2.0 TSI/TFSI) is far less disruptive than repairing valve damage after timing loss.\n\nCan I combine a cambelt, service or DSG oil change in one visit? Yes — tell us your registration and mileage when you enquire so we can order the correct OE-spec timing kit, water pump, engine oil or wet-clutch DSG fluid and filter together.\n\nHow do I get an exact written price? Call or WhatsApp 07522 179040 with your registration, mileage and any fault codes for a reply within 30 minutes during opening hours (Monday–Saturday, 10:00–18:00) at 56a Stratford Street North, Sparkbrook, Birmingham, B11 1BP. Pay by debit card or bank transfer, and returning customers also receive £15 off an oil and filter service booked within 12 months of any repair."
+      ]
+    ]
   }
 ];

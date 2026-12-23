@@ -508,7 +508,12 @@
     ],
     "redactions": [],
     "sourceBytes": 969477,
-    "fallbackBytes": 385034
+    "fallbackBytes": 385034,
+    "articleImages": [
+      "/assets/workshop/audi-s5-3-0-tfsi-crec-engine-removed-birmingham-16x9.jpg",
+      "/assets/workshop/audi-s5-3-0-tfsi-crec-engine-removed-birmingham-4x3.jpg",
+      "/assets/workshop/audi-s5-3-0-tfsi-crec-engine-removed-birmingham-1x1.jpg"
+    ]
   },
   "5318": {
     "source": "qsv-camshaft-sprockets-timing-drive-close-up-12.jpg",
@@ -812,5 +817,180 @@
       "/assets/workshop/engine-bay-front-end-strip-down-birmingham-4x3.jpg",
       "/assets/workshop/engine-bay-front-end-strip-down-birmingham-1x1.jpg"
     ]
+  },
+  "2185": {
+    "source": "IMG_2185.MOV",
+    "slug": "land-rover-ingenium-engine-rebuild-lift-birmingham",
+    "alt": "Land Rover Discovery Sport raised on a workshop lift with its dismantled 2.0 Ingenium engine block and pistons on a pallet below",
+    "caption": "Land Rover 2.0 Ingenium engine strip-down on our workshop lift in Sparkbrook.",
+    "width": 900,
+    "height": 1600,
+    "fallback": "/assets/workshop/land-rover-ingenium-engine-rebuild-lift-birmingham.jpg",
+    "variants": [
+      {
+        "path": "/assets/workshop/land-rover-ingenium-engine-rebuild-lift-birmingham-480.webp",
+        "width": 480,
+        "height": 853,
+        "bytes": 58464
+      },
+      {
+        "path": "/assets/workshop/land-rover-ingenium-engine-rebuild-lift-birmingham-768.webp",
+        "width": 768,
+        "height": 1365,
+        "bytes": 103496
+      }
+    ],
+    "redactions": [
+      "Front number plate on Land Rover covered with irreversible opaque polygon before resizing",
+      "Front number plate on background Mercedes covered with irreversible opaque mask before resizing"
+    ],
+    "sourceBytes": 341425,
+    "fallbackBytes": 222914
+  },
+  "2348": {
+    "source": "IMG_2348.MOV",
+    "slug": "jlr-ingenium-timing-chain-guides-fitted-birmingham",
+    "alt": "Newly fitted rear timing chain, sprockets, hydraulic tensioner and guides on a rebuilt JLR 2.0 Ingenium engine block",
+    "caption": "New timing chain, tensioner and guides fitted to a JLR 2.0 Ingenium engine during rebuild.",
+    "width": 1080,
+    "height": 1080,
+    "fallback": "/assets/workshop/jlr-ingenium-timing-chain-guides-fitted-birmingham.jpg",
+    "variants": [
+      {
+        "path": "/assets/workshop/jlr-ingenium-timing-chain-guides-fitted-birmingham-480.webp",
+        "width": 480,
+        "height": 480,
+        "bytes": 43916
+      },
+      {
+        "path": "/assets/workshop/jlr-ingenium-timing-chain-guides-fitted-birmingham-768.webp",
+        "width": 768,
+        "height": 768,
+        "bytes": 81602
+      }
+    ],
+    "redactions": [
+      "Third-party parts box cropped out at top edge before resizing"
+    ],
+    "sourceBytes": 362832,
+    "fallbackBytes": 211881
+  },
+  "2364": {
+    "source": "IMG_2364.MOV",
+    "slug": "jlr-ingenium-rebuilt-engine-flywheel-birmingham",
+    "alt": "Rebuilt Jaguar Land Rover 2.0 Ingenium diesel engine with dual-mass flywheel mounted on a pallet in our Birmingham workshop",
+    "caption": "Rebuilt JLR 2.0 Ingenium engine with dual-mass flywheel ready for refitting in Sparkbrook.",
+    "width": 900,
+    "height": 1600,
+    "fallback": "/assets/workshop/jlr-ingenium-rebuilt-engine-flywheel-birmingham.jpg",
+    "variants": [
+      {
+        "path": "/assets/workshop/jlr-ingenium-rebuilt-engine-flywheel-birmingham-480.webp",
+        "width": 480,
+        "height": 853,
+        "bytes": 66192
+      },
+      {
+        "path": "/assets/workshop/jlr-ingenium-rebuilt-engine-flywheel-birmingham-768.webp",
+        "width": 768,
+        "height": 1365,
+        "bytes": 125946
+      }
+    ],
+    "redactions": [],
+    "sourceBytes": 435470,
+    "fallbackBytes": 259975
+  },
+  "2137": {
+    "source": "IMG_2137.JPG",
+    "slug": "vw-audi-ea888-timing-chain-guides-birmingham",
+    "alt": "VW and Audi 2.0 TSI EA888 engine with timing cover removed showing camshaft adjusters, timing chain and guides on the bench",
+    "caption": "VW/Audi 2.0 TSI EA888 timing chains and guides exposed on our Birmingham workshop bench.",
+    "width": 1152,
+    "height": 1536,
+    "fallback": "/assets/workshop/vw-audi-ea888-timing-chain-guides-birmingham.jpg",
+    "variants": [
+      {
+        "path": "/assets/workshop/vw-audi-ea888-timing-chain-guides-birmingham-480.webp",
+        "width": 480,
+        "height": 640,
+        "bytes": 68114
+      },
+      {
+        "path": "/assets/workshop/vw-audi-ea888-timing-chain-guides-birmingham-768.webp",
+        "width": 768,
+        "height": 1024,
+        "bytes": 143230
+      },
+      {
+        "path": "/assets/workshop/vw-audi-ea888-timing-chain-guides-birmingham-1152.webp",
+        "width": 1152,
+        "height": 1536,
+        "bytes": 256714
+      }
+    ],
+    "redactions": [],
+    "sourceBytes": 2991152,
+    "fallbackBytes": 390994
+  },
+  "2148": {
+    "source": "IMG_2148.MOV",
+    "slug": "vw-golf-gti-tsi-workshop-bay-birmingham",
+    "alt": "Black VW Golf Mk7 GTI with bonnet open in a workshop bay showing the 2.0 TSI engine",
+    "caption": "VW Golf Mk7 GTI 2.0 TSI in our Sparkbrook workshop bay.",
+    "width": 900,
+    "height": 1600,
+    "fallback": "/assets/workshop/vw-golf-gti-tsi-workshop-bay-birmingham.jpg",
+    "variants": [
+      {
+        "path": "/assets/workshop/vw-golf-gti-tsi-workshop-bay-birmingham-480.webp",
+        "width": 480,
+        "height": 853,
+        "bytes": 34778
+      },
+      {
+        "path": "/assets/workshop/vw-golf-gti-tsi-workshop-bay-birmingham-768.webp",
+        "width": 768,
+        "height": 1365,
+        "bytes": 60274
+      }
+    ],
+    "redactions": [],
+    "sourceBytes": 219812,
+    "fallbackBytes": 153436
+  },
+  "3439": {
+    "source": "IMG_3439.JPG",
+    "slug": "sparkbrook-multi-bay-car-workshop-birmingham",
+    "alt": "Wide view inside Quick Solution Vehicles multi-bay car repair workshop in Sparkbrook, Birmingham with vehicles on ramps and bays",
+    "caption": "Inside our Sparkbrook workshop bays with multiple vehicles undergoing mechanical repair and engine work.",
+    "width": 1152,
+    "height": 864,
+    "fallback": "/assets/workshop/sparkbrook-multi-bay-car-workshop-birmingham.jpg",
+    "variants": [
+      {
+        "path": "/assets/workshop/sparkbrook-multi-bay-car-workshop-birmingham-480.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 42724
+      },
+      {
+        "path": "/assets/workshop/sparkbrook-multi-bay-car-workshop-birmingham-768.webp",
+        "width": 768,
+        "height": 576,
+        "bytes": 99006
+      },
+      {
+        "path": "/assets/workshop/sparkbrook-multi-bay-car-workshop-birmingham-1152.webp",
+        "width": 1152,
+        "height": 864,
+        "bytes": 198438
+      }
+    ],
+    "redactions": [
+      "Front number plate on vehicle raised on two-post lift covered with irreversible opaque mask before resizing"
+    ],
+    "sourceBytes": 879798,
+    "fallbackBytes": 268072
   }
 }

@@ -6,7 +6,7 @@
   const year = document.querySelector("[data-year]");
   if (year) year.textContent = new Date().getFullYear();
   const backdrop = document.querySelector("[data-nav-backdrop]");
-  const background = document.querySelectorAll(".skip-link, main, .site-footer, .mobile-dock, .brand, .header-actions");
+  const background = document.querySelectorAll(".skip-link, .holiday-banner, main, .site-footer, .mobile-dock, .brand, .header-actions");
   const mobileNav = window.matchMedia?.("(max-width: 1200px)");
   let navOpen = false;
   function setNav(open) {
@@ -127,6 +127,13 @@
     });
   }
   window.qsvSwapPhone = qsvSwapPhone;
+  function configurePhoneConversion() {
+    if (!measurementId || typeof window.gtag !== "function") return;
+    window.gtag("config", "AW-18511720683/utxvCO-MtLQdEOvhiftE", {
+      phone_conversion_number: "07522 179040",
+      phone_conversion_callback: qsvSwapPhone
+    });
+  }
   function startGoogleTags() {
     if (!measurementId || typeof window.gtag !== "function") return;
     // Apply the existing URL allowlist to the new Ads destination as well.
@@ -143,14 +150,12 @@
       ...workshopCampaign()
     });
     window.gtag("config", "AW-18511720683");
-    window.gtag("config", "AW-18511720683/utxvCO-MtLQdEOvhiftE", {
-      phone_conversion_number: "07522 179040",
-      phone_conversion_callback: qsvSwapPhone
-    });
+    configurePhoneConversion();
   }
   function saveChoice(allow) {
     try { localStorage.setItem(consentKey, JSON.stringify({analytics: allow, expiresAt: Date.now() + 180 * 86400000})); } catch (_) {}
     applyChoice(allow);
+    if (allow) configurePhoneConversion();
     if (panel) panel.hidden = true;
     if (settingsTrigger) { settingsTrigger.focus(); settingsTrigger = null; }
   }

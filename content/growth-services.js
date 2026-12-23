@@ -31,7 +31,7 @@ module.exports = [
       ],
       [
         "Clear pricing, 48-hour turnaround and written warranty",
-        "Planned Ford 1.0 EcoBoost wet belt replacement starts from £850 with a free oil and filter service included, and the exact price is agreed in writing before work starts. Most planned replacements are completed within 48 hours of drop-off, subject to parts and workshop availability, at 56a Stratford Street North, Sparkbrook, Birmingham, B11 1BP.\n\nWet belt replacements carry our 6-month or 10,000-mile warranty (whichever comes first; exact cover confirmed in writing). Returning customers also receive £15 off an oil and filter service booked within 12 months of any repair. Pay by debit card or bank transfer."
+        "Planned Ford 1.0 EcoBoost wet belt replacement starts from £850 with a free oil and filter service included, and the exact price is agreed in writing before work starts. Most planned replacements are completed within 48 hours of drop-off, subject to parts and workshop availability, at 56a Stratford Street North, Sparkbrook, Birmingham, B11 1BP. If you also notice coolant loss or overheating, see our [water pump replacement and cooling system repairs page](/services/cooling-system-repairs/); for other belt-in-oil engines, see our [Ford Transit 2.0 EcoBlue wet belt](/services/ford-transit-ecoblue-wet-belt-birmingham/), [1.2 PureTech wet belt](/services/peugeot-citroen-puretech-wet-belt-birmingham/) or dry [cambelt and water pump replacement](/services/cambelt-replacement-birmingham/) pages.\n\nWet belt replacements carry our 6-month or 10,000-mile warranty (whichever comes first; exact cover confirmed in writing). Returning customers also receive £15 off an oil and filter service booked within 12 months of any repair. Pay by debit card or bank transfer."
       ]
     ],
     faqs: [
@@ -88,7 +88,7 @@ module.exports = [
       ],
       [
         "When to replace a Transit 2.0 EcoBlue wet belt",
-        "Ford revised replacement schedules for EcoBlue wet belts downward over time, and heavy urban stop-start use, high idling hours and fuel dilution from DPF regenerations accelerate belt degradation.\n\nDo not wait for a rattling noise or low oil-pressure warning. If your Transit has an unknown belt history, high mileage or approaching interval age, booking a planned replacement helps prevent a far costlier breakdown. For van servicing, clutches, brakes or bearings, see our [commercial van mechanical repairs page](/services/van-repairs-birmingham/), [servicing](/services/servicing/) and [clutch replacement](/services/clutch-replacement/)."
+        "Ford revised replacement schedules for EcoBlue wet belts downward over time, and heavy urban stop-start use, high idling hours and fuel dilution from DPF regenerations accelerate belt degradation.\n\nDo not wait for a rattling noise or low oil-pressure warning. If your Transit has an unknown belt history, high mileage or approaching interval age, booking a planned replacement helps prevent a far costlier breakdown. For van servicing, clutches, brakes, [wheel bearings and driveshafts](/services/wheel-bearing-replacement/) or [water pump and cooling repairs](/services/cooling-system-repairs/), see our [commercial van mechanical repairs page](/services/van-repairs-birmingham/), [servicing](/services/servicing/) and [clutch replacement](/services/clutch-replacement/). Driving a petrol Ford car instead? See our [Ford 1.0 EcoBoost wet belt page](/services/ford-ecoboost-wet-belt-birmingham/) for Fiesta and Focus engines."
       ],
       [
         "Already broken down? Recovery and transparent terms",
@@ -152,7 +152,7 @@ module.exports = [
       ],
       [
         "Clear pricing, turnaround and Sparkbrook workshop terms",
-        "Planned 1.2 PureTech wet belt replacement starts from £650 (free oil and filter service included), agreed in writing before work starts, and is usually completed within 48 hours of drop-off, subject to parts and workshop availability, at 56a Stratford Street North, Sparkbrook, Birmingham, B11 1BP (Mon–Sat 10am–6pm).\n\nAll wet belt replacements carry our 6-month or 10,000-mile warranty (whichever comes first, confirmed in writing), plus returning customers get £15 off an oil and filter service booked within 12 months of any repair. Pay by debit card or bank transfer."
+        "Planned 1.2 PureTech wet belt replacement starts from £650 (free oil and filter service included), agreed in writing before work starts, and is usually completed within 48 hours of drop-off, subject to parts and workshop availability, at 56a Stratford Street North, Sparkbrook, Birmingham, B11 1BP (Mon–Sat 10am–6pm). We also handle [water pump and cooling system repairs](/services/cooling-system-repairs/) and [Ford 1.0 EcoBoost wet belt replacement](/services/ford-ecoboost-wet-belt-birmingham/) at the same Sparkbrook workshop.\n\nAll wet belt replacements carry our 6-month or 10,000-mile warranty (whichever comes first, confirmed in writing), plus returning customers get £15 off an oil and filter service booked within 12 months of any repair. Pay by debit card or bank transfer."
       ]
     ],
     faqs: [

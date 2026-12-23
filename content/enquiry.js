@@ -40,6 +40,15 @@ function quoteForm({ job, jobLabel = jobs[job], id = "quote", business, whatsapp
     ["free_local_recovery", engine ? "Non-runner, free recovery within 10 miles of B11 if we rebuild the engine" : "Non-runner, recovery quoted upfront"],
     ["uk_recovery", "Non-runner, UK-wide recovery quoted upfront"]
   ].map(([value, label]) => `<option value="${value}">${label}</option>`).join("");
+  const referralOptions = [
+    ["", "Prefer not to say"],
+    ["Google Search", "Google Search"],
+    ["Google Maps", "Google Maps"],
+    ["ChatGPT / AI assistant", "ChatGPT / AI assistant"],
+    ["YouTube", "YouTube"],
+    ["Returning customer / recommendation", "Returning customer / recommendation"],
+    ["Other", "Other"]
+  ].map(([value, label]) => `<option value="${value}">${label}</option>`).join("");
 
   const offers = ["£50 diagnostic credited on any same-visit repair"];
   if (engine) offers.push("Free recovery within 10 miles of B11 (rebuilds)");
@@ -65,6 +74,7 @@ function quoteForm({ job, jobLabel = jobs[job], id = "quote", business, whatsapp
           ${field("job", "Job", `<select id="FIELD_ID" name="job" required>${options}</select>`)}
           ${field("recovery", "Running status / recovery (optional)", `<select id="FIELD_ID" name="recovery">${recoveryOptions}</select>`)}
           ${field("mileage", "Mileage (optional)", '<input id="FIELD_ID" name="mileage" inputmode="numeric" maxlength="9">')}
+          ${field("referral_source", "How did you find us? (optional)", `<select id="FIELD_ID" name="referral_source">${referralOptions}</select>`)}
           ${field("message", "Fault symptoms or job details (optional, up to 500 characters)", '<textarea id="FIELD_ID" name="message" rows="3" maxlength="500"></textarea>', true)}
         </div>
         <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">

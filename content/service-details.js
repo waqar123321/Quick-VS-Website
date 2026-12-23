@@ -7,7 +7,7 @@ module.exports = {
       ],
       [
         "Find the failure cause before rebuilding",
-        "Knocking, low compression, overheating and an oil-pressure warning can point to different failure routes. The first question is why the engine stopped working. Oil starvation may involve the pump, pickup or oil feed; overheating may have started with a coolant leak; a timing failure may have damaged valves and pistons. Where metal has circulated through the oil, related components also need assessment. Replacing damaged internals without investigating the original cause can put the repaired engine at risk when it is started again."
+        "Knocking, low compression, overheating and an oil-pressure warning can point to different failure routes. The first question is why the engine stopped working. Oil starvation may involve the pump, pickup or oil feed — common on overdue [Ford 1.0 EcoBoost wet belts](/services/ford-ecoboost-wet-belt-birmingham/), [Ford Transit 2.0 EcoBlue wet belts](/services/ford-transit-ecoblue-wet-belt-birmingham/) and [1.2 PureTech wet belts](/services/peugeot-citroen-puretech-wet-belt-birmingham/) — overheating may have started with a coolant leak, and a timing failure may follow an overdue [cambelt and water pump replacement](/services/cambelt-replacement-birmingham/) or chain wear. Where metal has circulated through the oil, related components also need assessment. Replacing damaged internals without investigating the original cause can put the repaired engine at risk when it is started again."
       ],
       [
         "Repair, rebuild or replace: agreeing the scope",
@@ -33,7 +33,7 @@ module.exports = {
     "sections": [
       [
         "Warning lights, live data and mechanical evidence",
-        "A fault code records a condition detected by a control unit; it does not automatically identify the failed part. A misfire may involve ignition, [diesel injector faults](/services/diesel-injector-repairs/), air leaks or compression. A boost or emissions code can come from a hose, actuator, sensor or [EGR valve and cooler fault](/services/egr-valve-replacement-birmingham/), overheating warnings call for [water pump and cooling system checks](/services/cooling-system-repairs/), and blowing joints or noisy underbody leaks are covered on our [exhaust repairs page](/services/exhaust-repairs/). We consider stored codes, operating conditions and live data alongside the reported symptoms. The right next check is selected from that evidence. Clearing a warning light without investigating the cause is unlikely to resolve a fault that returns under the same conditions."
+        "A fault code records a condition detected by a control unit; it does not automatically identify the failed part. A misfire may involve ignition, [diesel injector faults](/services/diesel-injector-repairs/), air leaks or compression. A boost or emissions code can come from a hose, actuator, sensor or [EGR valve and cooler fault](/services/egr-valve-replacement-birmingham/), overheating warnings call for [water pump replacement and cooling system checks](/services/cooling-system-repairs/), cam-timing or oil-pressure warnings on small Ford petrols can point to [Ford 1.0 EcoBoost wet belt wear](/services/ford-ecoboost-wet-belt-birmingham/) or a dry [cambelt and water pump fault](/services/cambelt-replacement-birmingham/), transmission warnings may need assessment before a [DSG gearbox service](/services/dsg-service-birmingham/), and blowing joints or noisy underbody leaks are covered on our [exhaust repairs page](/services/exhaust-repairs/). We also diagnose working vans through our [commercial van mechanical repairs service](/services/van-repairs-birmingham/). We consider stored codes, operating conditions and live data alongside the reported symptoms. The right next check is selected from that evidence. Clearing a warning light without investigating the cause is unlikely to resolve a fault that returns under the same conditions."
       ],
       [
         "Non-start, knocking and oil-pressure warnings",
@@ -63,7 +63,7 @@ module.exports = {
     "sections": [
       [
         "Chain rattle needs an engine-specific diagnosis",
-        "A chain system includes the chain, guides, tensioners and sprockets; some engines also use variable camshaft timing units. Rattle on starting can have several causes, so we check the engine code, the circumstances of the noise and any timing-related fault codes. BMW N47 and N57 diesel chains are rear-mounted. JLR 2.0 Ingenium engines use timing chains, not wet timing belts; the diesel chain assembly is at the rear. Access, component choice and repair time vary by engine and vehicle installation."
+        "A chain system includes the chain, guides, tensioners and sprockets; some engines also use variable camshaft timing units. Rattle on starting can have several causes, so we check the engine code, the circumstances of the noise and any timing-related fault codes. BMW N47 and N57 diesel chains are rear-mounted. JLR 2.0 Ingenium engines use timing chains, not wet timing belts; the diesel chain assembly is at the rear. Belt-driven engines follow separate routes: see our [cambelt and water pump replacement page](/services/cambelt-replacement-birmingham/) for dry belts, or our dedicated [Ford 1.0 EcoBoost wet belt](/services/ford-ecoboost-wet-belt-birmingham/), [Ford Transit 2.0 EcoBlue wet belt](/services/ford-transit-ecoblue-wet-belt-birmingham/) and [1.2 PureTech wet belt](/services/peugeot-citroen-puretech-wet-belt-birmingham/) pages for belt-in-oil engines. Access, component choice and repair time vary by engine and vehicle installation."
       ],
       [
         "Replacement scope and damage checks",
@@ -109,7 +109,7 @@ module.exports = {
       ],
       [
         "Planning the repair, warranty and checking operation",
-        "Share your registration, vehicle model (car or van), transmission type and symptoms before booking, especially if the vehicle has lost drive and cannot be driven safely. Same-day turnaround is available on standard clutches subject to parts and booking. After fitting, we bleed and test hydraulic release operation, check gear selection and carry out a road test where safe. Clutch replacements carry our 6-month or 10,000-mile warranty (whichever comes first; exact cover confirmed in writing). Pay by debit card or bank transfer."
+        "Share your registration, vehicle model (car or van), transmission type and symptoms before booking, especially if the vehicle has lost drive and cannot be driven safely. If you hear a speed-related drone or clicking on full lock rather than clutch slip, see our [wheel bearing and driveshaft replacement page](/services/wheel-bearing-replacement/); for routine fluid maintenance on automatic VW/Audi wet-clutch transmissions, see our [DSG gearbox service page](/services/dsg-service-birmingham/). Same-day turnaround is available on standard clutches subject to parts and booking. After fitting, we bleed and test hydraulic release operation, check gear selection and carry out a road test where safe. Clutch replacements carry our 6-month or 10,000-mile warranty (whichever comes first; exact cover confirmed in writing). Pay by debit card or bank transfer."
       ]
     ],
     "faqs": [
@@ -143,7 +143,7 @@ module.exports = {
       ],
       [
         "Condition checks and the agreed repair",
-        "Pad thickness alone is not a complete brake assessment. We measure disc thickness, run-out, corrosion lip, caliper piston retraction, slider movement, flexi hoses and fluid condition before confirming parts. Parts are matched to your registration and exact brake-disc diameter, including larger factory brake packages. Every quote is agreed in writing before work starts, backed by our 6-month or 10,000-mile warranty (whichever comes first, confirmed in writing)."
+        "Pad thickness alone is not a complete brake assessment. We measure disc thickness, run-out, corrosion lip, caliper piston retraction, slider movement, flexi hoses and fluid condition before confirming parts. If a humming noise at speed or wheel play turns out to be a hub fault rather than a brake disc, we handle [wheel bearing and driveshaft replacement](/services/wheel-bearing-replacement/) on the same ramp. Parts are matched to your registration and exact brake-disc diameter, including larger factory brake packages. Every quote is agreed in writing before work starts, backed by our 6-month or 10,000-mile warranty (whichever comes first, confirmed in writing)."
       ],
       [
         "MOT brake failure repairs and safe collection",
@@ -204,7 +204,7 @@ module.exports = {
       ],
       [
         "Separate gearbox faults from related components",
-        "Difficulty selecting a gear, vibration under load or a driveline noise can originate outside the gearbox. A clutch that does not fully release, worn mounts, a linkage fault or driveshaft wear can produce similar complaints. The transmission type and when the symptom occurs guide the first checks. Tell us whether it happens stationary, while moving, during gear changes or only when hot. We investigate the mechanical cause before suggesting a replacement gearbox, and tell you honestly when an internal transmission fault needs a specialist gearbox rebuilder."
+        "Difficulty selecting a gear, vibration under load or a driveline noise can originate outside the gearbox. A clutch that does not fully release, worn mounts, a linkage fault or [wheel bearing and driveshaft wear](/services/wheel-bearing-replacement/) can produce similar complaints, on both passenger cars and working vans (see [commercial van mechanical repairs](/services/van-repairs-birmingham/)). The transmission type and when the symptom occurs guide the first checks. Tell us whether it happens stationary, while moving, during gear changes or only when hot. We investigate the mechanical cause before suggesting a replacement gearbox, and tell you honestly when an internal transmission fault needs a specialist gearbox rebuilder."
       ],
       [
         "Leaks, noises and mechanical inspection",
@@ -290,7 +290,7 @@ module.exports = {
     "sections": [
       [
         "Match the service to the engine and its history",
-        "The correct oil specification matters as much as its viscosity, particularly with turbocharged engines, particulate filters and belt-in-oil designs — see our [wet belt replacement](/services/wet-belt-replacement/) and [cambelt and water pump replacement](/services/cambelt-replacement-birmingham/) pages when timing maintenance is due. We identify the fitted engine and the relevant service requirements before selecting oil and filters. Routine servicing is also a chance to spot [water pump and cooling system leaks](/services/cooling-system-repairs/), worn brakes, damaged hoses or scheduled [DSG gearbox servicing](/services/dsg-service-birmingham/). Tell us about any warning light or unusual oil consumption before booking so those concerns are not treated as a routine filter change."
+        "The correct oil specification matters as much as its viscosity, particularly with turbocharged engines, particulate filters and belt-in-oil designs — see our [wet belt replacement hub](/services/wet-belt-replacement/), [Ford 1.0 EcoBoost wet belt](/services/ford-ecoboost-wet-belt-birmingham/), [Ford Transit 2.0 EcoBlue wet belt](/services/ford-transit-ecoblue-wet-belt-birmingham/), [1.2 PureTech wet belt](/services/peugeot-citroen-puretech-wet-belt-birmingham/) and [cambelt and water pump replacement](/services/cambelt-replacement-birmingham/) pages when timing maintenance is due. We identify the fitted engine and the relevant service requirements before selecting oil and filters. Routine servicing is also a chance to spot [water pump replacement and cooling system leaks](/services/cooling-system-repairs/), worn brakes, noisy [wheel bearings](/services/wheel-bearing-replacement/), damaged hoses or scheduled [DSG gearbox servicing](/services/dsg-service-birmingham/), as well as servicing for working vans via our [commercial van mechanical repairs page](/services/van-repairs-birmingham/). Tell us about any warning light or unusual oil consumption before booking so those concerns are not treated as a routine filter change."
       ],
       [
         "Oil, filters, plugs and practical inspections",
