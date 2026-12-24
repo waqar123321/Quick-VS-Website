@@ -5,7 +5,8 @@ const sourceRoot = path.resolve(__dirname, "..");
 const publicRoot = path.join(sourceRoot, "dist");
 const publicFiles = [
   "styles.css", "script.js", "quote-form.js", "mobile-service-sections.js",
-  "CNAME", "favicon.ico", "favicon-96x96.png", "apple-touch-icon.png"
+  "CNAME", "favicon.ico", "favicon-96x96.png", "apple-touch-icon.png",
+  "026997a1270f46a090e4e03e6ec86a51.txt"
 ];
 
 function isPublicAsset(source) {

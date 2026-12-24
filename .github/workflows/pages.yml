@@ -41,7 +41,7 @@ jobs:
         run: |
           {
             echo 'public_checksums<<QSV_CHECKSUMS'
-            sha256sum index.html pricing/index.html services/wet-belt-replacement/index.html sitemap.xml robots.txt
+            sha256sum index.html pricing/index.html services/wet-belt-replacement/index.html sitemap.xml robots.txt llms.txt 026997a1270f46a090e4e03e6ec86a51.txt
             echo 'QSV_CHECKSUMS'
           } >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v4
@@ -99,3 +99,25 @@ jobs:
             if [[ "$attempt" != 12 ]]; then sleep 10; fi
           done
           exit 1
+      - name: Notify IndexNow of live sitemap URLs
+        continue-on-error: true
+        run: |
+          python3 - <<'PY'
+          import json, re, urllib.request
+          sitemap = urllib.request.urlopen("https://quickvs.com/sitemap.xml", timeout=15).read().decode("utf-8")
+          urls = re.findall(r"<loc>([^<]+)</loc>", sitemap)
+          payload = json.dumps({
+              "host": "quickvs.com",
+              "key": "026997a1270f46a090e4e03e6ec86a51",
+              "keyLocation": "https://quickvs.com/026997a1270f46a090e4e03e6ec86a51.txt",
+              "urlList": urls,
+          }).encode("utf-8")
+          req = urllib.request.Request(
+              "https://api.indexnow.org/IndexNow",
+              data=payload,
+              headers={"Content-Type": "application/json; charset=utf-8"},
+              method="POST",
+          )
+          with urllib.request.urlopen(req, timeout=20) as resp:
+              print(f"IndexNow HTTP {resp.status} for {len(urls)} URLs")
+          PY
